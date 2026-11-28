@@ -49,6 +49,9 @@ msl-equipment-validate = "msl.equipment_validate:main"
 requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
+[tool.uv]
+no-build-package = ["lxml"]
+
 [tool.uv.sources]
 msl-equipment = { workspace = true }
 

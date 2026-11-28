@@ -10,8 +10,8 @@ from dash._callback_context import context_value
 from msl.equipment_webapp.config import cfg
 from msl.loadlib import LoadLibrary
 
-if sys.version_info[:2] < (3, 9):
-    # Avoid the following error with Python 3.8
+if sys.version_info[:2] < (3, 10):
+    # Avoid the following error with Python 3.8 and 3.9
     # ModuleNotFoundError: No module named 'trio'
 
     @pytest.fixture(scope="session")

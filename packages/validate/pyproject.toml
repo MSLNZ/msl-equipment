@@ -7,7 +7,8 @@ license = {file = "LICENSE.txt"}
 readme = "README.md"
 dependencies = [
     "gtc",
-    "lxml",
+    'lxml<6.2.0 ; sys_platform == "darwin" and python_version == "3.8"',
+    'lxml ; sys_platform != "darwin" or python_version != "3.8"',
 ]
 keywords = [
     "MSL",

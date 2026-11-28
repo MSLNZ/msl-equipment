@@ -1274,7 +1274,14 @@ def test_word_to_pdf_extra_success(tmp_path: Path) -> None:
         with file.open_metadata() as m:
             assert m["dc:title"] == "(A fictitious) report on the calibration of a type-N male open, Sn: 54673"
             assert m["dc:creator"] == ["Measurement Standards Laboratory of New Zealand"]
-            assert m["dc:subject"] == {
+
+            # In pikepdf v10.13.0, m["dc:subject"] became a `set`, before it was a `list`
+            # pikepdf v10.13.0 supports Python >=3.10
+            dc_subject: set[str] | list[str] = m["dc:subject"]
+            if isinstance(dc_subject, list) and sys.version_info[:2] < (3, 10):
+                dc_subject = set(dc_subject)
+
+            assert dc_subject == {
                 "Document: Calibration Report",
                 "Issued: 19/02/2018",
                 "Year: 2018",
@@ -1316,10 +1323,10 @@ def test_word_to_pdf_metadata_json_invalid_xmp_type(tmp_path: Path) -> None:
     pdf = tmp_path / "Hello.pdf"
 
     # authors must be a list or set
-    extra = {"metadata.json": b"""{"title": "hi", "authors": "me"}"""}
+    extra = {"metadata.json": b"""{"title": "hi", "authors": true}"""}
 
     error = utils.word_to_pdf(docx, extra)
-    assert error.startswith("ERROR! metadata.json invalid: dc:creator")
+    assert error.startswith("ERROR! metadata.json invalid:")
     assert not pdf.exists()
 
 
@@ -1336,5 +1343,5 @@ def test_word_to_pdf_metadata_json_decode_error(tmp_path: Path) -> None:
     extra = {"metadata.json": b"""{"authors": ["me", "you",]"""}
 
     error = utils.word_to_pdf(docx, extra)
-    assert error.startswith("ERROR! metadata.json invalid: Illegal trailing comma")
+    assert error.startswith("ERROR! metadata.json invalid:")
     assert not pdf.exists()

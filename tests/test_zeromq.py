@@ -230,11 +230,11 @@ def test_multipart(zmq_server: type[ZMQServer]) -> None:  # noqa: PLR0915
             assert dev.read_multipart() == [b"frame"]
             assert dev.query_multipart([zmq.Frame(b"frame")]) == [b"frame"]
 
-            is_windows_and_python_3_8 = sys.platform == "win32" and sys.version_info < (3, 9)
+            is_windows_and_python_3_8_3_9 = sys.platform == "win32" and sys.version_info < (3, 10)
             assert dev.write_multipart([np.array([1, 2])]) is None
             list_bytes = dev.read_multipart()
             list_bytes2 = dev.query_multipart([np.array([1, 2])])
-            if is_windows_and_python_3_8:
+            if is_windows_and_python_3_8_3_9:
                 assert list_bytes == [b"\x01\x00\x00\x00\x02\x00\x00\x00"]
                 assert list_bytes2 == [b"\x01\x00\x00\x00\x02\x00\x00\x00"]
             else:

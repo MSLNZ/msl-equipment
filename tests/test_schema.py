@@ -3567,7 +3567,26 @@ def test_equipment_connection_none() -> None:
     with pytest.raises(KeyError, match=r"id='MSLE.O.231' cannot be found"):
         _ = Equipment(id="MSLE.O.231").connect()
 
+    assert len(connections) == 0
+    assert connections.get("missing") is None
+    assert connections.get("MSLE.M.092") is None
+    assert connections.get("MSLE.O.231") is None
+
     connections.add(*("tests/data/connections.xml",))
+
+    assert len(connections) == 7
+
+    assert connections.get("missing") is None
+
+    connection = connections.get("MSLE.M.092")
+    assert connection is not None
+    assert connection.id == "MSLE.M.092"
+    assert connection.address == "COM1"
+
+    connection = connections.get("MSLE.O.231")
+    assert connection is not None
+    assert connection.id == "MSLE.O.231"
+    assert connection.address == "SDK::library.dll"
 
     with pytest.raises(OSError, match=r"Cannot find 'library.dll' \[libtype='cdll'\]"):
         _ = Equipment(id="MSLE.O.231").connect()

@@ -2542,8 +2542,7 @@ class Equipment:
            that is supported by one of the [Interfaces][connections-interfaces], that Interface is used.
         """
         if self.connection is None:
-            # Cannot simply call super(). Must specify (type, object) since the dataclass uses slots=True
-            super(Equipment, self).__setattr__("connection", connections[self.id])  # noqa: UP008
+            self.set_connection(connections[self.id])
 
         return _find_interface_class(self)(self)
 
@@ -2583,6 +2582,15 @@ class Equipment:
             reference_materials=ReferenceMaterials.from_xml(element[15]),
             quality_manual=QualityManual.from_xml(element[16]),
         )
+
+    def set_connection(self, connection: Connection) -> None:
+        """Set the [Connection][...Connection] instance for this [Equipment][...Equipment].
+
+        Args:
+            connection: The [Connection][...Connection] instance.
+        """
+        # Must specify (Equipment, self) since the dataclass uses frozen=True and slots=True
+        super(Equipment, self).__setattr__("connection", connection)  # noqa: UP008
 
     def to_xml(self) -> Element[str]:
         """Convert the [Equipment][msl.equipment.schema.Equipment] class into an XML element.
@@ -3241,6 +3249,17 @@ class Connections:
     def clear(self) -> None:
         """Remove all connections from the mapping."""
         self._connections.clear()
+
+    def get(self, equipment_id: str) -> Connection | None:
+        """Maybe get a [Connection][..Connection] instance from `<connections>` defined in a configuration file.
+
+        Returns `None` if there isn't a `<connection>` element specified for this `equipment_id`
+        instead of raising a `KeyError`.
+        """
+        try:
+            return self[equipment_id]
+        except KeyError:
+            return None
 
     def _from_xml(self, element: Element[str]) -> Connection:  # noqa: C901
         """Convert a <connection> from a connections XML file."""

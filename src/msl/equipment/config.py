@@ -260,6 +260,9 @@ class ConfigEquipment:
         for register in self._cfg.registers.values():
             equipment = register.get(_id)
             if equipment is not None:
+                connection = connections.get(equipment.id)
+                if connection is not None:
+                    equipment.set_connection(connection)
                 self._equipment[_id] = equipment
                 return equipment
 

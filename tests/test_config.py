@@ -394,3 +394,52 @@ def test_file_like_connections_not_found() -> None:
     """
     with pytest.raises(FileNotFoundError, match=r"'missing.xml'"):
         _ = Config(StringIO(text))
+
+
+def test_set_connection(tmp_path: Path) -> None:
+    connections.clear()
+
+    cxn_path = tmp_path / "connections.xml"
+    _ = cxn_path.write_text("""<?xml version="1.0" encoding="utf-8"?>
+        <connections>
+            <connection>
+                <id>MSLE.M.092</id>
+                <address>COM3</address>
+            </connection>
+            <connection>
+                <id>MSLE.M.100</id>
+                <address>Modbus::1.2.3.4</address>
+                <manufacturer>Me</manufacturer>
+            </connection>
+        </connections>
+        """)
+
+    text = f"""<?xml version="1.0" encoding="utf-8"?>
+        <config>
+            <equipment id="MSLE.M.001"/>
+            <equipment id="MSLE.M.092"/>
+            <equipment id="MSLE.M.100"/>
+            <equipment id="MSLE.O.231"/>
+            <register>tests/data/mass</register>
+            <connections>{cxn_path}</connections>
+        </config>
+    """
+
+    c = Config(StringIO(text))
+
+    assert c.equipment["MSLE.M.001"].connection is None
+
+    cxn = c.equipment["MSLE.M.092"].connection
+    assert cxn is not None
+    assert cxn.id == "MSLE.M.092"
+    assert cxn.address == "COM3"
+    assert cxn.manufacturer == ""
+
+    cxn = c.equipment["MSLE.M.100"].connection
+    assert cxn is not None
+    assert cxn.id == "MSLE.M.100"
+    assert cxn.address == "Modbus::1.2.3.4"
+    assert cxn.manufacturer == "Me"
+
+    with pytest.raises(ValueError, match=r"id 'MSLE\.O\.231' cannot be found"):
+        _ = c.equipment["MSLE.O.231"]

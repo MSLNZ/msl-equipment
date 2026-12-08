@@ -32,6 +32,16 @@ class ITHX(Socket, manufacturer=r"OMEGA", model=r"iTHX-[2DMSW][3D]?", flags=re.I
         r"""OMEGA iTHX Series Temperature and Humidity Chart Recorder.
 
         The default termination character for read and write operations is `\r`.
+        Some devices do not return the `\r` character in a response, which will cause an
+        [MSLTimeoutError][msl.equipment.interfaces.message.MSLTimeoutError] to be raised
+        (if a timeout has been set for the connection). For these devices you must specify
+        the number of bytes (`nbytes`) to read from the device in the _properties_
+        of the [Connection][msl.equipment.schema.Connection] instance.
+
+        Attributes: Connection Properties:
+            nbytes (int | None): The number of bytes to read from the device in a
+                single response. If this key-value pair is required, the value is
+                typically `6`. Default value is `None` (i.e., read until `\r`).
 
         Regular-expression patterns that are used to select this Resource when
         [connect()][msl.equipment.schema.Equipment.connect] is called.
@@ -47,6 +57,9 @@ class ITHX(Socket, manufacturer=r"OMEGA", model=r"iTHX-[2DMSW][3D]?", flags=re.I
         super().__init__(equipment)
         self._read_termination: bytes | None = b"\r"
         self._write_termination: bytes | None = b"\r"
+
+        assert equipment.connection is not None  # noqa: S101
+        self._size: int | None = equipment.connection.properties.get("nbytes")
 
     def dewpoint(self, probe: Literal[1, 2] = 1, *, celsius: bool = True) -> float:
         """Read the dewpoint.
@@ -139,7 +152,7 @@ class ITHX(Socket, manufacturer=r"OMEGA", model=r"iTHX-[2DMSW][3D]?", flags=re.I
         command = f"*SR{message}{probe}" if probe > 1 else f"*SR{message}"
 
         try:
-            return float(self.query(command))
+            return float(self.query(command, size=self._size))
         except ConnectionResetError:
             # for some reason the socket closes if a certain amount of time passes and no
             # messages have been sent. For example, querying the temperature, humidity and

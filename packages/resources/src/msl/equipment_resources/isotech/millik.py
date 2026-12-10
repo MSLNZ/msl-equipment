@@ -269,8 +269,14 @@ class MilliK(MultiInterface, manufacturer=r"Iso.*Tech.*", model=r"milli.*K.*", f
         else:
             commands = ["SENSE:CHANNEL 3", "SENSE:FUNCTION CURRENT"]
 
-        commands.append(f"READ? {n}" if n > 1 else "READ?")
-        reply = self.query(";".join(commands))
+        # The milliK response is not reliable when "READ?" is appended to the `commands`
+        # Writing the configuration and then reading the appropriate number of times is more reliable
+        # The manual states "The READ? command makes all the measurements and then returns them in one burst
+        # at the end of the sequence (rather than as they are made)" however, this does not appear to be true.
+        # Multiple self.read() are required.
+        _ = self.write(";".join(commands))
+        _ = self.write(f"READ? {n}" if n > 1 else "READ?")
+        reply = ",".join(self.read() for _ in range(n))
 
         try:
             readings = list(map(float, reply.split(",")))

@@ -300,7 +300,7 @@ def word_to_pdf(docx: Path, extra: dict[str, bytes]) -> str:
 
     try:
         # https://learn.microsoft.com/en-us/office/vba/api/word.document.exportasfixedformat
-        doc = word_app.lib.Documents.Open(resolved.as_posix())
+        doc = word_app.lib.Documents.Open(str(resolved))
         doc.ExportAsFixedFormat(
             OutputFileName=str(tmp),
             ExportFormat=17,  # wdExportFormatPDF

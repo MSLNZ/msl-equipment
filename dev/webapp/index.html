@@ -5168,7 +5168,7 @@
 <p>This will install a command-line tool to run the web application.</p>
 <h3 id="webapp-dependencies">Dependencies<a class="headerlink" href="#webapp-dependencies" title="Permanent link">¤</a></h3>
 <p>The Python packages that are required to run the web application are automatically installed, but there are non-Python dependencies that can also be installed on the computer that runs the server.</p>
-<p>The web application provides the option to convert <span class="arithmatex">\(\LaTeX\)</span> and Microsoft Word documents to the PDF/A format and the option to sync equipment registers that are cloned from a repository. As such, the following additional executables should be available on the computer that runs the web application, if that feature is to be supported.</p>
+<p>The web application provides the option to convert <span class="arithmatex">\(\LaTeX\)</span> and Microsoft Word/Excel documents to the PDF/A format and the option to sync equipment registers that are cloned from a repository. As such, the following additional executables should be available on the computer that runs the web application, if that feature is to be supported.</p>
 <ul>
 <li><a href="https://git-scm.com/">git</a> &mdash; For syncing an equipment register with its repository.</li>
 </ul>
@@ -5190,7 +5190,7 @@
 </div>
 <ul>
 <li>
-<p><a href="https://www.microsoft.com/en/microsoft-365/microsoft-office">Microsoft 365</a> &mdash; To convert Microsoft Word documents to PDF/A.</p>
+<p><a href="https://www.microsoft.com/en/microsoft-365/microsoft-office">Microsoft 365</a> &mdash; To convert Microsoft Word/Excel documents to PDF/A.</p>
 </li>
 <li>
 <p><code>pdflatex</code> &mdash; To convert <span class="arithmatex">\(\LaTeX\)</span> documents to PDF/A. You may prefer to install <a href="https://miktex.org/download">MiKTeX</a> on a non-Windows operating system. A benefit of MiKTeX is that it can be configured to automatically install missing packages that may be required to build a <span class="arithmatex">\(\LaTeX\)</span> document. The web application only requires the <code>pdflatex</code> executable to be available, it does not manage a TeX distribution for you.</p>
@@ -5246,54 +5246,58 @@
 <h2 id="webapp-configuration">Configuration File<a class="headerlink" href="#webapp-configuration" title="Permanent link">¤</a></h2>
 <p>The configuration file uses the <a href="https://www.json.org/json-en.html">JSON</a> format. The following shows an example configuration file that defines every possible name-value pair that can be customised for your requirements; however, every name-value pair is optional and does not need to be defined in your JSON file. If a name-value pair is omitted, the default value is used for the web application.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"git"</span><span class="p">:</span><span class="w"> </span><span class="s2">"git"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (1)!</span>
-<span class="w">  </span><span class="nt">"host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0.0.0"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (2)!</span>
-<span class="w">  </span><span class="nt">"navbar"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (3)!</span>
-<span class="w">    </span><span class="nt">"colour"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dark"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (4)!</span>
-<span class="w">    </span><span class="nt">"dark"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="c1">// (5)!</span>
-<span class="w">    </span><span class="nt">"logo"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (6)!</span>
-<span class="w">      </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="c1">// (7)!</span>
-<span class="w">      </span><span class="nt">"margin_left"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="c1">// (8)!</span>
-<span class="w">      </span><span class="nt">"margin_right"</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="c1">// (9)!</span>
-<span class="w">      </span><span class="nt">"src"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://www.measurement.govt.nz/assets/msl-footer-logo.png"</span><span class="w"> </span><span class="c1">// (10)!</span>
+<span class="w">  </span><span class="nt">"excelapp"</span><span class="p">:</span><span class="w"> </span><span class="nt">"Excel.Application"</span><span class="w"> </span><span class="c1">// (1)!</span>
+<span class="w">  </span><span class="nt">"git"</span><span class="p">:</span><span class="w"> </span><span class="s2">"git"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (2)!</span>
+<span class="w">  </span><span class="nt">"host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0.0.0"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (3)!</span>
+<span class="w">  </span><span class="nt">"navbar"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (4)!</span>
+<span class="w">    </span><span class="nt">"colour"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dark"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (5)!</span>
+<span class="w">    </span><span class="nt">"dark"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="c1">// (6)!</span>
+<span class="w">    </span><span class="nt">"logo"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (7)!</span>
+<span class="w">      </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="c1">// (8)!</span>
+<span class="w">      </span><span class="nt">"margin_left"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="c1">// (9)!</span>
+<span class="w">      </span><span class="nt">"margin_right"</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="c1">// (10)!</span>
+<span class="w">      </span><span class="nt">"src"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://www.measurement.govt.nz/assets/msl-footer-logo.png"</span><span class="w"> </span><span class="c1">// (11)!</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"nmi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MSL"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (11)!</span>
-<span class="w">  </span><span class="nt">"pdflatex"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pdflatex"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (12)!</span>
-<span class="w">  </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">17025</span><span class="p">,</span><span class="w"> </span><span class="c1">// (13)!</span>
-<span class="w">  </span><span class="nt">"price"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (14)!</span>
-<span class="w">    </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">",.2f"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (15)!</span>
-<span class="w">    </span><span class="nt">"decimal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"."</span><span class="p">,</span><span class="w"> </span><span class="c1">// (16)!</span>
-<span class="w">    </span><span class="nt">"thousands"</span><span class="p">:</span><span class="w"> </span><span class="s2">","</span><span class="p">,</span><span class="w"> </span><span class="c1">// (17)!</span>
-<span class="w">    </span><span class="nt">"grouping"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="c1">// (18)!</span>
-<span class="w">    </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (19)!</span>
-<span class="w">      </span><span class="nt">"prefix"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="c1">// (20)!</span>
-<span class="w">      </span><span class="nt">"suffix"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="c1">// (21)!</span>
+<span class="w">  </span><span class="nt">"nmi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MSL"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (12)!</span>
+<span class="w">  </span><span class="nt">"pdflatex"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pdflatex"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (13)!</span>
+<span class="w">  </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">17025</span><span class="p">,</span><span class="w"> </span><span class="c1">// (14)!</span>
+<span class="w">  </span><span class="nt">"price"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (15)!</span>
+<span class="w">    </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">",.2f"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (16)!</span>
+<span class="w">    </span><span class="nt">"decimal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"."</span><span class="p">,</span><span class="w"> </span><span class="c1">// (17)!</span>
+<span class="w">    </span><span class="nt">"thousands"</span><span class="p">:</span><span class="w"> </span><span class="s2">","</span><span class="p">,</span><span class="w"> </span><span class="c1">// (18)!</span>
+<span class="w">    </span><span class="nt">"grouping"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="c1">// (19)!</span>
+<span class="w">    </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (20)!</span>
+<span class="w">      </span><span class="nt">"prefix"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="c1">// (21)!</span>
+<span class="w">      </span><span class="nt">"suffix"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="c1">// (22)!</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"registers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="c1">// (22)!</span>
+<span class="w">  </span><span class="nt">"registers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="c1">// (23)!</span>
 <span class="w">    </span><span class="s2">"~/repos/Length-register"</span><span class="p">,</span>
 <span class="w">    </span><span class="s2">"path/to/Mass/register"</span><span class="p">,</span>
 <span class="w">    </span><span class="s2">"//192.168.1.2/Time/register"</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"set_props_delay"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01</span><span class="p">,</span><span class="w"> </span><span class="c1">// (23)!</span>
-<span class="w">  </span><span class="nt">"sha256_validation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (24)!</span>
-<span class="w">    </span><span class="nt">"Length"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (25)!</span>
-<span class="w">      </span><span class="nt">"skip"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="c1">// (26)!</span>
-<span class="w">      </span><span class="nt">"roots"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="c1">// (27)!</span>
+<span class="w">  </span><span class="nt">"set_props_delay"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01</span><span class="p">,</span><span class="w"> </span><span class="c1">// (24)!</span>
+<span class="w">  </span><span class="nt">"sha256_validation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (25)!</span>
+<span class="w">    </span><span class="nt">"Length"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (26)!</span>
+<span class="w">      </span><span class="nt">"skip"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="c1">// (27)!</span>
+<span class="w">      </span><span class="nt">"roots"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="c1">// (28)!</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="nt">"Time"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"skip"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"roots"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"//192.168.1.2/Time/data-files"</span><span class="p">]</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"static"</span><span class="p">:</span><span class="w"> </span><span class="s2">"static"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (28)!</span>
-<span class="w">  </span><span class="nt">"theme"</span><span class="p">:</span><span class="w"> </span><span class="s2">"simplex"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (29)!</span>
-<span class="w">  </span><span class="nt">"verapdf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"~/verapdf/verapdf.bat"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (30)!</span>
-<span class="w">  </span><span class="nt">"wordapp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Word.Application"</span><span class="w"> </span><span class="c1">// (31)!</span>
+<span class="w">  </span><span class="nt">"static"</span><span class="p">:</span><span class="w"> </span><span class="s2">"static"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (29)!</span>
+<span class="w">  </span><span class="nt">"theme"</span><span class="p">:</span><span class="w"> </span><span class="s2">"simplex"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (30)!</span>
+<span class="w">  </span><span class="nt">"verapdf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"~/verapdf/verapdf.bat"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (31)!</span>
+<span class="w">  </span><span class="nt">"wordapp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Word.Application"</span><span class="w"> </span><span class="c1">// (32)!</span>
 <span class="p">}</span>
 </code></pre></div>
 <ol>
+<li>
+<p>Name of the COM object to load for the <a href="https://learn.microsoft.com/en-us/office/vba/api/overview/excel">Microsoft Excel Application</a>. Default value is <code>Excel.Application</code>.</p>
+</li>
 <li>
 <p>The path to the <code>git</code> executable. Default value assumes that <code>git</code> is available on the <code>PATH</code> environment variable.</p>
 <p>Can use the <code>~</code> character to expand the user's home directory.</p>
@@ -5397,7 +5401,7 @@
 <p>Can use the <code>~</code> character to expand the user's home directory.</p>
 </li>
 <li>
-<p>Name of the COM object to load for the <a href="https://learn.microsoft.com/en-us/office/vba/api/word.application">Microsoft Word Application</a>. Default value is <code>Word.Application</code>.</p>
+<p>Name of the COM object to load for the <a href="https://learn.microsoft.com/en-us/office/vba/api/overview/word">Microsoft Word Application</a>. Default value is <code>Word.Application</code>.</p>
 </li>
 </ol>
 <h2 id="webapp-release-notes">Release Notes<a class="headerlink" href="#webapp-release-notes" title="Permanent link">¤</a></h2>

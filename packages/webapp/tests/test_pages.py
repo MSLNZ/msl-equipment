@@ -302,7 +302,7 @@ async def test_assets_update_table() -> None:
 def test_pdf_upload_document_invalid_extension() -> None:
     child, alert = pdf.upload_document("", "any.txt")
     assert len(child) == 0
-    assert alert.children == "Unsupported file extension. Must be one of .docx or .tex."
+    assert alert.children == "Unsupported file extension. Must be one of .docx or .tex or .xlsx."
 
 
 def test_pdf_upload_document() -> None:
@@ -340,7 +340,7 @@ async def test_pdf_convert_no_document() -> None:
     a, b, c = await pdf.convert(0, None, None, scope)
     assert a is no_update
     assert b.children is not None
-    assert b.children.children == "Must upload a $\\LaTeX$ or Microsoft Word document to convert."
+    assert b.children.children == "Must upload a $\\LaTeX$ or Microsoft Word/Excel document to convert."
     assert c is None
 
 

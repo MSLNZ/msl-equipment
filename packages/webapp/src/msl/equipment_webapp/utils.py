@@ -41,6 +41,7 @@ if TYPE_CHECKING:
 er_schema = etree.XMLSchema(etree.parse(DEFAULT_SCHEMA_DIR / "equipment-register.xsd"))
 c_schema = etree.XMLSchema(etree.parse(DEFAULT_SCHEMA_DIR / "connections.xsd"))
 word_app: str | LoadLibrary | None = None
+excel_app: str | LoadLibrary | None = None
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -92,7 +93,7 @@ SEARCH_COLUMNS: AgGridColumns = [
     {"field": "Serial", "flex": 1},
 ]
 
-CONVERT_EXTENSIONS: tuple[str, ...] = (".docx", ".tex")
+CONVERT_EXTENSIONS: tuple[str, ...] = (".docx", ".tex", ".xlsx")
 
 BOOLEAN_TRUE: set[str] = {"1", "on", "t", "true", "y", "yes"}
 
@@ -200,7 +201,7 @@ async def git_pull(
 
 
 async def convert_to_pdf(filename: str, content: bytes, extra: dict[str, bytes]) -> tuple[PDFFile, str]:
-    """Convert a LaTeX or Word document to PDF.
+    """Convert a LaTeX or Microsoft Word/Excel document to PDF.
 
     Args:
         filename: The file name of the source document to convert.
@@ -267,6 +268,60 @@ async def latex_to_pdf(tex: Path) -> str:
     return f"ERROR! Cannot convert.\n\n{msg}"
 
 
+def excel_to_pdf(xlsx: Path, extra: dict[str, bytes]) -> str:
+    """Use the Microsoft Excel API (COM object) to export the `.xlsx` file.
+
+    Requires Excel to be installed in the computer running the web application.
+    Could consider using [Adobe's PDF Services API](https://developer.adobe.com/document-services/docs/overview/pdf-services-api/)
+    if installing Microsoft Excel is not possible. See [docx2pdf](https://github.com/softwareone-platform/docx2pdf)
+    for a workflow that uses a CLIENT_ID and CLIENT_SECRET provided by Adobe.
+
+    Args:
+        xlsx: The path to a `.xlsx` file.
+        extra: Extra files that were uploaded to be embedded as attachments.
+            A mapping between the uploaded filename and the file content.
+
+    Returns:
+        An error message, if an error occurred.
+    """
+    global excel_app  # noqa: PLW0603
+    if excel_app is None:
+        try:
+            excel_app = LoadLibrary(cfg.excelapp, "com")
+        except OSError:
+            excel_app = "Converting a .xlsx file is not supported by the server. Microsoft Excel is not installed."
+        else:
+            excel_app.lib.Visible = False
+
+    if isinstance(excel_app, str):
+        return excel_app
+
+    resolved = xlsx.resolve()
+    tmp = resolved.with_name("tmp.pdf")
+
+    try:
+        # https://learn.microsoft.com/en-us/office/vba/api/excel.workbook.exportasfixedformat
+        workbook = excel_app.lib.Workbooks.Open(str(resolved))
+        workbook.ExportAsFixedFormat(
+            Type=0,  # XlFixedFormatType.xlTypePDF
+            Filename=str(tmp),
+            Quality=0,  # XlFixedFormatQuality.xlQualityStandard
+            IncludeDocProperties=True,
+            IgnorePrintAreas=True,
+            OpenAfterPublish=False,
+        )
+        workbook.Close()
+    except Exception as e:  # noqa: BLE001
+        return f"ERROR! Microsoft Excel: {e.args[2][0]}"
+
+    try:
+        add_attachments(resolved, tmp, extra)
+    except Exception as e:  # noqa: BLE001
+        return f"ERROR! {e}"
+    else:
+        return ""
+
+
 def word_to_pdf(docx: Path, extra: dict[str, bytes]) -> str:
     """Use the Microsoft Word API (COM object) to export the `.docx` file.
 
@@ -288,7 +343,7 @@ def word_to_pdf(docx: Path, extra: dict[str, bytes]) -> str:
         try:
             word_app = LoadLibrary(cfg.wordapp, "com")
         except OSError:
-            word_app = "Converting a docx file is not supported by the server. Microsoft Word is not installed."
+            word_app = "Converting a .docx file is not supported by the server. Microsoft Word is not installed."
         else:
             word_app.lib.Visible = False
 
@@ -417,6 +472,9 @@ async def to_pdf(document: Path, extra: dict[str, bytes]) -> tuple[Path, str]:
             previous_sha256 = current_sha256
 
         return pdf, ""
+
+    if document.suffix == ".xlsx":
+        return pdf, excel_to_pdf(document, extra)
 
     return pdf, word_to_pdf(document, extra)
 

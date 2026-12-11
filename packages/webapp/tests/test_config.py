@@ -38,6 +38,7 @@ def test_default() -> None:
         '"currency": ["", ""]}).format(",.2f")(params.value)'
     )
     assert cfg.wordapp == "Word.Application"
+    assert cfg.excelapp == "Excel.Application"
     assert cfg.sha256_validation == {}
 
 
@@ -109,7 +110,8 @@ def test_load_all_options(tmp_path: Path) -> None:
             "static": "~/my/assets",
             "theme": "simplex",
             "verapdf": "~/verapdf/verapdf.bat",
-            "wordapp": "MS-Word-COM"
+            "wordapp": "MS-Word-COM",
+            "excelapp": "MS-Excel-COM"
             }""",
         encoding="utf-8",
     )
@@ -147,6 +149,7 @@ def test_load_all_options(tmp_path: Path) -> None:
     assert cfg.verapdf == (home / "verapdf/verapdf.bat").as_posix()
     assert cfg.set_props_delay == 0.025
     assert cfg.wordapp == "MS-Word-COM"
+    assert cfg.excelapp == "MS-Excel-COM"
 
     assert cfg.equipment_registers("Light") == [EquipmentRegister("Light", Path("tests/data/light"))]
     assert cfg.equipment_registers("Mass") == []
@@ -196,6 +199,7 @@ def test_load_logo_src_local_path(tmp_path: Path) -> None:
     assert cfg.price.currency.prefix == ""
     assert cfg.price.currency.suffix == ""
     assert cfg.wordapp == "Word.Application"
+    assert cfg.excelapp == "Excel.Application"
     assert cfg.sha256_validation == {}
 
 
@@ -234,6 +238,7 @@ def test_load_logo_src_https(tmp_path: Path) -> None:
     assert cfg.price.currency.prefix == ""
     assert cfg.price.currency.suffix == ""
     assert cfg.wordapp == "Word.Application"
+    assert cfg.excelapp == "Excel.Application"
     assert cfg.sha256_validation == {}
 
 
@@ -269,6 +274,7 @@ def test_load_navbar_colour_only(tmp_path: Path) -> None:
     assert cfg.price.currency.prefix == ""
     assert cfg.price.currency.suffix == ""
     assert cfg.wordapp == "Word.Application"
+    assert cfg.excelapp == "Excel.Application"
     assert cfg.sha256_validation == {}
 
 
@@ -319,6 +325,7 @@ def test_load_price_keys_missing(tmp_path: Path) -> None:
     assert cfg.theme == "BOOTSTRAP"
     assert cfg.set_props_delay == 0.01
     assert cfg.wordapp == "Word.Application"
+    assert cfg.excelapp == "Excel.Application"
     assert cfg.sha256_validation == {}
 
 
@@ -385,6 +392,7 @@ def test_load_sha256_validation_skip_missing(tmp_path: Path) -> None:
     assert cfg.theme == "BOOTSTRAP"
     assert cfg.set_props_delay == 0.01
     assert cfg.wordapp == "Word.Application"
+    assert cfg.excelapp == "Excel.Application"
 
 
 def test_load_sha256_validation_roots_missing(tmp_path: Path) -> None:
@@ -421,6 +429,7 @@ def test_load_sha256_validation_roots_missing(tmp_path: Path) -> None:
     assert cfg.theme == "BOOTSTRAP"
     assert cfg.set_props_delay == 0.01
     assert cfg.wordapp == "Word.Application"
+    assert cfg.excelapp == "Excel.Application"
 
 
 def test_load_sha256_validation_bad_keyword(tmp_path: Path) -> None:

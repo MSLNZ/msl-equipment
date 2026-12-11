@@ -157,6 +157,9 @@ class SHA256Validation:
 class Config:
     """Configuration for the web application."""
 
+    excelapp: str = "Excel.Application"
+    """Name of the COM object for the [Microsoft Excel Application](https://learn.microsoft.com/en-us/office/vba/api/overview/excel)."""
+
     git: str = "git"
     """Path to the [git](https://git-scm.com/) executable."""
 
@@ -206,7 +209,7 @@ class Config:
     """Path to the [veraPDF](https://verapdf.org/) executable."""
 
     wordapp: str = "Word.Application"
-    """Name of the COM object for the [Microsoft Word Application](https://learn.microsoft.com/en-us/office/vba/api/word.application)."""
+    """Name of the COM object for the [Microsoft Word Application](https://learn.microsoft.com/en-us/office/vba/api/overview/word)."""
 
     def equipment_registers(self, *teams: str) -> list[EquipmentRegister]:
         """Returns the equipment registers for the specified `team` names."""
@@ -224,6 +227,7 @@ class Config:
         d: dict[str, Any] = data  # pyright: ignore[reportUnknownVariableType]
         self.nmi = d.get("nmi", self.nmi)
         self.theme = d.get("theme", self.theme)
+        self.excelapp = d.get("excelapp", self.excelapp)
         self.wordapp = d.get("wordapp", self.wordapp)
         self.host = host or d.get("host", self.host)
         self.port = port or int(d.get("port", self.port))

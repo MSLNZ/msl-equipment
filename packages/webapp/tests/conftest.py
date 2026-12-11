@@ -42,3 +42,10 @@ except OSError:
     has_word_app = False
 else:
     has_word_app = True
+
+try:
+    excel_app = LoadLibrary(cfg.excelapp, "com")
+except OSError:
+    has_excel_app = False
+else:
+    has_excel_app = True

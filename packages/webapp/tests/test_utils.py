@@ -16,7 +16,7 @@ from msl.equipment_webapp.config import EquipmentRegister, SHA256Validation, cfg
 from msl.equipment_webapp.typing import Scope
 from pikepdf import Pdf
 
-from .conftest import has_pdflatex, has_vera_pdf, has_word_app
+from .conftest import has_excel_app, has_pdflatex, has_vera_pdf, has_word_app
 
 if TYPE_CHECKING:
     from msl.equipment_webapp.typing import AgGridData
@@ -267,7 +267,16 @@ def test_word_to_pdf_word_not_installed() -> None:
     cfg.wordapp = "MS.Word.Object"
     error = utils.word_to_pdf(Path("file.docx"), {})
     cfg.wordapp = wordapp
-    assert error == "Converting a docx file is not supported by the server. Microsoft Word is not installed."
+    assert error == "Converting a .docx file is not supported by the server. Microsoft Word is not installed."
+
+
+def test_excel_to_pdf_excel_not_installed() -> None:
+    utils.excel_app = None
+    excelapp = cfg.excelapp
+    cfg.excelapp = "MS.Excel.Object"
+    error = utils.excel_to_pdf(Path("file.xlsx"), {})
+    cfg.excelapp = excelapp
+    assert error == "Converting a .xlsx file is not supported by the server. Microsoft Excel is not installed."
 
 
 @pytest.mark.skipif(not has_word_app, reason="Microsoft Word is not installed")
@@ -279,6 +288,15 @@ def test_word_to_pdf_corrupt_file(tmp_path: Path) -> None:
     assert error.startswith("ERROR! Microsoft Word: Word experienced an error trying to open the file.")
 
 
+@pytest.mark.skipif(not has_excel_app, reason="Microsoft Excel is not installed")
+def test_excel_to_pdf_corrupt_file(tmp_path: Path) -> None:
+    utils.excel_app = None
+    file = tmp_path / "example.xlsx"
+    _ = file.write_bytes(b"1,2,3\n4,5,6\n")
+    error = utils.excel_to_pdf(file, {})
+    assert error.startswith("ERROR! Microsoft Excel: Excel cannot open the file")
+
+
 @pytest.mark.skipif(not has_word_app, reason="Microsoft Word is not installed")
 def test_word_to_pdf_success(tmp_path: Path) -> None:
     path = Path(__file__).parent / "data" / "Hello.docx"
@@ -288,6 +306,20 @@ def test_word_to_pdf_success(tmp_path: Path) -> None:
 
     pdf = tmp_path / "Hello.pdf"
     error = utils.word_to_pdf(docx, {})
+    assert not error
+    assert pdf.exists()
+    assert pdf.read_bytes().startswith(b"%PDF-")
+
+
+@pytest.mark.skipif(not has_excel_app, reason="Microsoft Excel is not installed")
+def test_excel_to_pdf_success(tmp_path: Path) -> None:
+    path = Path(__file__).parent / "data" / "Foo.xlsx"
+
+    xlsx = tmp_path / "Foo.xlsx"
+    _ = xlsx.write_bytes(path.read_bytes())
+
+    pdf = tmp_path / "Foo.pdf"
+    error = utils.excel_to_pdf(xlsx, {})
     assert not error
     assert pdf.exists()
     assert pdf.read_bytes().startswith(b"%PDF-")
@@ -306,6 +338,28 @@ async def test_convert_to_pdf_word(tmp_path: Path) -> None:
     pdf, error = await utils.convert_to_pdf("Hello.docx", docx.read_bytes(), {"irradiance.xlsx": extra})
     assert not error
     assert pdf["path"].name == "Hello.pdf"
+    assert pdf["content"].startswith(b"%PDF-")
+    assert pdf["mime_type"] == "application/pdf"
+    assert len(pdf["checksum"]) == 64
+
+    with Pdf.open(BytesIO(pdf["content"])) as f:
+        attached = f.attachments["irradiance.xlsx"].get_file()
+        assert attached.read_bytes() == extra
+
+
+@pytest.mark.anyio
+@pytest.mark.skipif(not has_excel_app, reason="Microsoft Excel is not installed")
+@pytest.mark.skipif(not has_vera_pdf, reason="veraPDF is not installed")
+async def test_convert_to_pdf_excel(tmp_path: Path) -> None:
+    path = Path(__file__).parent / "data" / "Foo.xlsx"
+
+    xlsx = tmp_path / "Foo.xlsx"
+    _ = xlsx.write_bytes(path.read_bytes())
+
+    extra = Path("tests/data/irradiance.xlsx").read_bytes()  # noqa: ASYNC240
+    pdf, error = await utils.convert_to_pdf("Foo.xlsx", xlsx.read_bytes(), {"irradiance.xlsx": extra})
+    assert not error
+    assert pdf["path"].name == "Foo.pdf"
     assert pdf["content"].startswith(b"%PDF-")
     assert pdf["mime_type"] == "application/pdf"
     assert len(pdf["checksum"]) == 64
@@ -1296,6 +1350,62 @@ def test_word_to_pdf_extra_success(tmp_path: Path) -> None:
         assert file.attachments["data.csv"].get_file().read_bytes() == b"1,2,3\n4,5,6"
 
 
+@pytest.mark.skipif(not has_excel_app, reason="Microsoft Excel is not installed")
+def test_excel_to_pdf_extra_success(tmp_path: Path) -> None:
+    path = Path(__file__).parent / "data" / "Foo.xlsx"
+
+    xlsx = tmp_path / "Foo.xlsx"
+    _ = xlsx.write_bytes(path.read_bytes())
+
+    pdf = tmp_path / "Foo.pdf"
+
+    extra = {
+        "metadata.json": b"""
+        {
+            "title": "(A fictitious) report on the calibration of a type-N male open, Sn: 54673",
+            "authors": ["Measurement Standards Laboratory of New Zealand"],
+            "keywords": {
+                "Document": "Calibration Report",
+                "Issued": "19/02/2018",
+                "Year": "2018",
+                "Section": "Electrical",
+                "Section Report Number": "S2456"
+            }
+        }""",
+        "data.csv": b"1,2,3\n4,5,6",
+    }
+
+    error = utils.excel_to_pdf(xlsx, extra)
+    assert not error
+    assert pdf.exists()
+    assert pdf.read_bytes().startswith(b"%PDF-")
+
+    with Pdf.open(pdf) as file:
+        with file.open_metadata() as m:
+            assert m["dc:title"] == "(A fictitious) report on the calibration of a type-N male open, Sn: 54673"
+            assert m["dc:creator"] == ["Measurement Standards Laboratory of New Zealand"]
+
+            # In pikepdf v10.13.0, m["dc:subject"] became a `set`, before it was a `list`
+            # pikepdf v10.13.0 supports Python >=3.10
+            dc_subject: set[str] | list[str] = m["dc:subject"]
+            if isinstance(dc_subject, list) and sys.version_info[:2] < (3, 10):
+                dc_subject = set(dc_subject)
+
+            assert dc_subject == {
+                "Document: Calibration Report",
+                "Issued: 19/02/2018",
+                "Year: 2018",
+                "Section: Electrical",
+                "Section Report Number: S2456",
+            }
+
+        assert file.docinfo["/Keywords"] == (
+            "Document: Calibration Report, Issued: 19/02/2018, Year: 2018, "
+            "Section: Electrical, Section Report Number: S2456"
+        )
+        assert file.attachments["data.csv"].get_file().read_bytes() == b"1,2,3\n4,5,6"
+
+
 @pytest.mark.skipif(not has_word_app, reason="Microsoft Word is not installed")
 def test_word_to_pdf_metadata_json_invalid_json(tmp_path: Path) -> None:
     path = Path(__file__).parent / "data" / "Hello.docx"
@@ -1309,6 +1419,23 @@ def test_word_to_pdf_metadata_json_invalid_json(tmp_path: Path) -> None:
     extra = {"metadata.json": b"title=whatever"}
 
     error = utils.word_to_pdf(docx, extra)
+    assert error == "ERROR! metadata.json invalid: Expecting value: line 1 column 1 (char 0)"
+    assert not pdf.exists()
+
+
+@pytest.mark.skipif(not has_excel_app, reason="Microsoft Excel is not installed")
+def test_excel_to_pdf_metadata_json_invalid_json(tmp_path: Path) -> None:
+    path = Path(__file__).parent / "data" / "Foo.xlsx"
+
+    xlsx = tmp_path / "Foo.xlsx"
+    _ = xlsx.write_bytes(path.read_bytes())
+
+    pdf = tmp_path / "Foo.pdf"
+
+    # not valid JSON
+    extra = {"metadata.json": b"title=whatever"}
+
+    error = utils.excel_to_pdf(xlsx, extra)
     assert error == "ERROR! metadata.json invalid: Expecting value: line 1 column 1 (char 0)"
     assert not pdf.exists()
 
@@ -1330,6 +1457,23 @@ def test_word_to_pdf_metadata_json_invalid_xmp_type(tmp_path: Path) -> None:
     assert not pdf.exists()
 
 
+@pytest.mark.skipif(not has_excel_app, reason="Microsoft Excel is not installed")
+def test_excel_to_pdf_metadata_json_invalid_xmp_type(tmp_path: Path) -> None:
+    path = Path(__file__).parent / "data" / "Foo.xlsx"
+
+    xlsx = tmp_path / "Foo.xlsx"
+    _ = xlsx.write_bytes(path.read_bytes())
+
+    pdf = tmp_path / "Foo.pdf"
+
+    # authors must be a list or set
+    extra = {"metadata.json": b"""{"title": "hi", "authors": true}"""}
+
+    error = utils.excel_to_pdf(xlsx, extra)
+    assert error.startswith("ERROR! metadata.json invalid:")
+    assert not pdf.exists()
+
+
 @pytest.mark.skipif(not has_word_app, reason="Microsoft Word is not installed")
 def test_word_to_pdf_metadata_json_decode_error(tmp_path: Path) -> None:
     path = Path(__file__).parent / "data" / "Hello.docx"
@@ -1343,5 +1487,22 @@ def test_word_to_pdf_metadata_json_decode_error(tmp_path: Path) -> None:
     extra = {"metadata.json": b"""{"authors": ["me", "you",]"""}
 
     error = utils.word_to_pdf(docx, extra)
+    assert error.startswith("ERROR! metadata.json invalid:")
+    assert not pdf.exists()
+
+
+@pytest.mark.skipif(not has_excel_app, reason="Microsoft Excel is not installed")
+def test_excel_to_pdf_metadata_json_decode_error(tmp_path: Path) -> None:
+    path = Path(__file__).parent / "data" / "Foo.xlsx"
+
+    xlsx = tmp_path / "Foo.xlsx"
+    _ = xlsx.write_bytes(path.read_bytes())
+
+    pdf = tmp_path / "Hello.pdf"
+
+    # Illegal trailing comma
+    extra = {"metadata.json": b"""{"authors": ["me", "you",]"""}
+
+    error = utils.excel_to_pdf(xlsx, extra)
     assert error.startswith("ERROR! metadata.json invalid:")
     assert not pdf.exists()

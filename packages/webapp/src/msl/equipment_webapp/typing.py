@@ -56,7 +56,7 @@ class Scope(TypedDict):
 
 
 class PDFFile(TypedDict):
-    """Information about a PDF file."""
+    """Information about a PDF/A-3 file."""
 
     path: Path
     content: bytes

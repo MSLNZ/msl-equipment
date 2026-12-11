@@ -233,7 +233,7 @@ async def pdf(
     source: Annotated[UploadFile, File(description=f"A {' or '.join(ext)} file to convert.")],
     attach: Annotated[
         Optional[List[UploadFile]],  # pyright: ignore[reportDeprecated]  # noqa: UP006, UP045
-        File(description="Attachments to embed in the PDF (and missing LaTeX files)."),
+        File(description="Attachments to embed in the PDF/A-3 (and missing LaTeX files)."),
         WithJsonSchema(
             {  # https://github.com/fastapi/fastapi/discussions/14975
                 "type": "array",
@@ -249,7 +249,7 @@ async def pdf(
         raise HTTPException(status_code=400, detail=detail)
 
     if not source.filename.endswith(utils.CONVERT_EXTENSIONS):
-        detail = f"Unsupported file extension. Must be one of {' or '.join(utils.CONVERT_EXTENSIONS)}"
+        detail = f"Unsupported file extension. Must be one of: {' '.join(utils.CONVERT_EXTENSIONS)}"
         raise HTTPException(status_code=415, detail=detail)
 
     content = await source.read()

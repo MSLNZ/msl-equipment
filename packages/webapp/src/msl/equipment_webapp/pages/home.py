@@ -119,13 +119,13 @@ specify multiple `team`s by repeating the `team=value` pair.
 pdf_help = """
 ##### Create a PDF/A-3 document
 
-Upload a $\\LaTeX$ or Microsoft Word/Excel document to convert it to the PDF/A-3 format with digital
-files embedded. After the PDF document is produced, the [veraPDF](https://verapdf.org/) tool
-verifies that it complies with the PDF/A-3 standard, the SHA-256 checksum is displayed and the PDF
-document is available to download.
+Upload a $\\LaTeX$, Microsoft Word/Excel or PDF document to convert it to the PDF/A-3 format with
+files embedded. After the PDF/A-3 document is produced, the [veraPDF](https://verapdf.org/) tool
+verifies that it complies with the PDF/A-3 standard, the SHA-256 checksum is displayed and the
+PDF/A-3 document is available to download.
 
 When converting a Microsoft Word/Excel document, all extra files that are uploaded are embedded in the
-PDF file, except if the filename is `metadata.json`. If a `metadata.json` file is uploaded, the
+PDF/A-3 file, except if the filename is `metadata.json`. If a `metadata.json` file is uploaded, the
 content of the file creates [XMP metadata](https://en.wikipedia.org/wiki/Extensible_Metadata_Platform).
 This file consists of a [JSON](https://www.json.org/) object that may contain the following data,
 
@@ -155,10 +155,10 @@ When converting a $\\LaTeX$ document, all uploaded files are saved to the same t
 before running `pdflatex`. As such, when a $\\LaTeX$ document is compiled, all file references must
 be to files in the same directory. If you prefer to retain a subdirectory structure, you must use
 the [API](api/docs#/Report%20Generation/pdf_api_pdf_post). The $\\LaTeX$ document must specify which
-of the extra files that are uploaded are to be embedded in the PDF file and which files (if any)
+of the extra files that are uploaded are to be embedded in the PDF/A-3 file and which files (if any)
 are required (but missing) for the build process. Typically, you would only upload extra files that
-are to be embedded in the PDF, as the build requirements *should* already be available on the computer
-running the web server.
+are to be embedded in the PDF/A-3 file, as the build requirements *should* already be available on
+the computer running the web server.
 """
 
 

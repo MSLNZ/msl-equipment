@@ -1506,3 +1506,56 @@ def test_excel_to_pdf_metadata_json_decode_error(tmp_path: Path) -> None:
     error = utils.excel_to_pdf(xlsx, extra)
     assert error.startswith("ERROR! metadata.json invalid:")
     assert not pdf.exists()
+
+
+@pytest.mark.anyio
+@pytest.mark.skipif(not has_vera_pdf, reason="veraPDF is not installed")
+async def test_convert_to_pdf_pdf(tmp_path: Path) -> None:
+    path = Path(__file__).parent / "data" / "veraPDF test suite 6-8-t02-pass-a.pdf"
+
+    src = tmp_path / "Standard.pdf"
+    _ = src.write_bytes(path.read_bytes())
+
+    extra = Path("tests/data/irradiance.xlsx").read_bytes()  # noqa: ASYNC240
+    pdf, error = await utils.convert_to_pdf("Standard.pdf", src.read_bytes(), {"irradiance.xlsx": extra})
+    assert not error
+    assert pdf["path"].name == "Standard.pdf"
+    assert pdf["content"].startswith(b"%PDF-")
+    assert pdf["mime_type"] == "application/pdf"
+    assert len(pdf["checksum"]) == 64
+
+    with Pdf.open(BytesIO(pdf["content"])) as f:
+        attached = f.attachments["irradiance.xlsx"].get_file()
+        assert attached.read_bytes() == extra
+
+
+@pytest.mark.anyio
+async def test_to_pdf_pdf(tmp_path: Path) -> None:
+    path = Path(__file__).parent / "data" / "veraPDF test suite 6-8-t02-pass-a.pdf"
+
+    src = tmp_path / "Standard.pdf"
+    _ = src.write_bytes(path.read_bytes())
+
+    extra = Path("tests/data/irradiance.xlsx").read_bytes()  # noqa: ASYNC240
+    pdf, error = await utils.to_pdf(src, {"irradiance.xlsx": extra})
+    assert not error
+    assert pdf is src
+
+    with Pdf.open(BytesIO(pdf.read_bytes())) as f:
+        attached = f.attachments["irradiance.xlsx"].get_file()
+        assert attached.read_bytes() == extra
+
+
+@pytest.mark.anyio
+async def test_to_pdf_standard_pdf_add_attachments_fails(tmp_path: Path) -> None:
+    path = Path(__file__).parent / "data" / "veraPDF test suite 6-8-t02-pass-a.pdf"
+
+    src = tmp_path / "Standard.pdf"
+    _ = src.write_bytes(path.read_bytes())
+
+    # not valid JSON
+    extra = {"metadata.json": b"title=whatever"}
+
+    p, error = await utils.to_pdf(src, extra)
+    assert p is src
+    assert error == "ERROR! metadata.json invalid: Expecting value: line 1 column 1 (char 0)"

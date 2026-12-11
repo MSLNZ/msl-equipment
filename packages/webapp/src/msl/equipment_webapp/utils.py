@@ -1,6 +1,6 @@
 """Common utility functions."""
 
-# cSpell: ignore nonstopmode localname doseq
+# cSpell: ignore nonstopmode localname doseq pdfa
 from __future__ import annotations
 
 import asyncio
@@ -93,7 +93,7 @@ SEARCH_COLUMNS: AgGridColumns = [
     {"field": "Serial", "flex": 1},
 ]
 
-CONVERT_EXTENSIONS: tuple[str, ...] = (".docx", ".tex", ".xlsx")
+CONVERT_EXTENSIONS: tuple[str, ...] = (".docx", ".pdf", ".tex", ".xlsx")
 
 BOOLEAN_TRUE: set[str] = {"1", "on", "t", "true", "y", "yes"}
 
@@ -201,7 +201,7 @@ async def git_pull(
 
 
 async def convert_to_pdf(filename: str, content: bytes, extra: dict[str, bytes]) -> tuple[PDFFile, str]:
-    """Convert a LaTeX or Microsoft Word/Excel document to PDF.
+    """Convert a LaTeX, Microsoft Word/Excel or PDF document to PDF/A-3.
 
     Args:
         filename: The file name of the source document to convert.
@@ -210,7 +210,7 @@ async def convert_to_pdf(filename: str, content: bytes, extra: dict[str, bytes])
             A mapping between file names and file content.
 
     Returns:
-        Information about the converted PDF and an error message (if an error occurred).
+        Information about the converted PDF/A-3 and an error message (if an error occurred).
     """
     with TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
@@ -382,17 +382,17 @@ def word_to_pdf(docx: Path, extra: dict[str, bytes]) -> str:
         return ""
 
 
-def add_attachments(docx: Path, tmp: Path, extra: dict[str, bytes]) -> None:
+def add_attachments(original: Path, tmp: Path, extra: dict[str, bytes]) -> None:
     """Add attachments to a PDF.
 
     Args:
-        docx: The path to the `.docx` file. Only used to create a filename of the PDF.
-        tmp: The path to the temporary PDF file that was exported by Word.
+        original: The path to the original file. Only used to create a filename of the PDF.
+        tmp: The path to the temporary PDF file that was exported by Word/Excel.
         extra: Extra files that were uploaded to be embedded as attachments.
             A mapping between the uploaded file path and the file content.
     """
     now = encode_pdf_date(datetime.now().astimezone())
-    with Pdf.open(tmp) as pdf:
+    with Pdf.open(tmp, allow_overwriting_input=True) as pdf:
         af_entries = list(pdf.Root.get("/AF", Array()))
         for filepath, content in extra.items():
             filename = Path(filepath).name
@@ -416,7 +416,7 @@ def add_attachments(docx: Path, tmp: Path, extra: dict[str, bytes]) -> None:
         if extra:
             pdf.Root.PageMode = Name.UseAttachments
         pdf.Root.AF = pdf.make_indirect(Array(af_entries))
-        pdf.save(docx.with_suffix(".pdf"))
+        pdf.save(original.with_suffix(".pdf"), preserve_pdfa=True)
 
 
 def add_metadata(pdf: Pdf, filename: str, content: bytes) -> None:
@@ -434,8 +434,8 @@ def add_metadata(pdf: Pdf, filename: str, content: bytes) -> None:
         raise ValueError(msg) from None
 
 
-async def to_pdf(document: Path, extra: dict[str, bytes]) -> tuple[Path, str]:
-    """Convert a file to PDF.
+async def to_pdf(document: Path, extra: dict[str, bytes]) -> tuple[Path, str]:  # noqa: C901, PLR0911
+    """Convert a file to PDF (or add attachments or XMP metadata to an existing PDF).
 
     Args:
         document: The path to the document to convert.
@@ -445,6 +445,14 @@ async def to_pdf(document: Path, extra: dict[str, bytes]) -> tuple[Path, str]:
     Returns:
         The path to the PDF that was created and an error message, if an error occurred.
     """
+    if document.suffix == ".pdf":
+        try:
+            add_attachments(document, document, extra)
+        except Exception as e:  # noqa: BLE001
+            return document, f"ERROR! {e}"
+        else:
+            return document, ""
+
     pdf = document.with_suffix(".pdf")
     if document.suffix == ".tex":
         for filepath, contents in extra.items():

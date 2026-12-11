@@ -244,48 +244,55 @@ class MilliK(MultiInterface, manufacturer=r"Iso.*Tech.*", model=r"milli.*K.*", f
             n: The number of readings to acquire.
 
         Returns:
-            A list of `n` readings or a single value if only one reading is requested.
+            A list of `n` values or a single value if only one reading is requested.
         """
         cfg = self.channel_configuration.get(channel)
         if cfg is None:
-            msg = f"Please first configure channel {channel} before attempting to read values"
+            msg = f"Please configure channel {channel} before attempting to read values"
             raise ValueError(msg)
 
+        # fmt: off
         if isinstance(cfg, Resistance):
-            commands = [
-                f"SENSE:CHANNEL {channel}",
-                "SENSE:FUNCTION RESISTANCE",
-                f"SENSE:RESISTANCE:RANGE {cfg.range}",
-                f"SENSE:RESISTANCE:WIRES {cfg.wires}",
-                f"SENSE:CURRENT {cfg.current}",
-            ]
+            commands = (
+                f"SENSE:CHANNEL {channel};"
+                "SENSE:FUNCTION RESISTANCE;"
+                f"SENSE:RESISTANCE:RANGE {cfg.range};"
+                f"SENSE:RESISTANCE:WIRES {cfg.wires};"
+                f"SENSE:CURRENT {cfg.current}"
+            )
         elif isinstance(cfg, Voltage):
-            commands = [
-                f"SENSE:CHANNEL {channel}",
-                "SENSE:FUNCTION VOLTAGE",
-                f"SENSE:PROBE {cfg.thermocouple}",
-                f"SENSE:RJC {cfg.rjc}",
-            ]
+            commands = (
+                f"SENSE:CHANNEL {channel};"
+                "SENSE:FUNCTION VOLTAGE;"
+                f"SENSE:PROBE {cfg.thermocouple};"
+                f"SENSE:RJC {cfg.rjc}"
+            )
         else:
-            commands = ["SENSE:CHANNEL 3", "SENSE:FUNCTION CURRENT"]
+            commands = (
+                "SENSE:CHANNEL 3;"
+                "SENSE:FUNCTION CURRENT"
+            )
+        # fmt: on
 
-        # The milliK response is not reliable when "READ?" is appended to the `commands`
-        # Writing the configuration and then reading the appropriate number of times is more reliable
-        # The manual states "The READ? command makes all the measurements and then returns them in one burst
-        # at the end of the sequence (rather than as they are made)" however, this does not appear to be true.
-        # Multiple self.read() are required.
-        _ = self.write(";".join(commands))
-        _ = self.write(f"READ? {n}" if n > 1 else "READ?")
-        reply = ",".join(self.read() for _ in range(n))
+        # The milliK response is not reliable when "READ?" is appended to `commands`
+        # and sent to the device in a single write(). When "READ?" was appended to
+        # the configuration `commands` the value in the response did not always
+        # correspond to the channel that was just configured. Writing the configuration
+        # commands, then writing READ?, then calling read() the appropriate number of
+        # times is reliable to get a response for the channel that was just configured.
+        _ = self.write(commands)
+        _ = self.write(f"READ? {n}")
+        reads = [self.read() for _ in range(n)]
 
         try:
-            readings = list(map(float, reply.split(",")))
+            values = list(map(float, reads))
         except ValueError:
+            reply = ",".join(reads)
             raise MSLConnectionError(self, f"Cannot map reply to float, {reply!r}") from None
 
-        if len(readings) == 1:
-            return readings[0]
-        return readings
+        if len(values) == 1:
+            return values[0]
+        return values
 
 
 def _find_channel_numbers(instance: Message) -> tuple[list[str], list[int]]:

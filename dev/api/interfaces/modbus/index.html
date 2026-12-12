@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -13,6 +15,8 @@
         <link rel="canonical" href="https://github.com/MSLNZ/msl-equipment/dev/api/interfaces/modbus/">
       
       
+      
+      
         <link rel="prev" href="../hislip/">
       
       
@@ -23,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -31,10 +35,16 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -48,14 +58,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
     
-      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
-    
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -76,14 +84,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#modbus" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -103,12 +108,13 @@
     <a href="../../.." title="MSL Equipment" class="md-header__button md-logo" aria-label="MSL Equipment" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -172,57 +178,29 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/MSLNZ/msl-equipment/" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
     
@@ -237,13 +215,23 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../.." class="md-tabs__link">
           
-  
-  
-    
   
   Overview
 
@@ -259,13 +247,25 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../getting-started/" class="md-tabs__link">
           
-  
-  
-    
   
   Getting Started
 
@@ -281,13 +281,79 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../schema/" class="md-tabs__link">
           
-  
-  
-    
   
   Schema Classes
 
@@ -305,13 +371,35 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
         <a href="../../" class="md-tabs__link">
           
-  
-  
-    
   
   API
 
@@ -327,13 +415,59 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../resources/" class="md-tabs__link">
           
-  
-  
-    
   
   Resources
 
@@ -352,9 +486,6 @@
       <a href="../../../validate/" class="md-tabs__link">
         
   
-  
-    
-  
   Validate
 
       </a>
@@ -370,9 +501,6 @@
     <li class="md-tabs__item">
       <a href="../../../webapp/" class="md-tabs__link">
         
-  
-  
-    
   
   WebApp
 
@@ -412,7 +540,7 @@
     <a href="../../.." title="MSL Equipment" class="md-nav__button md-logo" aria-label="MSL Equipment" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     MSL Equipment
@@ -422,7 +550,7 @@
       <a href="https://github.com/MSLNZ/msl-equipment/" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
@@ -471,8 +599,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -488,21 +615,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Overview
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Overview
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -515,8 +642,7 @@
   <span class="md-ellipsis">
     
   
-    Release Notes
-  
+  Release Notes
 
     
   </span>
@@ -527,10 +653,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -543,8 +669,7 @@
   <span class="md-ellipsis">
     
   
-    License
-  
+  License
 
     
   </span>
@@ -555,10 +680,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -605,8 +731,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -622,21 +747,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Getting Started
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Getting Started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -649,8 +774,7 @@
   <span class="md-ellipsis">
     
   
-    Equipment Registers
-  
+  Equipment Registers
 
     
   </span>
@@ -661,10 +785,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -677,8 +801,7 @@
   <span class="md-ellipsis">
     
   
-    Connections
-  
+  Connections
 
     
   </span>
@@ -689,10 +812,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -705,8 +828,7 @@
   <span class="md-ellipsis">
     
   
-    Configuration Files
-  
+  Configuration Files
 
     
   </span>
@@ -717,10 +839,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -821,8 +944,7 @@
   <span class="md-ellipsis">
     
   
-    Schema Classes
-  
+  Schema Classes
 
     
   </span>
@@ -838,21 +960,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Schema Classes
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Schema Classes
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -865,8 +987,7 @@
   <span class="md-ellipsis">
     
   
-    AcceptanceCriteria
-  
+  AcceptanceCriteria
 
     
   </span>
@@ -877,10 +998,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -893,8 +1014,7 @@
   <span class="md-ellipsis">
     
   
-    Accessories
-  
+  Accessories
 
     
   </span>
@@ -905,10 +1025,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -921,8 +1041,7 @@
   <span class="md-ellipsis">
     
   
-    Adjustment
-  
+  Adjustment
 
     
   </span>
@@ -933,10 +1052,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -949,8 +1068,7 @@
   <span class="md-ellipsis">
     
   
-    Alteration
-  
+  Alteration
 
     
   </span>
@@ -961,10 +1079,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -977,8 +1095,7 @@
   <span class="md-ellipsis">
     
   
-    Any
-  
+  Any
 
     
   </span>
@@ -989,10 +1106,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1005,8 +1122,7 @@
   <span class="md-ellipsis">
     
   
-    CapitalExpenditure
-  
+  CapitalExpenditure
 
     
   </span>
@@ -1017,10 +1133,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1033,8 +1149,7 @@
   <span class="md-ellipsis">
     
   
-    Competency
-  
+  Competency
 
     
   </span>
@@ -1045,10 +1160,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1061,8 +1176,7 @@
   <span class="md-ellipsis">
     
   
-    CompletedTask
-  
+  CompletedTask
 
     
   </span>
@@ -1073,10 +1187,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1089,8 +1203,7 @@
   <span class="md-ellipsis">
     
   
-    Component
-  
+  Component
 
     
   </span>
@@ -1101,10 +1214,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1117,8 +1230,7 @@
   <span class="md-ellipsis">
     
   
-    Conditions
-  
+  Conditions
 
     
   </span>
@@ -1129,10 +1241,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1145,8 +1257,7 @@
   <span class="md-ellipsis">
     
   
-    CVDEquation
-  
+  CVDEquation
 
     
   </span>
@@ -1157,10 +1268,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1173,8 +1284,7 @@
   <span class="md-ellipsis">
     
   
-    Deserialised
-  
+  Deserialised
 
     
   </span>
@@ -1185,10 +1295,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1201,8 +1311,7 @@
   <span class="md-ellipsis">
     
   
-    DigitalReport
-  
+  DigitalReport
 
     
   </span>
@@ -1213,10 +1322,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1229,8 +1338,7 @@
   <span class="md-ellipsis">
     
   
-    Equation
-  
+  Equation
 
     
   </span>
@@ -1241,10 +1349,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1257,8 +1365,7 @@
   <span class="md-ellipsis">
     
   
-    Equipment
-  
+  Equipment
 
     
   </span>
@@ -1269,10 +1376,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1285,8 +1392,7 @@
   <span class="md-ellipsis">
     
   
-    File
-  
+  File
 
     
   </span>
@@ -1297,10 +1403,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1313,8 +1419,7 @@
   <span class="md-ellipsis">
     
   
-    Financial
-  
+  Financial
 
     
   </span>
@@ -1325,10 +1430,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1341,8 +1446,7 @@
   <span class="md-ellipsis">
     
   
-    Firmware
-  
+  Firmware
 
     
   </span>
@@ -1353,10 +1457,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1369,8 +1473,7 @@
   <span class="md-ellipsis">
     
   
-    Maintenance
-  
+  Maintenance
 
     
   </span>
@@ -1381,10 +1484,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1397,8 +1500,7 @@
   <span class="md-ellipsis">
     
   
-    Measurand
-  
+  Measurand
 
     
   </span>
@@ -1409,10 +1511,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1425,8 +1527,7 @@
   <span class="md-ellipsis">
     
   
-    PerformanceCheck
-  
+  PerformanceCheck
 
     
   </span>
@@ -1437,10 +1538,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1453,8 +1554,7 @@
   <span class="md-ellipsis">
     
   
-    PlannedTask
-  
+  PlannedTask
 
     
   </span>
@@ -1465,10 +1565,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1481,8 +1581,7 @@
   <span class="md-ellipsis">
     
   
-    QualityManual
-  
+  QualityManual
 
     
   </span>
@@ -1493,10 +1592,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1509,8 +1608,7 @@
   <span class="md-ellipsis">
     
   
-    ReferenceMaterials
-  
+  ReferenceMaterials
 
     
   </span>
@@ -1521,10 +1619,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1537,8 +1635,7 @@
   <span class="md-ellipsis">
     
   
-    Register
-  
+  Register
 
     
   </span>
@@ -1549,10 +1646,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1565,8 +1662,7 @@
   <span class="md-ellipsis">
     
   
-    Report
-  
+  Report
 
     
   </span>
@@ -1577,10 +1673,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1593,8 +1689,7 @@
   <span class="md-ellipsis">
     
   
-    Specifications
-  
+  Specifications
 
     
   </span>
@@ -1605,10 +1700,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1621,8 +1716,7 @@
   <span class="md-ellipsis">
     
   
-    SpecifiedRequirements
-  
+  SpecifiedRequirements
 
     
   </span>
@@ -1633,10 +1727,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1649,8 +1743,7 @@
   <span class="md-ellipsis">
     
   
-    Status
-  
+  Status
 
     
   </span>
@@ -1661,10 +1754,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1677,8 +1770,7 @@
   <span class="md-ellipsis">
     
   
-    Table
-  
+  Table
 
     
   </span>
@@ -1689,10 +1781,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1754,8 +1847,7 @@
   <span class="md-ellipsis">
     
   
-    API
-  
+  API
 
     
   </span>
@@ -1771,21 +1863,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    API
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  API
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -1798,8 +1890,7 @@
   <span class="md-ellipsis">
     
   
-    Config
-  
+  Config
 
     
   </span>
@@ -1810,10 +1901,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1826,8 +1917,7 @@
   <span class="md-ellipsis">
     
   
-    Connection
-  
+  Connection
 
     
   </span>
@@ -1838,10 +1928,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1854,8 +1944,7 @@
   <span class="md-ellipsis">
     
   
-    Readings
-  
+  Readings
 
     
   </span>
@@ -1866,10 +1955,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1882,8 +1971,7 @@
   <span class="md-ellipsis">
     
   
-    enumerations
-  
+  enumerations
 
     
   </span>
@@ -1894,10 +1982,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1910,8 +1998,7 @@
   <span class="md-ellipsis">
     
   
-    exceptions
-  
+  exceptions
 
     
   </span>
@@ -1922,10 +2009,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1938,8 +2025,7 @@
   <span class="md-ellipsis">
     
   
-    typing
-  
+  typing
 
     
   </span>
@@ -1950,10 +2036,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -2013,8 +2099,7 @@
   <span class="md-ellipsis">
     
   
-    Interfaces
-  
+  Interfaces
 
     
   </span>
@@ -2030,21 +2115,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4_8">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Interfaces
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4_8">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Interfaces
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -2057,8 +2142,7 @@
   <span class="md-ellipsis">
     
   
-    FTDI
-  
+  FTDI
 
     
   </span>
@@ -2069,10 +2153,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2085,8 +2169,7 @@
   <span class="md-ellipsis">
     
   
-    GPIB
-  
+  GPIB
 
     
   </span>
@@ -2097,10 +2180,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2113,8 +2196,7 @@
   <span class="md-ellipsis">
     
   
-    HiSLIP
-  
+  HiSLIP
 
     
   </span>
@@ -2125,10 +2207,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -2137,7 +2219,7 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -2150,8 +2232,7 @@
   <span class="md-ellipsis">
     
   
-    Modbus
-  
+  Modbus
 
     
   </span>
@@ -2161,15 +2242,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Modbus
-  
+  Modbus
 
     
   </span>
@@ -2180,7 +2260,8 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -2189,16 +2270,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#modbus-prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Prerequisites
-      
+      </span>
     </span>
   </a>
   
@@ -2207,21 +2288,21 @@
         <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Modbus
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Modbus">
+    <nav class="md-nav" aria-label="Modbus">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.equipment" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;equipment
-      
+      </span>
     </span>
   </a>
   
@@ -2230,9 +2311,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.interface" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;interface
-      
+      </span>
     </span>
   </a>
   
@@ -2241,9 +2322,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.timeout" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;timeout
-      
+      </span>
     </span>
   </a>
   
@@ -2252,9 +2333,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.disconnect" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;disconnect
-      
+      </span>
     </span>
   </a>
   
@@ -2263,9 +2344,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.mask_write_register" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;mask_write_register
-      
+      </span>
     </span>
   </a>
   
@@ -2274,9 +2355,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.read" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read
-      
+      </span>
     </span>
   </a>
   
@@ -2285,9 +2366,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.read_coils" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read_coils
-      
+      </span>
     </span>
   </a>
   
@@ -2296,9 +2377,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.read_device_identification" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read_device_identification
-      
+      </span>
     </span>
   </a>
   
@@ -2307,9 +2388,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.read_discrete_inputs" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read_discrete_inputs
-      
+      </span>
     </span>
   </a>
   
@@ -2318,9 +2399,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.read_exception_status" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read_exception_status
-      
+      </span>
     </span>
   </a>
   
@@ -2329,9 +2410,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.read_holding_registers" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read_holding_registers
-      
+      </span>
     </span>
   </a>
   
@@ -2340,9 +2421,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.read_input_registers" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read_input_registers
-      
+      </span>
     </span>
   </a>
   
@@ -2351,9 +2432,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.read_write_registers" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read_write_registers
-      
+      </span>
     </span>
   </a>
   
@@ -2362,9 +2443,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.reconnect" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;reconnect
-      
+      </span>
     </span>
   </a>
   
@@ -2373,9 +2454,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.to_register_values" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;to_register_values
-      
+      </span>
     </span>
   </a>
   
@@ -2384,9 +2465,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.write" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;write
-      
+      </span>
     </span>
   </a>
   
@@ -2395,9 +2476,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.write_coil" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;write_coil
-      
+      </span>
     </span>
   </a>
   
@@ -2406,9 +2487,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.write_coils" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;write_coils
-      
+      </span>
     </span>
   </a>
   
@@ -2417,9 +2498,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.write_register" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;write_register
-      
+      </span>
     </span>
   </a>
   
@@ -2428,9 +2509,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.write_registers" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;write_registers
-      
+      </span>
     </span>
   </a>
   
@@ -2444,21 +2525,21 @@
         <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ModbusIdentification
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" ModbusIdentification">
+    <nav class="md-nav" aria-label="ModbusIdentification">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification.code_id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;code_id
-      
+      </span>
     </span>
   </a>
   
@@ -2467,9 +2548,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification.conformity" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;conformity
-      
+      </span>
     </span>
   </a>
   
@@ -2478,9 +2559,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification.device_id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;device_id
-      
+      </span>
     </span>
   </a>
   
@@ -2489,9 +2570,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification.function_code" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;function_code
-      
+      </span>
     </span>
   </a>
   
@@ -2500,9 +2581,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification.mei_type" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;mei_type
-      
+      </span>
     </span>
   </a>
   
@@ -2511,9 +2592,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification.more_follows" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;more_follows
-      
+      </span>
     </span>
   </a>
   
@@ -2522,9 +2603,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification.next_object_id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;next_object_id
-      
+      </span>
     </span>
   </a>
   
@@ -2533,9 +2614,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification.objects" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;objects
-      
+      </span>
     </span>
   </a>
   
@@ -2544,9 +2625,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification.get" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;get
-      
+      </span>
     </span>
   </a>
   
@@ -2560,21 +2641,21 @@
         <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusObject" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ModbusObject
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" ModbusObject">
+    <nav class="md-nav" aria-label="ModbusObject">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusObject.id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;id
-      
+      </span>
     </span>
   </a>
   
@@ -2583,9 +2664,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusObject.value" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;value
-      
+      </span>
     </span>
   </a>
   
@@ -2599,21 +2680,21 @@
         <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ModbusResponse
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" ModbusResponse">
+    <nav class="md-nav" aria-label="ModbusResponse">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.count" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;count
-      
+      </span>
     </span>
   </a>
   
@@ -2622,9 +2703,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.data" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;data
-      
+      </span>
     </span>
   </a>
   
@@ -2633,9 +2714,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.device_id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;device_id
-      
+      </span>
     </span>
   </a>
   
@@ -2644,9 +2725,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.function_code" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;function_code
-      
+      </span>
     </span>
   </a>
   
@@ -2655,9 +2736,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.array" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;array
-      
+      </span>
     </span>
   </a>
   
@@ -2666,9 +2747,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.bits" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;bits
-      
+      </span>
     </span>
   </a>
   
@@ -2677,9 +2758,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.decode" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;decode
-      
+      </span>
     </span>
   </a>
   
@@ -2688,9 +2769,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.float32" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;float32
-      
+      </span>
     </span>
   </a>
   
@@ -2699,9 +2780,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.float64" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;float64
-      
+      </span>
     </span>
   </a>
   
@@ -2710,9 +2791,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.int16" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;int16
-      
+      </span>
     </span>
   </a>
   
@@ -2721,9 +2802,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.int32" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;int32
-      
+      </span>
     </span>
   </a>
   
@@ -2732,9 +2813,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.int64" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;int64
-      
+      </span>
     </span>
   </a>
   
@@ -2743,9 +2824,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.uint16" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;uint16
-      
+      </span>
     </span>
   </a>
   
@@ -2754,9 +2835,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.uint32" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;uint32
-      
+      </span>
     </span>
   </a>
   
@@ -2765,9 +2846,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.uint64" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;uint64
-      
+      </span>
     </span>
   </a>
   
@@ -2776,9 +2857,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.unpack" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;unpack
-      
+      </span>
     </span>
   </a>
   
@@ -2796,10 +2877,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2812,8 +2893,7 @@
   <span class="md-ellipsis">
     
   
-    Prologix
-  
+  Prologix
 
     
   </span>
@@ -2824,10 +2904,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2840,8 +2920,7 @@
   <span class="md-ellipsis">
     
   
-    SDK
-  
+  SDK
 
     
   </span>
@@ -2852,10 +2931,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2868,8 +2947,7 @@
   <span class="md-ellipsis">
     
   
-    Serial
-  
+  Serial
 
     
   </span>
@@ -2880,10 +2958,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2896,8 +2974,7 @@
   <span class="md-ellipsis">
     
   
-    Socket
-  
+  Socket
 
     
   </span>
@@ -2908,10 +2985,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2924,8 +3001,7 @@
   <span class="md-ellipsis">
     
   
-    USB
-  
+  USB
 
     
   </span>
@@ -2936,10 +3012,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2952,8 +3028,7 @@
   <span class="md-ellipsis">
     
   
-    USBTMC
-  
+  USBTMC
 
     
   </span>
@@ -2964,10 +3039,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2980,8 +3055,7 @@
   <span class="md-ellipsis">
     
   
-    VXI11
-  
+  VXI11
 
     
   </span>
@@ -2992,10 +3066,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3008,8 +3082,7 @@
   <span class="md-ellipsis">
     
   
-    ZeroMQ
-  
+  ZeroMQ
 
     
   </span>
@@ -3020,18 +3093,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3069,8 +3143,7 @@
   <span class="md-ellipsis">
     
   
-    Backends
-  
+  Backends
 
     
   </span>
@@ -3086,21 +3159,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_9">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Backends
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_9">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Backends
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -3113,8 +3186,7 @@
   <span class="md-ellipsis">
     
   
-    NIDAQ
-  
+  NIDAQ
 
     
   </span>
@@ -3125,10 +3197,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3141,8 +3213,7 @@
   <span class="md-ellipsis">
     
   
-    PyVISA
-  
+  PyVISA
 
     
   </span>
@@ -3153,18 +3224,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -3245,8 +3318,7 @@
   <span class="md-ellipsis">
     
   
-    Resources
-  
+  Resources
 
     
   </span>
@@ -3262,21 +3334,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Resources
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Resources
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -3307,8 +3379,7 @@
   <span class="md-ellipsis">
     
   
-    Aim-TTi
-  
+  Aim-TTi
 
     
   </span>
@@ -3318,19 +3389,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Aim-TTi
-  
+  Aim-TTi
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3343,8 +3414,7 @@
   <span class="md-ellipsis">
     
   
-    MX Series DC Power Supply
-  
+  MX Series DC Power Supply
 
     
   </span>
@@ -3355,18 +3425,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3397,8 +3468,7 @@
   <span class="md-ellipsis">
     
   
-    Avantes
-  
+  Avantes
 
     
   </span>
@@ -3408,19 +3478,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Avantes
-  
+  Avantes
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3433,8 +3503,7 @@
   <span class="md-ellipsis">
     
   
-    AvaSpec SDK
-  
+  AvaSpec SDK
 
     
   </span>
@@ -3445,18 +3514,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3487,8 +3557,7 @@
   <span class="md-ellipsis">
     
   
-    CMI
-  
+  CMI
 
     
   </span>
@@ -3498,19 +3567,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    CMI
-  
+  CMI
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3523,8 +3592,7 @@
   <span class="md-ellipsis">
     
   
-    Switched Integrator Amplifier
-  
+  Switched Integrator Amplifier
 
     
   </span>
@@ -3535,18 +3603,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3577,8 +3646,7 @@
   <span class="md-ellipsis">
     
   
-    DataRay
-  
+  DataRay
 
     
   </span>
@@ -3588,19 +3656,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_5">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_5">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    DataRay
-  
+  DataRay
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3613,8 +3681,7 @@
   <span class="md-ellipsis">
     
   
-    WinCamD
-  
+  WinCamD
 
     
   </span>
@@ -3625,18 +3692,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3667,8 +3735,7 @@
   <span class="md-ellipsis">
     
   
-    Electron Dynamics
-  
+  Electron Dynamics
 
     
   </span>
@@ -3678,19 +3745,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Electron Dynamics
-  
+  Electron Dynamics
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3703,8 +3770,7 @@
   <span class="md-ellipsis">
     
   
-    TC Temperature Controller
-  
+  TC Temperature Controller
 
     
   </span>
@@ -3715,18 +3781,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3757,8 +3824,7 @@
   <span class="md-ellipsis">
     
   
-    Energetiq
-  
+  Energetiq
 
     
   </span>
@@ -3768,19 +3834,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_7">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_7">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Energetiq
-  
+  Energetiq
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3793,8 +3859,7 @@
   <span class="md-ellipsis">
     
   
-    EQ-99
-  
+  EQ-99
 
     
   </span>
@@ -3805,18 +3870,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3847,8 +3913,7 @@
   <span class="md-ellipsis">
     
   
-    Greisinger
-  
+  Greisinger
 
     
   </span>
@@ -3858,19 +3923,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_8">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_8">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Greisinger
-  
+  Greisinger
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3883,8 +3948,7 @@
   <span class="md-ellipsis">
     
   
-    GMH 3000 Series
-  
+  GMH 3000 Series
 
     
   </span>
@@ -3895,18 +3959,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3937,8 +4002,7 @@
   <span class="md-ellipsis">
     
   
-    HighFinesse
-  
+  HighFinesse
 
     
   </span>
@@ -3948,19 +4012,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_9">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_9">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    HighFinesse
-  
+  HighFinesse
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3973,8 +4037,7 @@
   <span class="md-ellipsis">
     
   
-    Wavelength Meter or LSA
-  
+  Wavelength Meter or LSA
 
     
   </span>
@@ -3985,18 +4048,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4027,8 +4091,7 @@
   <span class="md-ellipsis">
     
   
-    Isotech
-  
+  Isotech
 
     
   </span>
@@ -4038,19 +4101,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_10">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_10">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Isotech
-  
+  Isotech
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4063,8 +4126,7 @@
   <span class="md-ellipsis">
     
   
-    milliK
-  
+  milliK
 
     
   </span>
@@ -4075,18 +4137,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4117,8 +4180,7 @@
   <span class="md-ellipsis">
     
   
-    MKS Instruments
-  
+  MKS Instruments
 
     
   </span>
@@ -4128,19 +4190,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_11">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_11">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    MKS Instruments
-  
+  MKS Instruments
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4153,8 +4215,7 @@
   <span class="md-ellipsis">
     
   
-    PR4000B
-  
+  PR4000B
 
     
   </span>
@@ -4165,18 +4226,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4211,8 +4273,7 @@
   <span class="md-ellipsis">
     
   
-    NKT Photonics
-  
+  NKT Photonics
 
     
   </span>
@@ -4222,19 +4283,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_12_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_12">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_12_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_12">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    NKT Photonics
-  
+  NKT Photonics
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4247,8 +4308,7 @@
   <span class="md-ellipsis">
     
   
-    NKT
-  
+  NKT
 
     
   </span>
@@ -4259,10 +4319,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4275,8 +4335,7 @@
   <span class="md-ellipsis">
     
   
-    NKTPDLL
-  
+  NKTPDLL
 
     
   </span>
@@ -4287,10 +4346,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4303,8 +4362,7 @@
   <span class="md-ellipsis">
     
   
-    SuperK
-  
+  SuperK
 
     
   </span>
@@ -4315,18 +4373,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4357,8 +4416,7 @@
   <span class="md-ellipsis">
     
   
-    OMEGA
-  
+  OMEGA
 
     
   </span>
@@ -4368,19 +4426,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_13_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_13">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_13_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_13">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    OMEGA
-  
+  OMEGA
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4393,8 +4451,7 @@
   <span class="md-ellipsis">
     
   
-    ITHX iServer
-  
+  ITHX iServer
 
     
   </span>
@@ -4405,18 +4462,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4447,8 +4505,7 @@
   <span class="md-ellipsis">
     
   
-    OptoSigma
-  
+  OptoSigma
 
     
   </span>
@@ -4458,19 +4515,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_14_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_14">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_14_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_14">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    OptoSigma
-  
+  OptoSigma
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4483,8 +4540,7 @@
   <span class="md-ellipsis">
     
   
-    SHOT-702
-  
+  SHOT-702
 
     
   </span>
@@ -4495,18 +4551,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4539,8 +4596,7 @@
   <span class="md-ellipsis">
     
   
-    Optronic Laboratories
-  
+  Optronic Laboratories
 
     
   </span>
@@ -4550,19 +4606,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_15_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_15">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_15_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_15">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Optronic Laboratories
-  
+  Optronic Laboratories
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4575,8 +4631,7 @@
   <span class="md-ellipsis">
     
   
-    OL 756
-  
+  OL 756
 
     
   </span>
@@ -4587,10 +4642,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4603,8 +4658,7 @@
   <span class="md-ellipsis">
     
   
-    OL 16A, 65A, 83A
-  
+  OL 16A, 65A, 83A
 
     
   </span>
@@ -4615,18 +4669,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4661,8 +4716,7 @@
   <span class="md-ellipsis">
     
   
-    Pico Technology
-  
+  Pico Technology
 
     
   </span>
@@ -4672,19 +4726,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_16">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_16_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_16">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Pico Technology
-  
+  Pico Technology
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4697,8 +4751,7 @@
   <span class="md-ellipsis">
     
   
-    PicoScope
-  
+  PicoScope
 
     
   </span>
@@ -4709,10 +4762,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4725,8 +4778,7 @@
   <span class="md-ellipsis">
     
   
-    PT-104
-  
+  PT-104
 
     
   </span>
@@ -4737,10 +4789,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4753,8 +4805,7 @@
   <span class="md-ellipsis">
     
   
-    Enums/Structs
-  
+  Enums/Structs
 
     
   </span>
@@ -4765,18 +4816,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4809,8 +4861,7 @@
   <span class="md-ellipsis">
     
   
-    Princeton Instruments
-  
+  Princeton Instruments
 
     
   </span>
@@ -4820,19 +4871,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_17_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_17">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_17_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_17">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Princeton Instruments
-  
+  Princeton Instruments
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4845,8 +4896,7 @@
   <span class="md-ellipsis">
     
   
-    ARC Instrument SDK
-  
+  ARC Instrument SDK
 
     
   </span>
@@ -4857,10 +4907,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4873,8 +4923,7 @@
   <span class="md-ellipsis">
     
   
-    SpectraPro
-  
+  SpectraPro
 
     
   </span>
@@ -4885,18 +4934,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4927,8 +4977,7 @@
   <span class="md-ellipsis">
     
   
-    Raicol Crystals
-  
+  Raicol Crystals
 
     
   </span>
@@ -4938,19 +4987,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_18_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_18">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_18_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_18">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Raicol Crystals
-  
+  Raicol Crystals
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4963,8 +5012,7 @@
   <span class="md-ellipsis">
     
   
-    TEC Oven
-  
+  TEC Oven
 
     
   </span>
@@ -4975,18 +5023,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5033,8 +5082,7 @@
   <span class="md-ellipsis">
     
   
-    Thorlabs
-  
+  Thorlabs
 
     
   </span>
@@ -5044,19 +5092,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_19_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_19">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_19_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_19">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Thorlabs
-  
+  Thorlabs
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -5069,8 +5117,7 @@
   <span class="md-ellipsis">
     
   
-    BSC201/BSC202/BSC203
-  
+  BSC201/BSC202/BSC203
 
     
   </span>
@@ -5081,10 +5128,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5097,8 +5144,7 @@
   <span class="md-ellipsis">
     
   
-    FW102C/FW212C
-  
+  FW102C/FW212C
 
     
   </span>
@@ -5109,10 +5155,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5125,8 +5171,7 @@
   <span class="md-ellipsis">
     
   
-    K10CR
-  
+  K10CR
 
     
   </span>
@@ -5137,10 +5182,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5153,8 +5198,7 @@
   <span class="md-ellipsis">
     
   
-    KDC101/TDC001
-  
+  KDC101/TDC001
 
     
   </span>
@@ -5165,10 +5209,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5181,8 +5225,7 @@
   <span class="md-ellipsis">
     
   
-    KSC101
-  
+  KSC101
 
     
   </span>
@@ -5193,10 +5236,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5209,8 +5252,7 @@
   <span class="md-ellipsis">
     
   
-    KST101/KST201
-  
+  KST101/KST201
 
     
   </span>
@@ -5221,10 +5263,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5237,8 +5279,7 @@
   <span class="md-ellipsis">
     
   
-    LTS150/300/450/600
-  
+  LTS150/300/450/600
 
     
   </span>
@@ -5249,10 +5290,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5265,8 +5306,7 @@
   <span class="md-ellipsis">
     
   
-    MFF101/MFF102
-  
+  MFF101/MFF102
 
     
   </span>
@@ -5277,10 +5317,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5293,8 +5333,7 @@
   <span class="md-ellipsis">
     
   
-    Motion
-  
+  Motion
 
     
   </span>
@@ -5305,18 +5344,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5349,8 +5389,7 @@
   <span class="md-ellipsis">
     
   
-    Vaisala
-  
+  Vaisala
 
     
   </span>
@@ -5360,19 +5399,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_20_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_20">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_20_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_20">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Vaisala
-  
+  Vaisala
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -5385,8 +5424,7 @@
   <span class="md-ellipsis">
     
   
-    PTB330
-  
+  PTB330
 
     
   </span>
@@ -5397,10 +5435,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5413,8 +5451,7 @@
   <span class="md-ellipsis">
     
   
-    PTU300
-  
+  PTU300
 
     
   </span>
@@ -5425,18 +5462,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5449,8 +5487,7 @@
   <span class="md-ellipsis">
     
   
-    typing
-  
+  typing
 
     
   </span>
@@ -5461,10 +5498,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -5484,8 +5522,7 @@
   <span class="md-ellipsis">
     
   
-    Validate
-  
+  Validate
 
     
   </span>
@@ -5511,8 +5548,7 @@
   <span class="md-ellipsis">
     
   
-    WebApp
-  
+  WebApp
 
     
   </span>
@@ -5534,10 +5570,24 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -5546,16 +5596,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#modbus-prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Prerequisites
-      
+      </span>
     </span>
   </a>
   
@@ -5564,21 +5614,21 @@
         <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Modbus
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Modbus">
+    <nav class="md-nav" aria-label="Modbus">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.equipment" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;equipment
-      
+      </span>
     </span>
   </a>
   
@@ -5587,9 +5637,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.interface" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;interface
-      
+      </span>
     </span>
   </a>
   
@@ -5598,9 +5648,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.timeout" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;timeout
-      
+      </span>
     </span>
   </a>
   
@@ -5609,9 +5659,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.disconnect" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;disconnect
-      
+      </span>
     </span>
   </a>
   
@@ -5620,9 +5670,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.mask_write_register" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;mask_write_register
-      
+      </span>
     </span>
   </a>
   
@@ -5631,9 +5681,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.read" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read
-      
+      </span>
     </span>
   </a>
   
@@ -5642,9 +5692,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.read_coils" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read_coils
-      
+      </span>
     </span>
   </a>
   
@@ -5653,9 +5703,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.read_device_identification" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read_device_identification
-      
+      </span>
     </span>
   </a>
   
@@ -5664,9 +5714,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.read_discrete_inputs" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read_discrete_inputs
-      
+      </span>
     </span>
   </a>
   
@@ -5675,9 +5725,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.read_exception_status" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read_exception_status
-      
+      </span>
     </span>
   </a>
   
@@ -5686,9 +5736,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.read_holding_registers" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read_holding_registers
-      
+      </span>
     </span>
   </a>
   
@@ -5697,9 +5747,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.read_input_registers" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read_input_registers
-      
+      </span>
     </span>
   </a>
   
@@ -5708,9 +5758,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.read_write_registers" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read_write_registers
-      
+      </span>
     </span>
   </a>
   
@@ -5719,9 +5769,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.reconnect" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;reconnect
-      
+      </span>
     </span>
   </a>
   
@@ -5730,9 +5780,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.to_register_values" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;to_register_values
-      
+      </span>
     </span>
   </a>
   
@@ -5741,9 +5791,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.write" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;write
-      
+      </span>
     </span>
   </a>
   
@@ -5752,9 +5802,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.write_coil" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;write_coil
-      
+      </span>
     </span>
   </a>
   
@@ -5763,9 +5813,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.write_coils" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;write_coils
-      
+      </span>
     </span>
   </a>
   
@@ -5774,9 +5824,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.write_register" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;write_register
-      
+      </span>
     </span>
   </a>
   
@@ -5785,9 +5835,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.Modbus.write_registers" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;write_registers
-      
+      </span>
     </span>
   </a>
   
@@ -5801,21 +5851,21 @@
         <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ModbusIdentification
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" ModbusIdentification">
+    <nav class="md-nav" aria-label="ModbusIdentification">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification.code_id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;code_id
-      
+      </span>
     </span>
   </a>
   
@@ -5824,9 +5874,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification.conformity" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;conformity
-      
+      </span>
     </span>
   </a>
   
@@ -5835,9 +5885,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification.device_id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;device_id
-      
+      </span>
     </span>
   </a>
   
@@ -5846,9 +5896,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification.function_code" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;function_code
-      
+      </span>
     </span>
   </a>
   
@@ -5857,9 +5907,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification.mei_type" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;mei_type
-      
+      </span>
     </span>
   </a>
   
@@ -5868,9 +5918,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification.more_follows" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;more_follows
-      
+      </span>
     </span>
   </a>
   
@@ -5879,9 +5929,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification.next_object_id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;next_object_id
-      
+      </span>
     </span>
   </a>
   
@@ -5890,9 +5940,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification.objects" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;objects
-      
+      </span>
     </span>
   </a>
   
@@ -5901,9 +5951,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusIdentification.get" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;get
-      
+      </span>
     </span>
   </a>
   
@@ -5917,21 +5967,21 @@
         <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusObject" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ModbusObject
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" ModbusObject">
+    <nav class="md-nav" aria-label="ModbusObject">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusObject.id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;id
-      
+      </span>
     </span>
   </a>
   
@@ -5940,9 +5990,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusObject.value" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;value
-      
+      </span>
     </span>
   </a>
   
@@ -5956,21 +6006,21 @@
         <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ModbusResponse
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" ModbusResponse">
+    <nav class="md-nav" aria-label="ModbusResponse">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.count" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;count
-      
+      </span>
     </span>
   </a>
   
@@ -5979,9 +6029,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.data" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;data
-      
+      </span>
     </span>
   </a>
   
@@ -5990,9 +6040,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.device_id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;device_id
-      
+      </span>
     </span>
   </a>
   
@@ -6001,9 +6051,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.function_code" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;function_code
-      
+      </span>
     </span>
   </a>
   
@@ -6012,9 +6062,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.array" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;array
-      
+      </span>
     </span>
   </a>
   
@@ -6023,9 +6073,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.bits" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;bits
-      
+      </span>
     </span>
   </a>
   
@@ -6034,9 +6084,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.decode" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;decode
-      
+      </span>
     </span>
   </a>
   
@@ -6045,9 +6095,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.float32" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;float32
-      
+      </span>
     </span>
   </a>
   
@@ -6056,9 +6106,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.float64" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;float64
-      
+      </span>
     </span>
   </a>
   
@@ -6067,9 +6117,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.int16" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;int16
-      
+      </span>
     </span>
   </a>
   
@@ -6078,9 +6128,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.int32" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;int32
-      
+      </span>
     </span>
   </a>
   
@@ -6089,9 +6139,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.int64" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;int64
-      
+      </span>
     </span>
   </a>
   
@@ -6100,9 +6150,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.uint16" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;uint16
-      
+      </span>
     </span>
   </a>
   
@@ -6111,9 +6161,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.uint32" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;uint32
-      
+      </span>
     </span>
   </a>
   
@@ -6122,9 +6172,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.uint64" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;uint64
-      
+      </span>
     </span>
   </a>
   
@@ -6133,9 +6183,9 @@
           <li class="md-nav__item">
   <a href="#msl.equipment.interfaces.modbus.ModbusResponse.unpack" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;unpack
-      
+      </span>
     </span>
   </a>
   
@@ -6158,9 +6208,9 @@
             <div class="md-content" data-md-component="content">
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
   
@@ -6375,8 +6425,8 @@ depending on which underlying interface is used for the connection.</p>
 
     <div class="doc doc-contents ">
 
-        <p>The timeout, in seconds, for <a class="autorefs autorefs-internal" title="            read" href="#msl.equipment.interfaces.modbus.Modbus.read">read</a>
-and <a class="autorefs autorefs-internal" title="            write" href="#msl.equipment.interfaces.modbus.Modbus.write">write</a> operations.</p>
+        <p>The timeout, in seconds, for <a class="autorefs autorefs-internal" title="            read" href="./#msl.equipment.interfaces.modbus.Modbus.read">read</a>
+and <a class="autorefs autorefs-internal" title="            write" href="./#msl.equipment.interfaces.modbus.Modbus.write">write</a> operations.</p>
 <p>A value &lt;0 will set the timeout to be <code>None</code> (blocking mode).</p>
 
     </div>
@@ -6429,7 +6479,7 @@ and <a class="autorefs autorefs-internal" title="            write" href="#msl.e
 <a href="#msl.equipment.interfaces.modbus.Modbus.mask_write_register" class="headerlink" title="Permanent link">¤</a></h3>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">mask_write_register</span><span class="p">(</span>
     <span class="n">address</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">and_mask</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">65535</span><span class="p">,</span> <span class="n">or_mask</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">device_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -6530,7 +6580,7 @@ bits in the holding register.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -6730,7 +6780,7 @@ ignored for ASCII frames or if using the TCP/UDP interface.</p>
 <a href="#msl.equipment.interfaces.modbus.Modbus.read_coils" class="headerlink" title="Permanent link">¤</a></h3>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">read_coils</span><span class="p">(</span>
     <span class="n">address</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">device_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -6812,11 +6862,11 @@ ignored for ASCII frames or if using the TCP/UDP interface.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Modbus response. Call the <a class="autorefs autorefs-internal" title="            bits" href="#msl.equipment.interfaces.modbus.ModbusResponse.bits">bits</a>
+                <p>Modbus response. Call the <a class="autorefs autorefs-internal" title="            bits" href="./#msl.equipment.interfaces.modbus.ModbusResponse.bits">bits</a>
 method to get the ON/OFF state of each coil.</p>
               </div>
             </td>
@@ -6888,7 +6938,7 @@ method to get the ON/OFF state of each coil.</p>
 <a href="#msl.equipment.interfaces.modbus.Modbus.read_device_identification" class="headerlink" title="Permanent link">¤</a></h3>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">read_device_identification</span><span class="p">(</span>
     <span class="o">*</span><span class="p">,</span> <span class="n">code_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Literal" href="https://docs.python.org/3/library/typing.html#typing.Literal">Literal</a></span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">object_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">device_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusIdentification (msl.equipment.interfaces.modbus.ModbusIdentification)" href="#msl.equipment.interfaces.modbus.ModbusIdentification">ModbusIdentification</a></span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusIdentification (msl.equipment.interfaces.modbus.ModbusIdentification)" href="./#msl.equipment.interfaces.modbus.ModbusIdentification">ModbusIdentification</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -6990,7 +7040,7 @@ object ID identifies them.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            ModbusIdentification (msl.equipment.interfaces.modbus.ModbusIdentification)" href="#msl.equipment.interfaces.modbus.ModbusIdentification">ModbusIdentification</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            ModbusIdentification (msl.equipment.interfaces.modbus.ModbusIdentification)" href="./#msl.equipment.interfaces.modbus.ModbusIdentification">ModbusIdentification</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -7099,7 +7149,7 @@ object ID identifies them.</p>
 <a href="#msl.equipment.interfaces.modbus.Modbus.read_discrete_inputs" class="headerlink" title="Permanent link">¤</a></h3>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">read_discrete_inputs</span><span class="p">(</span>
     <span class="n">address</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">device_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -7181,11 +7231,11 @@ object ID identifies them.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Modbus response. Call the <a class="autorefs autorefs-internal" title="            bits" href="#msl.equipment.interfaces.modbus.ModbusResponse.bits">bits</a>
+                <p>Modbus response. Call the <a class="autorefs autorefs-internal" title="            bits" href="./#msl.equipment.interfaces.modbus.ModbusResponse.bits">bits</a>
 method to get the ON/OFF state of each discrete input.</p>
               </div>
             </td>
@@ -7255,7 +7305,7 @@ method to get the ON/OFF state of each discrete input.</p>
 
 
 <a href="#msl.equipment.interfaces.modbus.Modbus.read_exception_status" class="headerlink" title="Permanent link">¤</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">read_exception_status</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">device_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">read_exception_status</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">device_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -7305,11 +7355,11 @@ method to get the ON/OFF state of each discrete input.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Modbus response. Call the <a class="autorefs autorefs-internal" title="            bits" href="#msl.equipment.interfaces.modbus.ModbusResponse.bits">bits</a>
+                <p>Modbus response. Call the <a class="autorefs autorefs-internal" title="            bits" href="./#msl.equipment.interfaces.modbus.ModbusResponse.bits">bits</a>
 method to get the state of each exception-status bit.</p>
               </div>
             </td>
@@ -7369,7 +7419,7 @@ method to get the state of each exception-status bit.</p>
 <a href="#msl.equipment.interfaces.modbus.Modbus.read_holding_registers" class="headerlink" title="Permanent link">¤</a></h3>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">read_holding_registers</span><span class="p">(</span>
     <span class="n">address</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">device_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -7451,7 +7501,7 @@ method to get the state of each exception-status bit.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -7524,7 +7574,7 @@ method to get the state of each exception-status bit.</p>
 <a href="#msl.equipment.interfaces.modbus.Modbus.read_input_registers" class="headerlink" title="Permanent link">¤</a></h3>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">read_input_registers</span><span class="p">(</span>
     <span class="n">address</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">device_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -7606,7 +7656,7 @@ method to get the state of each exception-status bit.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -7684,8 +7734,8 @@ method to get the state of each exception-status bit.</p>
     <span class="n">write_address</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
     <span class="n">address</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">values</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="numpy.typing.NDArray" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.NDArray">NDArray</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" title="numpy.uint16" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.uint16">uint16</a></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">device_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
+    <span class="n">device_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -7786,7 +7836,7 @@ length is 121. Each value must be in the range [0, 65535]. See also
 
   
       staticmethod
-  " href="#msl.equipment.interfaces.modbus.Modbus.to_register_values">to_register_values</a>.</p>
+  " href="./#msl.equipment.interfaces.modbus.Modbus.to_register_values">to_register_values</a>.</p>
               </div>
             </td>
             <td>
@@ -7824,7 +7874,7 @@ length is 121. Each value must be in the range [0, 65535]. See also
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -8156,8 +8206,8 @@ Only used if <code>value</code> is not already a numpy array.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>An array that can be passed to <a class="autorefs autorefs-internal" title="            write_registers" href="#msl.equipment.interfaces.modbus.Modbus.write_registers">write_registers</a>
-or <a class="autorefs autorefs-internal" title="            read_write_registers" href="#msl.equipment.interfaces.modbus.Modbus.read_write_registers">read_write_registers</a>.</p>
+                <p>An array that can be passed to <a class="autorefs autorefs-internal" title="            write_registers" href="./#msl.equipment.interfaces.modbus.Modbus.write_registers">write_registers</a>
+or <a class="autorefs autorefs-internal" title="            read_write_registers" href="./#msl.equipment.interfaces.modbus.Modbus.read_write_registers">read_write_registers</a>.</p>
               </div>
             </td>
           </tr>
@@ -8359,7 +8409,7 @@ or <a class="autorefs autorefs-internal" title="            read_write_registers
 
 
 <a href="#msl.equipment.interfaces.modbus.Modbus.write_coil" class="headerlink" title="Permanent link">¤</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">write_coil</span><span class="p">(</span><span class="n">address</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">device_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">write_coil</span><span class="p">(</span><span class="n">address</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">device_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -8441,7 +8491,7 @@ or <a class="autorefs autorefs-internal" title="            read_write_registers
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -8506,7 +8556,7 @@ or <a class="autorefs autorefs-internal" title="            read_write_registers
 <a href="#msl.equipment.interfaces.modbus.Modbus.write_coils" class="headerlink" title="Permanent link">¤</a></h3>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">write_coils</span><span class="p">(</span>
     <span class="n">address</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="numpy.typing.NDArray" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.NDArray">NDArray</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" title="numpy.bool" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.bool">bool</a></span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">device_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -8589,7 +8639,7 @@ in the device. The maximum sequence length is 1968.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -8598,7 +8648,7 @@ in the device. The maximum sequence length is 1968.</p>
 
   
       instance-attribute
-  " href="#msl.equipment.interfaces.modbus.ModbusResponse.data">data</a> attribute is
+  " href="./#msl.equipment.interfaces.modbus.ModbusResponse.data">data</a> attribute is
 composed of the starting register address and the number of registers that were written to.</p>
               </div>
             </td>
@@ -8684,7 +8734,7 @@ composed of the starting register address and the number of registers that were 
 <a href="#msl.equipment.interfaces.modbus.Modbus.write_register" class="headerlink" title="Permanent link">¤</a></h3>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">write_register</span><span class="p">(</span>
     <span class="n">address</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">device_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -8766,7 +8816,7 @@ composed of the starting register address and the number of registers that were 
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -8831,7 +8881,7 @@ composed of the starting register address and the number of registers that were 
 <a href="#msl.equipment.interfaces.modbus.Modbus.write_registers" class="headerlink" title="Permanent link">¤</a></h3>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">write_registers</span><span class="p">(</span>
     <span class="n">address</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="numpy.typing.NDArray" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.NDArray">NDArray</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" title="numpy.uint16" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.uint16">uint16</a></span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">device_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -8882,7 +8932,7 @@ Each value must be in the range [0, 65535]. See also
 
   
       staticmethod
-  " href="#msl.equipment.interfaces.modbus.Modbus.to_register_values">to_register_values</a>.</p>
+  " href="./#msl.equipment.interfaces.modbus.Modbus.to_register_values">to_register_values</a>.</p>
               </div>
             </td>
             <td>
@@ -8920,7 +8970,7 @@ Each value must be in the range [0, 65535]. See also
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            ModbusResponse (msl.equipment.interfaces.modbus.ModbusResponse)" href="./#msl.equipment.interfaces.modbus.ModbusResponse">ModbusResponse</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -8929,7 +8979,7 @@ Each value must be in the range [0, 65535]. See also
 
   
       instance-attribute
-  " href="#msl.equipment.interfaces.modbus.ModbusResponse.data">data</a> attribute is
+  " href="./#msl.equipment.interfaces.modbus.ModbusResponse.data">data</a> attribute is
 composed of the starting register address and the number of registers that were written to.</p>
               </div>
             </td>
@@ -9044,7 +9094,7 @@ composed of the starting register address and the number of registers that were 
         <p>Modbus device identification.</p>
 
         <p>Do not instantiate directly. This class is returned by the
-<a class="autorefs autorefs-internal" title="            read_device_identification" href="#msl.equipment.interfaces.modbus.Modbus.read_device_identification">read_device_identification</a> method.</p>
+<a class="autorefs autorefs-internal" title="            read_device_identification" href="./#msl.equipment.interfaces.modbus.Modbus.read_device_identification">read_device_identification</a> method.</p>
 <p><strong><em>Examples</em></strong>:</p>
 <!--
 >>> from msl.equipment.interfaces.modbus import ModbusIdentification
@@ -9428,7 +9478,7 @@ request/response transactions are required.</p>
 
   
       instance-attribute
-  " href="#msl.equipment.interfaces.modbus.ModbusIdentification.more_follows">more_follows</a>
+  " href="./#msl.equipment.interfaces.modbus.ModbusIdentification.more_follows">more_follows</a>
 is <code>True</code>, the identification of the next object to be asked.</p>
 
     </div>
@@ -9449,13 +9499,13 @@ is <code>True</code>, the identification of the next object to be asked.</p>
 
 <a href="#msl.equipment.interfaces.modbus.ModbusIdentification.objects" class="headerlink" title="Permanent link">¤</a></h3>
 <div class="doc-signature highlight"><pre><span></span><code><span class="n">objects</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/glossary.html#term-list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" title="            ModbusObject
-(NamedTuple) (msl.equipment.interfaces.modbus.ModbusObject)" href="#msl.equipment.interfaces.modbus.ModbusObject">ModbusObject</a></span><span class="p">]</span>
+(NamedTuple) (msl.equipment.interfaces.modbus.ModbusObject)" href="./#msl.equipment.interfaces.modbus.ModbusObject">ModbusObject</a></span><span class="p">]</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
 
         <p><a class="autorefs autorefs-external" href="https://docs.python.org/3/glossary.html#term-list">list</a>[<a class="autorefs autorefs-internal" title="            ModbusObject
-(NamedTuple)" href="#msl.equipment.interfaces.modbus.ModbusObject">ModbusObject</a>] &mdash; The
+(NamedTuple)" href="./#msl.equipment.interfaces.modbus.ModbusObject">ModbusObject</a>] &mdash; The
 device-identification objects.</p>
 
     </div>
@@ -9694,7 +9744,7 @@ is not in the Modbus response.</p>
         <p>Modbus response.</p>
 
         <p>Do not instantiate directly. This class is returned by most <a class="autorefs autorefs-internal" title="            Modbus
-(Interface)" href="#msl.equipment.interfaces.modbus.Modbus">Modbus</a>
+(Interface)" href="./#msl.equipment.interfaces.modbus.Modbus">Modbus</a>
 methods.</p>
 <p><strong><em>Examples</em></strong>:</p>
 <!--
@@ -10363,6 +10413,8 @@ for more details about the <code>format</code> parameter. Modbus data is typical
 
 
 
+
+
                 
               </article>
             </div>
@@ -10375,7 +10427,7 @@ for more details about the <code>format</code> parameter. Modbus data is typical
         
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
   Back to top
 </button>
         
@@ -10391,7 +10443,7 @@ for more details about the <code>format</code> parameter. Modbus data is typical
           <a href="../hislip/" class="md-footer__link md-footer__link--prev" aria-label="Previous: HiSLIP">
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
             </div>
             <div class="md-footer__title">
               <span class="md-footer__direction">
@@ -10416,7 +10468,7 @@ for more details about the <code>format</code> parameter. Modbus data is typical
             </div>
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </div>
           </a>
         
@@ -10433,8 +10485,8 @@ for more details about the <code>format</code> parameter. Modbus data is typical
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -10450,7 +10502,7 @@ for more details about the <code>format</code> parameter. Modbus data is typical
       
     
     <a href="https://github.com/MSLNZ/msl-equipment" target="_blank" rel="noopener" title="github.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
     </a>
   
     
@@ -10461,7 +10513,7 @@ for more details about the <code>format</code> parameter. Modbus data is typical
       
     
     <a href="https://pypi.org/project/msl-equipment/" target="_blank" rel="noopener" title="pypi.org" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6M286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7M167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4m-6.6-183.4a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6M286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7M167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4m-6.6-183.4a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8"/></svg>
     </a>
   
 </div>
@@ -10471,7 +10523,7 @@ for more details about the <code>format</code> parameter. Modbus data is typical
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -10479,10 +10531,15 @@ for more details about the <code>format</code> parameter. Modbus data is typical
     
       
       
-      <script id="__config" type="application/json">{"annotate": {"json": [".s2"]}, "base": "../../..", "features": ["content.code.copy", "content.code.annotate", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.highlight", "search.suggest"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":{"json":[".s2"]},"base":"../../..","features":["content.code.copy","content.code.annotate","content.tabs.link","navigation.footer","navigation.indexes","navigation.tabs","navigation.tabs.sticky","navigation.top","search.highlight","search.suggest"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
       
         <script src="../../../javascripts/arithmatex.js"></script>
       

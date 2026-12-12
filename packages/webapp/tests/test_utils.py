@@ -311,6 +311,20 @@ def test_word_to_pdf_success(tmp_path: Path) -> None:
     assert pdf.read_bytes().startswith(b"%PDF-")
 
 
+@pytest.mark.skipif(not has_word_app, reason="Microsoft Word is not installed")
+def test_word_to_pdf_success_spaces_in_filename(tmp_path: Path) -> None:
+    path = Path(__file__).parent / "data" / "Hello.docx"
+
+    docx = tmp_path / "He ll    o.docx"
+    _ = docx.write_bytes(path.read_bytes())
+
+    pdf = tmp_path / "He ll    o.pdf"
+    error = utils.word_to_pdf(docx, {})
+    assert not error
+    assert pdf.exists()
+    assert pdf.read_bytes().startswith(b"%PDF-")
+
+
 @pytest.mark.skipif(not has_excel_app, reason="Microsoft Excel is not installed")
 def test_excel_to_pdf_success(tmp_path: Path) -> None:
     path = Path(__file__).parent / "data" / "Foo.xlsx"
@@ -319,6 +333,20 @@ def test_excel_to_pdf_success(tmp_path: Path) -> None:
     _ = xlsx.write_bytes(path.read_bytes())
 
     pdf = tmp_path / "Foo.pdf"
+    error = utils.excel_to_pdf(xlsx, {})
+    assert not error
+    assert pdf.exists()
+    assert pdf.read_bytes().startswith(b"%PDF-")
+
+
+@pytest.mark.skipif(not has_excel_app, reason="Microsoft Excel is not installed")
+def test_excel_to_pdf_success_spaces_in_filename(tmp_path: Path) -> None:
+    path = Path(__file__).parent / "data" / "Foo.xlsx"
+
+    xlsx = tmp_path / "F o     o.xlsx"
+    _ = xlsx.write_bytes(path.read_bytes())
+
+    pdf = tmp_path / "F o     o.pdf"
     error = utils.excel_to_pdf(xlsx, {})
     assert not error
     assert pdf.exists()

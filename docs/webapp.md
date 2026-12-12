@@ -75,9 +75,11 @@ The web application provides the option to convert $\LaTeX$, Microsoft Word/Exce
     brew install git
     ```
 
-* [Microsoft 365](https://www.microsoft.com/en/microsoft-365/microsoft-office) &mdash; To convert Microsoft Word/Excel documents to PDF/A.
+* [Microsoft 365](https://www.microsoft.com/en/microsoft-365/microsoft-office) &mdash; To convert Microsoft Word/Excel documents to PDF/A. To enable the *PDF/A compliant* feature, open an Excel file and go to **File > Export > Create PDF/XPS Document**, click the *Options* button, enable the *PDF/A compliant* feature click *OK* and finally click *Publish*. Excel saves the *PDF/A compliant* state for future PDF exports. The Word API has an argument to set this value when a Word file is exported so you should not need to repeat these steps for a Word document.
 
-* [LibreOffice](https://www.libreoffice.org/) &mdash; To convert an OpenDocument format (`.odt` or `.ods`) to PDF/A. LibreOffice 7.6 or newer is required to export to the PDF/A-3 format. To enable this export feature, the `SelectPdfVersion` property value must be set to `3`.
+    [![PDFCompliant](assets/images/Excel-PDF-A-compliant.gif)](assets/images/Excel-PDF-A-compliant.gif){ target="_blank" rel="noopener noreferrer" }
+
+* [LibreOffice](https://www.libreoffice.org/) &mdash; To convert an OpenDocument format (`.odt` or `.ods`) to PDF/A. LibreOffice 7.6 or newer is required to export to the PDF/A-3 format. To enable this feature, open a LibreOffice Text document and go to **Tools > Options...**, click *Advanced* and then click on the *Open Expert Configuration* button. Search for the `SelectPdfVersion` property and set the value to `3`.
 
     [![SelectPdfVersion](assets/images/LibreOffice-SelectPdfVersion-3.gif)](assets/images/LibreOffice-SelectPdfVersion-3.gif){ target="_blank" rel="noopener noreferrer" }
 

@@ -1674,9 +1674,8 @@ async def test_open_document_to_pdf_extra_success(tmp_path: Path) -> None:
             assert m["dc:creator"] == ["Measurement Standards Laboratory of New Zealand"]
 
             # In pikepdf v10.13.0, m["dc:subject"] became a `set`, before it was a `list`
-            # pikepdf v10.13.0 supports Python >=3.10
             dc_subject: set[str] | list[str] = m["dc:subject"]
-            if isinstance(dc_subject, list) and sys.version_info[:2] < (3, 10):
+            if isinstance(dc_subject, list):
                 dc_subject = set(dc_subject)
 
             assert dc_subject == {

@@ -12,6 +12,8 @@ from msl.equipment_validate import find_xml_files
 
 from msl.equipment import Register
 
+default_libreoffice = "C:/Program Files/LibreOffice/program/soffice.com" if sys.platform == "win32" else "libreoffice"
+
 
 @dataclass
 class Logo:
@@ -169,6 +171,9 @@ class Config:
     Default is to listen on all network interfaces.
     """
 
+    libreoffice: str = default_libreoffice
+    """Path to the [LibreOffice](https://www.libreoffice.org/) executable."""
+
     navbar: NavBar = field(default_factory=NavBar)
     """Navigation bar at the top of each webpage in the application."""
 
@@ -238,6 +243,7 @@ class Config:
         self.verapdf = Path(d.get("verapdf", self.verapdf)).expanduser().as_posix()
         self.navbar = NavBar(**d.get("navbar", {}))
         self.price = Price(**d.get("price", {}))
+        self.libreoffice = Path(d.get("libreoffice", self.libreoffice)).as_posix()
 
         for k, v in d.get("sha256_validation", {}).items():
             self.sha256_validation[k] = SHA256Validation(**v)

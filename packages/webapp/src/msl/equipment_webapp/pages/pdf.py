@@ -38,7 +38,7 @@ def layout(**_: str) -> Component:
                     dbc.Col(
                         [
                             dcc.Markdown(
-                                "## Upload a $\\LaTeX$, Microsoft Word/Excel or PDF document",
+                                "## Upload a $\\LaTeX$, Microsoft Word/Excel, OpenDocument or PDF document",
                                 mathjax=True,
                                 className="text-center my-4",
                             ),
@@ -158,7 +158,7 @@ def layout(**_: str) -> Component:
     prevent_initial_call=True,
 )
 def upload_document(content: str, filename: str) -> tuple[list[str], Component]:
-    """Get the content of a LaTeX, Microsoft Word/Excel or PDF file.
+    """Get the content of a LaTeX, Microsoft Word/Excel, OpenDocument or PDF document.
 
     Args:
         content: The mime type and file data (base64 encoded) separated by a `,`.
@@ -256,8 +256,9 @@ async def convert(  # type: ignore[misc]
 
     Args:
         _n_clicks: Ignored. The number of times the `pdf-convert-button` has been clicked.
-        document: The LaTeX, Word/Excel or PDF document to convert. The first item is the filename
-            of the original file and the second item is the file content (base64 encoded).
+        document: The LaTeX, Microsoft Word/Excel, OpenDocument or PDF document to convert.
+            The first item is the filename of the original file and the second item is the file
+            content (base64 encoded).
         extra: The extra files required to convert the `document` to PDF.
             A mapping between the uploaded filename and the file content (base64 encoded).
         scope: Information about the request.
@@ -269,7 +270,10 @@ async def convert(  # type: ignore[misc]
     """
     if not document:
         alert = dbc.Alert(
-            dcc.Markdown("Must upload a $\\LaTeX$, Microsoft Word/Excel or PDF document to convert.", mathjax=True),
+            dcc.Markdown(
+                "Must upload a $\\LaTeX$, Microsoft Word/Excel, OpenDocument or PDF document to convert.",
+                mathjax=True,
+            ),
             color="danger",
             duration=4000,
             className="text-center",

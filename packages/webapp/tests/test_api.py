@@ -108,7 +108,9 @@ class TestAPI:
         files = {"source": ("a.txt", b"hi", "text/plain")}
         response = self.client.post("/api/pdf", files=files)
         assert response.status_code == 415
-        assert response.json() == {"detail": "Unsupported file extension. Must be one of: .docx .pdf .tex .xlsx"}
+        assert response.json() == {
+            "detail": "Unsupported file extension. Must be one of: .docx .ods .odt .pdf .tex .xlsx"
+        }
 
     def test_pdf_pdflatex_not_found(self) -> None:
         """Test pdf."""

@@ -1,6 +1,6 @@
 """Common utility functions."""
 
-# cSpell: ignore nonstopmode localname doseq pdfa
+# cSpell: ignore nonstopmode localname doseq pdfa nolockcheck nologo norestore
 from __future__ import annotations
 
 import asyncio
@@ -20,7 +20,7 @@ from dash import html
 from lxml import etree
 from msl.equipment_validate import DEFAULT_SCHEMA_DIR, recursive_validate
 from msl.equipment_webapp.app import scope_ctx
-from msl.equipment_webapp.config import SHA256Validation, cfg
+from msl.equipment_webapp.config import SHA256Validation, cfg, default_libreoffice
 from msl.loadlib import LoadLibrary
 from pikepdf import Array, AttachedFileSpec, Name, Pdf
 from pikepdf.models.metadata import encode_pdf_date
@@ -93,7 +93,7 @@ SEARCH_COLUMNS: AgGridColumns = [
     {"field": "Serial", "flex": 1},
 ]
 
-CONVERT_EXTENSIONS: tuple[str, ...] = (".docx", ".pdf", ".tex", ".xlsx")
+CONVERT_EXTENSIONS: tuple[str, ...] = (".docx", ".ods", ".odt", ".pdf", ".tex", ".xlsx")
 
 BOOLEAN_TRUE: set[str] = {"1", "on", "t", "true", "y", "yes"}
 
@@ -201,7 +201,9 @@ async def git_pull(
 
 
 async def convert_to_pdf(filename: str, content: bytes, extra: dict[str, bytes]) -> tuple[PDFFile, str]:
-    """Convert a LaTeX, Microsoft Word/Excel or PDF document to PDF/A-3.
+    """Convert a LaTeX, Microsoft Word/Excel, OpenDocument or PDF document to PDF/A-3.
+
+    After conversion, veraPDF validates the PDF/A-3 file.
 
     Args:
         filename: The file name of the source document to convert.
@@ -387,7 +389,7 @@ def add_attachments(original: Path, tmp: Path, extra: dict[str, bytes]) -> None:
 
     Args:
         original: The path to the original file. Only used to create a filename of the PDF.
-        tmp: The path to the temporary PDF file that was exported by Word/Excel.
+        tmp: The path to the temporary PDF file that was exported by Word/Excel or LibreOffice.
         extra: Extra files that were uploaded to be embedded as attachments.
             A mapping between the uploaded file path and the file content.
     """
@@ -420,7 +422,7 @@ def add_attachments(original: Path, tmp: Path, extra: dict[str, bytes]) -> None:
 
 
 def add_metadata(pdf: Pdf, filename: str, content: bytes) -> None:
-    """Add XMP metadata to a PDF created from a Microsoft Word document."""
+    """Add XMP metadata to a PDF."""
     try:
         metadata = json.loads(content)
         keywords = [f"{k}: {v}" for k, v in metadata.get("keywords", {}).items()]
@@ -432,6 +434,56 @@ def add_metadata(pdf: Pdf, filename: str, content: bytes) -> None:
     except (AttributeError, TypeError, ValueError) as e:
         msg = f"{filename} invalid: {e}"
         raise ValueError(msg) from None
+
+
+async def open_document_to_pdf(document: Path, extra: dict[str, bytes]) -> str:
+    """Use LibreOffice to convert an OpenDocument format to PDF.
+
+    Requires [LibreOffice](https://www.libreoffice.org/) to be installed.
+
+    Args:
+        document: The path to an OpenDocument file.
+        extra: Extra files that were uploaded to be embedded as attachments.
+            A mapping between the uploaded filename and the file content.
+
+    Returns:
+        An error message, if an error occurred.
+    """
+    code, _, stderr = await subprocess_run(
+        [
+            f'"{cfg.libreoffice}"',
+            "--headless",
+            "--invisible",
+            "--nodefault",
+            "--nolockcheck",
+            "--nologo",
+            "--norestore",
+            "--convert-to",
+            'pdf:draw_pdf_Export:{"SelectPdfVersion":{"type":"long","value":"3"}}',
+            f'"{document}"',
+        ],
+        cwd=document.parent,
+    )
+
+    if stderr or code != 0:
+        if stderr.startswith(b"Error:"):
+            return f"ERROR! LibreOffice returned the following: {stderr.decode()}"
+
+        default = Path(default_libreoffice).name
+        return (
+            "ERROR! `libreoffice` cannot be found. "
+            "If it is installed, specify the path to the executable in the configuration file.\n"
+            "```json\n"
+            f'  "libreoffice": "path/to/{default}"\n'
+            "```"
+        )
+
+    try:
+        add_attachments(document, document.with_suffix(".pdf"), extra)
+    except Exception as e:  # noqa: BLE001
+        return f"ERROR! {e}"
+    else:
+        return ""
 
 
 async def to_pdf(document: Path, extra: dict[str, bytes]) -> tuple[Path, str]:  # noqa: C901, PLR0911
@@ -481,10 +533,13 @@ async def to_pdf(document: Path, extra: dict[str, bytes]) -> tuple[Path, str]:  
 
         return pdf, ""
 
+    if document.suffix == ".docx":
+        return pdf, word_to_pdf(document, extra)
+
     if document.suffix == ".xlsx":
         return pdf, excel_to_pdf(document, extra)
 
-    return pdf, word_to_pdf(document, extra)
+    return pdf, await open_document_to_pdf(document, extra)
 
 
 async def vera_check(path: Path) -> str:

@@ -49,3 +49,9 @@ except OSError:
     has_excel_app = False
 else:
     has_excel_app = True
+
+
+try:
+    has_libreoffice = run([cfg.libreoffice, "--version"], check=False, capture_output=True).returncode == 0  # noqa: S603
+except FileNotFoundError:
+    has_libreoffice = False

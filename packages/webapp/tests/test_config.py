@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import pytest
 from msl.equipment_webapp.config import Config, EquipmentRegister, SHA256Validation
+
+default_libreoffice = "C:/Program Files/LibreOffice/program/soffice.com" if sys.platform == "win32" else "libreoffice"
 
 
 def test_default() -> None:
@@ -40,6 +43,7 @@ def test_default() -> None:
     assert cfg.wordapp == "Word.Application"
     assert cfg.excelapp == "Excel.Application"
     assert cfg.sha256_validation == {}
+    assert cfg.libreoffice == default_libreoffice
 
 
 def test_load_file_not_found() -> None:
@@ -111,7 +115,8 @@ def test_load_all_options(tmp_path: Path) -> None:
             "theme": "simplex",
             "verapdf": "~/verapdf/verapdf.bat",
             "wordapp": "MS-Word-COM",
-            "excelapp": "MS-Excel-COM"
+            "excelapp": "MS-Excel-COM",
+            "libreoffice": "LOffice"
             }""",
         encoding="utf-8",
     )
@@ -161,6 +166,7 @@ def test_load_all_options(tmp_path: Path) -> None:
     }
 
     assert cfg.registers[0].files() == [Path("tests/data/light/register.xml")]
+    assert cfg.libreoffice == "LOffice"
 
 
 def test_load_logo_src_local_path(tmp_path: Path) -> None:
@@ -201,6 +207,7 @@ def test_load_logo_src_local_path(tmp_path: Path) -> None:
     assert cfg.wordapp == "Word.Application"
     assert cfg.excelapp == "Excel.Application"
     assert cfg.sha256_validation == {}
+    assert cfg.libreoffice == default_libreoffice
 
 
 def test_load_logo_src_https(tmp_path: Path) -> None:
@@ -240,6 +247,7 @@ def test_load_logo_src_https(tmp_path: Path) -> None:
     assert cfg.wordapp == "Word.Application"
     assert cfg.excelapp == "Excel.Application"
     assert cfg.sha256_validation == {}
+    assert cfg.libreoffice == default_libreoffice
 
 
 def test_load_navbar_colour_only(tmp_path: Path) -> None:
@@ -276,6 +284,7 @@ def test_load_navbar_colour_only(tmp_path: Path) -> None:
     assert cfg.wordapp == "Word.Application"
     assert cfg.excelapp == "Excel.Application"
     assert cfg.sha256_validation == {}
+    assert cfg.libreoffice == default_libreoffice
 
 
 def test_load_navbar_bad_keyword(tmp_path: Path) -> None:
@@ -327,6 +336,7 @@ def test_load_price_keys_missing(tmp_path: Path) -> None:
     assert cfg.wordapp == "Word.Application"
     assert cfg.excelapp == "Excel.Application"
     assert cfg.sha256_validation == {}
+    assert cfg.libreoffice == default_libreoffice
 
 
 def test_load_price_bad_keyword(tmp_path: Path) -> None:
@@ -393,6 +403,7 @@ def test_load_sha256_validation_skip_missing(tmp_path: Path) -> None:
     assert cfg.set_props_delay == 0.01
     assert cfg.wordapp == "Word.Application"
     assert cfg.excelapp == "Excel.Application"
+    assert cfg.libreoffice == default_libreoffice
 
 
 def test_load_sha256_validation_roots_missing(tmp_path: Path) -> None:
@@ -430,6 +441,7 @@ def test_load_sha256_validation_roots_missing(tmp_path: Path) -> None:
     assert cfg.set_props_delay == 0.01
     assert cfg.wordapp == "Word.Application"
     assert cfg.excelapp == "Excel.Application"
+    assert cfg.libreoffice == default_libreoffice
 
 
 def test_load_sha256_validation_bad_keyword(tmp_path: Path) -> None:

@@ -68,11 +68,9 @@ webapp = [
 
 [dependency-groups]
 doc = [
-    "black>=24.8.0",
-    "mike>=2.1.3",
-    "mkdocs>=1.6.1,<2.0.0",
-    "mkdocs-material>=9.6.16",
+    "mike ; python_full_version >= '3.10'",
     "mkdocstrings-python>=1.11.1",
+    "zensical>=0.0.2",
 ]
 lint = [
     "ruff>=0.12.5",
@@ -111,6 +109,7 @@ members = ["packages/*"]
 msl-equipment-resources = { workspace = true }
 msl-equipment-validate = { workspace = true }
 msl-equipment-webapp = { workspace = true }
+mike = { git = "https://github.com/squidfunk/mike.git" }
 
 [tool.hatch.version]
 source = "vcs"

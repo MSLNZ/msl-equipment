@@ -69,7 +69,7 @@ When `my_resource` is imported, the `MyResource` class is automatically register
 
 When adding a new resource to the [repository]{:target="_blank"} the following steps should be performed.
 
-[uv]{:target="_blank"} is used as the package and project manager for `msl-equipment` development, it is recommended to install it. [mypy]{:target="_blank"} and [basedpyright]{:target="_blank"} are used as type checkers, [ruff]{:target="_blank"} is used as the formatter/linter and the documentation is built with [MkDocs]{:target="_blank"} using the [Material]{:target="_blank"} theme and the [mkdocstrings-python]{:target="_blank"} plugin. Installation of these packages is automatically managed for you by [uv]{:target="_blank"}. [CSpell]{:target="_blank"} provides spell checking and can be installed by running `npm install -g cspell@latest` (which requires [Node.js and npm]{:target="_blank"} to be installed).
+[uv]{:target="_blank"} is used as the package and project manager for `msl-equipment` development, it is recommended to install it. [mypy]{:target="_blank"} and [basedpyright]{:target="_blank"} are used as type checkers, [ruff]{:target="_blank"} is used as the formatter/linter and the documentation is built with [Zensical]{:target="_blank"} with the [mkdocstrings-python]{:target="_blank"} plugin. Installation of these packages is automatically managed for you by [uv]{:target="_blank"}. [CSpell]{:target="_blank"} provides spell checking and can be installed by running `npm install -g cspell@latest` (which requires [Node.js and npm]{:target="_blank"} to be installed).
 
 1. Create a [fork]{:target="_blank"} of the [msl-equipment repository](https://github.com/MSLNZ/msl-equipment){:target="_blank"}.
 
@@ -89,7 +89,7 @@ When adding a new resource to the [repository]{:target="_blank"} the following s
 
 9. Update `CHANGELOG.md` stating that you added this new resource.
 
-10. From the root directory of the repository, build the documentation `uv run mkdocs serve` and check that your resource renders correctly.
+10. From the root directory of the repository, build the documentation `uv run zensical serve ` and check that your resource renders correctly.
 
 11. Run the spell checker `cspell .`. Since this step requires [Node.js and npm]{:target="_blank"} to be installed, you may skip it. This check is also performed once you do Step 12.
 
@@ -103,8 +103,7 @@ When adding a new resource to the [repository]{:target="_blank"} the following s
 [mypy]: https://mypy.readthedocs.io/en/stable/index.html
 [basedpyright]: https://docs.basedpyright.com/latest/
 [ruff]: https://docs.astral.sh/ruff/
-[MkDocs]: https://www.mkdocs.org/
-[Material]: https://squidfunk.github.io/mkdocs-material/
+[Zensical]: https://zensical.org/
 [mkdocstrings-python]: https://mkdocstrings.github.io/python/
 [CSpell]: https://cspell.org/
 [Node.js and npm]: https://docs.npmjs.com/downloading-and-installing-node-js-and-npm

@@ -5218,7 +5218,7 @@
 <p>This will install a command-line tool to run the web application.</p>
 <h3 id="webapp-dependencies">Dependencies<a class="headerlink" href="#webapp-dependencies" title="Permanent link">¤</a></h3>
 <p>The Python packages that are required to run the web application are automatically installed, but there are non-Python dependencies that may be required on the computer that runs the server.</p>
-<p>The web application provides the option to convert <span class="arithmatex">\(\LaTeX\)</span>, Microsoft Word/Excel and OpenDocument files to the PDF/A format and the option to sync equipment registers that are cloned from a repository. As such, the following additional executables should be available on the computer that runs the web application, if that feature is to be supported.</p>
+<p>The web application provides the option to convert a <span class="arithmatex">\(\LaTeX\)</span>, Microsoft Word/Excel and OpenDocument Text/Spreadsheet file to the PDF/A format, to add attachments to an existing PDF file and the option to sync equipment registers that are cloned from a repository. As such, the following additional executables should be available on the computer that runs the web application, if that feature is to be supported.</p>
 <ul>
 <li><a href="https://git-scm.com/">git</a> &mdash; For syncing an equipment register with its repository.</li>
 </ul>
@@ -5244,7 +5244,7 @@
 <p><a href="../assets/images/Excel-PDF-A-compliant.gif" rel="noopener noreferrer" target="_blank"><img alt="PDFCompliant" src="../assets/images/Excel-PDF-A-compliant.gif" /></a></p>
 </li>
 <li>
-<p><a href="https://www.libreoffice.org/">LibreOffice</a> &mdash; To convert an OpenDocument format (<code>.odt</code> or <code>.ods</code>) to PDF/A. LibreOffice 7.6 or newer is required to export to the PDF/A-3 format. To enable this feature, open a LibreOffice Text document and go to <strong>Tools &gt; Options...</strong>, click <em>Advanced</em> and then click on the <em>Open Expert Configuration</em> button. Search for the <code>SelectPdfVersion</code> property and set the value to <code>3</code>.</p>
+<p><a href="https://www.libreoffice.org/">LibreOffice</a> &mdash; To convert an OpenDocument Text/Spreadsheet document to PDF/A. LibreOffice 7.6 or newer is required to export to the PDF/A-3 format. To enable this feature, open a LibreOffice Text document and go to <strong>Tools &gt; Options...</strong>, click <em>Advanced</em> and then click on the <em>Open Expert Configuration</em> button. Search for the <code>SelectPdfVersion</code> property and set the value to <code>3</code>.</p>
 <p><a href="../assets/images/LibreOffice-SelectPdfVersion-3.gif" rel="noopener noreferrer" target="_blank"><img alt="SelectPdfVersion" src="../assets/images/LibreOffice-SelectPdfVersion-3.gif" /></a></p>
 </li>
 <li>
@@ -5278,7 +5278,7 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Windows</label><label for="__tabbed_4_2">Debian/Ubuntu</label><label for="__tabbed_4_3">macOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="go">winget install --id Oracle.JDK.26</span>
+<div class="highlight"><pre><span></span><code><span class="go">winget install --id Oracle.JDK.25</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">

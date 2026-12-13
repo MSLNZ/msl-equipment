@@ -201,7 +201,7 @@ async def git_pull(
 
 
 async def convert_to_pdf(filename: str, content: bytes, extra: dict[str, bytes]) -> tuple[PDFFile, str]:
-    """Convert a LaTeX, Microsoft Word/Excel, OpenDocument or PDF document to PDF/A-3.
+    """Convert a LaTeX, Microsoft Word/Excel, OpenDocument Text/Spreadsheet or PDF document to PDF/A-3.
 
     After conversion, veraPDF validates the PDF/A-3 file.
 
@@ -437,12 +437,12 @@ def add_metadata(pdf: Pdf, filename: str, content: bytes) -> None:
 
 
 async def open_document_to_pdf(document: Path, extra: dict[str, bytes]) -> str:
-    """Use LibreOffice to convert an OpenDocument format to PDF.
+    """Use LibreOffice to convert an OpenDocument Text/Spreadsheet document to PDF.
 
     Requires [LibreOffice](https://www.libreoffice.org/) to be installed.
 
     Args:
-        document: The path to an OpenDocument file.
+        document: The path to an OpenDocument Text/Spreadsheet file.
         extra: Extra files that were uploaded to be embedded as attachments.
             A mapping between the uploaded filename and the file content.
 

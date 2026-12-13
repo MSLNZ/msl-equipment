@@ -341,7 +341,8 @@ async def test_pdf_convert_no_document() -> None:
     assert a is no_update
     assert b.children is not None
     assert (
-        b.children.children == "Must upload a $\\LaTeX$, Microsoft Word/Excel, OpenDocument or PDF document to convert."
+        b.children.children
+        == "Must upload a $\\LaTeX$, Microsoft Word/Excel, OpenDocument Text/Spreadsheet or PDF document to convert."
     )
     assert c is None
 

@@ -56,7 +56,7 @@ This will install a command-line tool to run the web application.
 
 The Python packages that are required to run the web application are automatically installed, but there are non-Python dependencies that may be required on the computer that runs the server.
 
-The web application provides the option to convert $\LaTeX$, Microsoft Word/Excel and OpenDocument files to the PDF/A format and the option to sync equipment registers that are cloned from a repository. As such, the following additional executables should be available on the computer that runs the web application, if that feature is to be supported.
+The web application provides the option to convert a $\LaTeX$, Microsoft Word/Excel and OpenDocument Text/Spreadsheet file to the PDF/A format, to add attachments to an existing PDF file and the option to sync equipment registers that are cloned from a repository. As such, the following additional executables should be available on the computer that runs the web application, if that feature is to be supported.
 
 * [git](https://git-scm.com/) &mdash; For syncing an equipment register with its repository.
 
@@ -79,7 +79,7 @@ The web application provides the option to convert $\LaTeX$, Microsoft Word/Exce
 
     [![PDFCompliant](assets/images/Excel-PDF-A-compliant.gif)](assets/images/Excel-PDF-A-compliant.gif){ target="_blank" rel="noopener noreferrer" }
 
-* [LibreOffice](https://www.libreoffice.org/) &mdash; To convert an OpenDocument format (`.odt` or `.ods`) to PDF/A. LibreOffice 7.6 or newer is required to export to the PDF/A-3 format. To enable this feature, open a LibreOffice Text document and go to **Tools > Options...**, click *Advanced* and then click on the *Open Expert Configuration* button. Search for the `SelectPdfVersion` property and set the value to `3`.
+* [LibreOffice](https://www.libreoffice.org/) &mdash; To convert an OpenDocument Text/Spreadsheet document to PDF/A. LibreOffice 7.6 or newer is required to export to the PDF/A-3 format. To enable this feature, open a LibreOffice Text document and go to **Tools > Options...**, click *Advanced* and then click on the *Open Expert Configuration* button. Search for the `SelectPdfVersion` property and set the value to `3`.
 
     [![SelectPdfVersion](assets/images/LibreOffice-SelectPdfVersion-3.gif)](assets/images/LibreOffice-SelectPdfVersion-3.gif){ target="_blank" rel="noopener noreferrer" }
 
@@ -106,7 +106,7 @@ The web application provides the option to convert $\LaTeX$, Microsoft Word/Exce
 
 === "Windows"
     ```console
-    winget install --id Oracle.JDK.26
+    winget install --id Oracle.JDK.25
     ```
 
 === "Debian/Ubuntu"

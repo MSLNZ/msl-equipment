@@ -81,9 +81,48 @@ class TestAPI:
         value = response.json()
         assert value["synced"] is False
         assert value["is_valid"] == {"Light": True}
-        assert value["header"] == ["ID", "Team", "Location", "Description", "Manufacturer", "Model", "Serial"]
+        assert value["header"] == [
+            "ID",
+            "Latest Report",
+            "Team",
+            "Location",
+            "Description",
+            "Manufacturer",
+            "Model",
+            "Serial",
+        ]
         assert value["data"] == [
-            ["MSLE.O.103", "Light", "Spectrophotometer", "Single element photodiode", "MSL", "Single", "B02"]
+            ["MSLE.O.103", "", "Light", "Spectrophotometer", "Single element photodiode", "MSL", "Single", "B02"]
+        ]
+
+    def test_search_has_latest_report(self) -> None:
+        """Test search."""
+        response = self.client.get("/api/search", params={"team": "Light", "text": "Probe-2000"})
+        assert response.status_code == 200
+        value = response.json()
+        assert value["synced"] is False
+        assert value["is_valid"] == {"Light": True}
+        assert value["header"] == [
+            "ID",
+            "Latest Report",
+            "Team",
+            "Location",
+            "Description",
+            "Manufacturer",
+            "Model",
+            "Serial",
+        ]
+        assert value["data"] == [
+            [
+                "MSLE.O.017FP19",
+                "Humidity/2025/679",
+                "Light",
+                "Single Photon",
+                "Temperature, relative humidity and dew point reader",
+                "Company",
+                "Probe-2000",
+                "123456789",
+            ]
         ]
 
     @pytest.mark.anyio

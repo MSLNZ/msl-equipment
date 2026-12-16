@@ -987,6 +987,7 @@ async def test_search(tmp_path: Path) -> None:
     assert table == [
         {
             "ID": "MSLE.T.002",
+            "Latest Report": "",
             "Team": "Temperature",
             "Location": "Spectrophotometer",
             "Description": "Temperature probe",
@@ -996,6 +997,7 @@ async def test_search(tmp_path: Path) -> None:
         },
         {
             "ID": "MSLE.O.001",
+            "Latest Report": "",
             "Team": "Light",
             "Location": "Spectrophotometer",
             "Description": "Alien",

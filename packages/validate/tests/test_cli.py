@@ -196,7 +196,7 @@ def test_main(caplog: pytest.LogCaptureFixture, capsys: pytest.CaptureFixture[st
     assert r[16].message == "=================================== Summary ==================================="
 
     assert r[17].levelname == "INFO"
-    assert r[17].message == "Checked 7 <equipment> in 3 register files"
+    assert r[17].message == "Checked 8 <equipment> in 3 register files"
 
     assert r[18].levelname == "INFO"
     assert r[18].message == "<connection> 7"
@@ -208,7 +208,7 @@ def test_main(caplog: pytest.LogCaptureFixture, capsys: pytest.CaptureFixture[st
     assert r[20].message == "<digitalReport> 1"
 
     assert r[21].levelname == "INFO"
-    assert r[21].message == "<equation> 2"
+    assert r[21].message == "<equation> 8"
 
     assert r[22].levelname == "INFO"
     assert r[22].message == "<file> 2"
@@ -217,7 +217,7 @@ def test_main(caplog: pytest.LogCaptureFixture, capsys: pytest.CaptureFixture[st
     assert r[23].message == "<performanceCheck> 1"
 
     assert r[24].levelname == "INFO"
-    assert r[24].message == "<report> 5"
+    assert r[24].message == "<report> 11"
 
     assert r[25].levelname == "INFO"
     assert r[25].message == "<serialised> 0"

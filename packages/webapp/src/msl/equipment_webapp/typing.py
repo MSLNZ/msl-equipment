@@ -25,6 +25,7 @@ AgGridDataItem = TypedDict(
         "Description": NotRequired[str],
         "Due Date": NotRequired[str],
         "ID": str,
+        "Latest Report": NotRequired[str],
         "Location": NotRequired[str],
         "Manufacturer": str,
         "Model": str,

@@ -85,6 +85,7 @@ RECALIBRATIONS_COLUMNS: AgGridColumns = [
 
 SEARCH_COLUMNS: AgGridColumns = [
     {"field": "ID", "width": 150},
+    {"field": "Latest Report", "flex": 2, "headerTooltip": "For each measurand and component"},
     {"field": "Team", "flex": 1},
     {"field": "Location", "flex": 2},
     {"field": "Description", "flex": 3},
@@ -828,6 +829,7 @@ async def search(
         data.extend(
             {
                 "ID": equipment.id,
+                "Latest Report": ";".join(sorted({r.id for r in equipment.latest_reports()})),
                 "Team": reg.team,
                 "Location": equipment.location,
                 "Description": equipment.description,

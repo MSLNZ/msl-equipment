@@ -76,4 +76,172 @@
         <referenceMaterials />
         <qualityManual />
     </equipment>
+  <equipment keywords="Hygrometer Thermometer" enteredBy="Joseph Borbely" checkedBy="Johannes Kaiser" checkedDate="2026-03-09">
+    <id>MSLE.O.017FP19</id>
+    <manufacturer>Company</manufacturer>
+    <model>Probe-2000</model>
+    <serial>123456789</serial>
+    <description>Temperature, relative humidity and dew point reader</description>
+    <specifications/>
+    <location>Single Photon</location>
+    <status>Active</status>
+    <loggable>true</loggable>
+    <traceable>true</traceable>
+    <calibrations>
+      <measurand quantity="Temperature" calibrationInterval="5">
+        <component name="probe-2000">
+          <report id="Humidity/2025/679" enteredBy="Joseph Borbely" checkedBy="Johannes Kaiser" checkedDate="2026-03-09">
+            <reportIssueDate>2025-12-02</reportIssueDate>
+            <measurementStartDate>2025-11-26</measurementStartDate>
+            <measurementStopDate>2025-11-28</measurementStopDate>
+            <issuingLaboratory>MSL</issuingLaboratory>
+            <technicalProcedure>123.456</technicalProcedure>
+            <conditions>
+              <flowRate unit="L/min">19</flowRate>
+              <ambientAirTemperature unit="°C">21(1)</ambientAirTemperature>
+            </conditions>
+            <acceptanceCriteria/>
+            <equation>
+              <value variables="T">T+0.15</value>
+              <uncertainty variables="">0.14/2</uncertainty>
+              <unit>°C</unit>
+              <ranges>
+                <range variable="T">
+                  <minimum>15</minimum>
+                  <maximum>25</maximum>
+                </range>
+              </ranges>
+            </equation>
+          </report>
+          <report id="Humidity/2020/503" enteredBy="Joseph Borbely" checkedBy="Johannes Kaiser" checkedDate="2026-03-09">
+            <reportIssueDate>2020-12-17</reportIssueDate>
+            <measurementStartDate>2020-12-11</measurementStartDate>
+            <measurementStopDate>2020-12-14</measurementStopDate>
+            <issuingLaboratory>MSL</issuingLaboratory>
+            <technicalProcedure>123.456</technicalProcedure>
+            <conditions>
+              <flowRate unit="L/min">15</flowRate>
+              <ambientAirTemperature unit="°C">21(1)</ambientAirTemperature>
+            </conditions>
+            <acceptanceCriteria/>
+            <equation>
+              <value variables="T">1.7e-1 - 6e-3*T</value>
+              <uncertainty variables="">0.11/2</uncertainty>
+              <unit>°C</unit>
+              <ranges>
+                <range variable="T">
+                  <minimum>15</minimum>
+                  <maximum>25</maximum>
+                </range>
+              </ranges>
+            </equation>
+          </report>
+          <report id="Humidity/2018/388" enteredBy="Joseph Borbely" checkedBy="Johannes Kaiser" checkedDate="2026-03-09">
+            <reportIssueDate>2018-07-21</reportIssueDate>
+            <measurementStartDate>2018-06-08</measurementStartDate>
+            <measurementStopDate>2018-06-11</measurementStopDate>
+            <issuingLaboratory>MSL</issuingLaboratory>
+            <technicalProcedure>123.456</technicalProcedure>
+            <conditions>
+              <flowRate unit="L/min">7.5</flowRate>
+              <ambientAirTemperature unit="°C">21(1)</ambientAirTemperature>
+            </conditions>
+            <acceptanceCriteria/>
+            <equation>
+              <value variables="T">T+0</value>
+              <uncertainty variables="">0.13/2</uncertainty>
+              <unit>°C</unit>
+              <ranges>
+                <range variable="T">
+                  <minimum>18</minimum>
+                  <maximum>24</maximum>
+                </range>
+              </ranges>
+            </equation>
+          </report>
+        </component>
+      </measurand>
+      <measurand quantity="Humidity" calibrationInterval="5">
+        <component name="probe-2000">
+          <report id="Humidity/2025/679" enteredBy="Joseph Borbely" checkedBy="Johannes Kaiser" checkedDate="2026-03-09">
+            <reportIssueDate>2025-12-02</reportIssueDate>
+            <measurementStartDate>2025-11-26</measurementStartDate>
+            <measurementStopDate>2025-11-28</measurementStopDate>
+            <issuingLaboratory>MSL</issuingLaboratory>
+            <technicalProcedure>123.456</technicalProcedure>
+            <conditions>
+              <flowRate unit="L/min">19</flowRate>
+              <ambientAirTemperature unit="°C">21(1)</ambientAirTemperature>
+            </conditions>
+            <acceptanceCriteria/>
+            <equation>
+              <value variables="R">-7.256 + 2.335e-2*R + 8.219e-4*pow(R,2)</value>
+              <uncertainty variables="">0.85/2</uncertainty>
+              <unit>%rh</unit>
+              <ranges>
+                <range variable="R">
+                  <minimum>30</minimum>
+                  <maximum>80</maximum>
+                </range>
+              </ranges>
+            </equation>
+          </report>
+          <report id="Humidity/2020/503" enteredBy="Joseph Borbely" checkedBy="Johannes Kaiser" checkedDate="2026-03-09">
+            <reportIssueDate>2020-12-17</reportIssueDate>
+            <measurementStartDate>2020-12-11</measurementStartDate>
+            <measurementStopDate>2020-12-14</measurementStopDate>
+            <issuingLaboratory>MSL</issuingLaboratory>
+            <technicalProcedure>123.456</technicalProcedure>
+            <conditions>
+              <flowRate unit="L/min">15</flowRate>
+              <ambientAirTemperature unit="°C">21(1)</ambientAirTemperature>
+            </conditions>
+            <acceptanceCriteria/>
+            <equation>
+              <value variables="R">-5.86 + 7.72e-2*R</value>
+              <uncertainty variables="">1.4/2</uncertainty>
+              <unit>%rh</unit>
+              <ranges>
+                <range variable="R">
+                  <minimum>30</minimum>
+                  <maximum>80</maximum>
+                </range>
+              </ranges>
+            </equation>
+          </report>
+          <report id="Humidity/2018/388" enteredBy="Joseph Borbely" checkedBy="Johannes Kaiser" checkedDate="2026-03-09">
+            <reportIssueDate>2018-07-21</reportIssueDate>
+            <measurementStartDate>2018-06-08</measurementStartDate>
+            <measurementStopDate>2018-06-11</measurementStopDate>
+            <issuingLaboratory>MSL</issuingLaboratory>
+            <technicalProcedure>123.456</technicalProcedure>
+            <conditions>
+              <flowRate unit="L/min">7.5</flowRate>
+              <ambientAirTemperature unit="°C">21(1)</ambientAirTemperature>
+            </conditions>
+            <acceptanceCriteria/>
+            <equation>
+              <value variables="R">-10.2 + 0.393*R - 0.00637*pow(R,2) + 0.000039*pow(R,3)</value>
+              <uncertainty variables="">1.0/2</uncertainty>
+              <unit>%rh</unit>
+              <ranges>
+                <range variable="R">
+                  <minimum>30</minimum>
+                  <maximum>85</maximum>
+                </range>
+              </ranges>
+            </equation>
+          </report>
+        </component>
+      </measurand>
+    </calibrations>
+    <maintenance/>
+    <alterations/>
+    <firmware>
+      <version date="2017-12-01">1.02</version>
+    </firmware>
+    <specifiedRequirements/>
+    <referenceMaterials/>
+    <qualityManual/>
+  </equipment>
 </register>

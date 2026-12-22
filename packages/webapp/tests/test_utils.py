@@ -1731,3 +1731,16 @@ async def test_convert_to_pdf_odt(tmp_path: Path) -> None:
     with Pdf.open(BytesIO(pdf["content"])) as f:
         attached = f.attachments["irradiance.xlsx"].get_file()
         assert attached.read_bytes() == extra
+
+
+def test_microsoft_error_to_string() -> None:
+    msg = utils.microsoft_error_to_string("Excel", ValueError("Bad data"))
+    assert msg == "ERROR! Microsoft Excel: Bad data"
+
+    error = Exception(
+        -2146823167,
+        None,
+        ("Word experienced an error trying to open the file.", "Microsoft Word", "help.chm", 24601, None),
+    )
+    msg = utils.microsoft_error_to_string("Word", error)
+    assert msg == "ERROR! Microsoft Word: Word experienced an error trying to open the file."

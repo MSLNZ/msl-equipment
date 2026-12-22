@@ -29,6 +29,7 @@ from msl.equipment import Register, Status
 
 if TYPE_CHECKING:
     from collections.abc import Awaitable, Callable, Iterable
+    from typing import Literal
     from xml.etree.ElementTree import Element
 
     from dash.development.base_component import Component
@@ -271,6 +272,14 @@ async def latex_to_pdf(tex: Path) -> str:
     return f"ERROR! Cannot convert.\n\n{msg}"
 
 
+def microsoft_error_to_string(api: Literal["Word", "Excel"], error: Exception) -> str:
+    """Convert a Microsoft error to a string."""
+    try:
+        return f"ERROR! Microsoft {api}: {error.args[2][0]}"
+    except IndexError:
+        return f"ERROR! Microsoft {api}: {error}"
+
+
 def excel_to_pdf(xlsx: Path, extra: dict[str, bytes]) -> str:
     """Use the Microsoft Excel API (COM object) to export the `.xlsx` file.
 
@@ -303,8 +312,13 @@ def excel_to_pdf(xlsx: Path, extra: dict[str, bytes]) -> str:
     tmp = resolved.with_name("tmp.pdf")
 
     try:
-        # https://learn.microsoft.com/en-us/office/vba/api/excel.workbook.exportasfixedformat
+        # https://learn.microsoft.com/en-us/office/vba/api/excel.workbooks.open
         workbook = excel_app.lib.Workbooks.Open(str(resolved))
+    except Exception as e:  # noqa: BLE001
+        return microsoft_error_to_string("Excel", e)
+
+    try:
+        # https://learn.microsoft.com/en-us/office/vba/api/excel.workbook.exportasfixedformat
         workbook.ExportAsFixedFormat(
             Type=0,  # XlFixedFormatType.xlTypePDF
             Filename=str(tmp),
@@ -313,9 +327,11 @@ def excel_to_pdf(xlsx: Path, extra: dict[str, bytes]) -> str:
             IgnorePrintAreas=True,
             OpenAfterPublish=False,
         )
-        workbook.Close()
     except Exception as e:  # noqa: BLE001
-        return f"ERROR! Microsoft Excel: {e.args[2][0]}"
+        return microsoft_error_to_string("Excel", e)
+    finally:
+        # https://learn.microsoft.com/en-us/office/vba/api/excel.workbook.close
+        workbook.Close(SaveChanges=False)
 
     try:
         add_attachments(resolved, tmp, extra)
@@ -357,8 +373,13 @@ def word_to_pdf(docx: Path, extra: dict[str, bytes]) -> str:
     tmp = resolved.with_name("tmp.pdf")
 
     try:
-        # https://learn.microsoft.com/en-us/office/vba/api/word.document.exportasfixedformat
+        # https://learn.microsoft.com/en-us/office/vba/api/word.documents.open
         doc = word_app.lib.Documents.Open(str(resolved))
+    except Exception as e:  # noqa: BLE001
+        return microsoft_error_to_string("Word", e)
+
+    try:
+        # https://learn.microsoft.com/en-us/office/vba/api/word.document.exportasfixedformat
         doc.ExportAsFixedFormat(
             OutputFileName=str(tmp),
             ExportFormat=17,  # wdExportFormatPDF
@@ -373,9 +394,11 @@ def word_to_pdf(docx: Path, extra: dict[str, bytes]) -> str:
             BitmapMissingFonts=True,
             UseISO19005_1=True,  # Required for PDF/A
         )
-        doc.Close()
     except Exception as e:  # noqa: BLE001
-        return f"ERROR! Microsoft Word: {e.args[2][0]}"
+        return microsoft_error_to_string("Word", e)
+    finally:
+        # https://learn.microsoft.com/en-us/office/vba/api/word.document.close(method)
+        doc.Close(SaveChanges=0)  # wdDoNotSaveChanges
 
     try:
         add_attachments(resolved, tmp, extra)

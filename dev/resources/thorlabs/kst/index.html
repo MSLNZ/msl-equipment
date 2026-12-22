@@ -6549,7 +6549,7 @@ and <a class="autorefs autorefs-internal" title="            write" href="../mot
     <span class="n">counts</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">msg_id</span> <span class="o">=</span> <span class="mh">0x040A</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_has_encoder</span> <span class="k">else</span> <span class="mh">0x0411</span>
     <span class="n">_</span><span class="p">,</span> <span class="n">counts</span> <span class="o">=</span> <span class="n">unpack</span><span class="p">(</span><span class="s2">"&lt;Hi"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">msg_id</span><span class="p">,</span> <span class="n">param1</span><span class="o">=</span><span class="n">channel</span><span class="p">))</span>
-    <span class="k">return</span> <span class="n">counts</span>
+    <span class="k">return</span> <span class="n">counts</span>  <span class="c1"># type: ignore[no-any-return]</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -8958,7 +8958,7 @@ operating conditions of the motion controller.</p>
 <span class="sd">    """</span>
     <span class="n">status</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">_</span><span class="p">,</span> <span class="n">status</span> <span class="o">=</span> <span class="n">unpack</span><span class="p">(</span><span class="s2">"&lt;HI"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="mh">0x0429</span><span class="p">,</span> <span class="n">param1</span><span class="o">=</span><span class="n">channel</span><span class="p">))</span>  <span class="c1"># MGMSG_MOT_REQ_STATUSBITS</span>
-    <span class="k">return</span> <span class="n">status</span>
+    <span class="k">return</span> <span class="n">status</span>  <span class="c1"># type: ignore[no-any-return]</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>

@@ -7250,7 +7250,7 @@ not implemented.</p>
 <span class="sd">        enable: Whether to turn the display on (`True`) or off (`False`).</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">display</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">}:</span>
-        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Invalid display number </span><span class="si">{</span><span class="n">display</span><span class="si">}</span><span class="s2">, must be 1, 2, 3 or 4"</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Invalid display number </span><span class="si">{</span><span class="n">display</span><span class="si">}</span><span class="s2">, must be 1, 2, 3 or 4"</span>  <span class="c1"># type: ignore[unreachable]</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
 
     <span class="n">state</span> <span class="o">=</span> <span class="s2">"ON"</span> <span class="k">if</span> <span class="n">enable</span> <span class="k">else</span> <span class="s2">"OFF"</span>
@@ -7402,11 +7402,11 @@ For example, <code>Tag.PR</code>, <code>4</code>, or <code>"PR"</code> are equiv
 <span class="sd">            For example, `Tag.PR`, `4`, or `"PR"` are equivalent.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">display</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">}:</span>
-        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Invalid display number </span><span class="si">{</span><span class="n">display</span><span class="si">}</span><span class="s2">, must be 1, 2, 3 or 4"</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Invalid display number </span><span class="si">{</span><span class="n">display</span><span class="si">}</span><span class="s2">, must be 1, 2, 3 or 4"</span>  <span class="c1"># type: ignore[unreachable]</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">line</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">}:</span>
-        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Invalid line number </span><span class="si">{</span><span class="n">line</span><span class="si">}</span><span class="s2">, must be 1 or 2"</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Invalid line number </span><span class="si">{</span><span class="n">line</span><span class="si">}</span><span class="s2">, must be 1 or 2"</span>  <span class="c1"># type: ignore[unreachable]</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
 
     <span class="bp">self</span><span class="o">.</span><span class="n">_check_channel</span><span class="p">(</span><span class="n">channel</span><span class="p">)</span>

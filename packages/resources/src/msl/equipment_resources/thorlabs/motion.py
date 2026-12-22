@@ -214,7 +214,7 @@ class ThorlabsMotion(Interface):
         counts: int
         msg_id = 0x040A if self._has_encoder else 0x0411
         _, counts = unpack("<Hi", self.query(msg_id, param1=channel))
-        return counts
+        return counts  # type: ignore[no-any-return]
 
     @property
     def ftdi(self) -> FTDI:
@@ -585,7 +585,7 @@ class ThorlabsMotion(Interface):
         """
         status: int
         _, status = unpack("<HI", self.query(0x0429, param1=channel))  # MGMSG_MOT_REQ_STATUSBITS
-        return status
+        return status  # type: ignore[no-any-return]
 
     def stop(self, *, channel: int = 1, immediate: bool = False) -> None:
         """Stop the actuator or stage from moving.

@@ -335,7 +335,7 @@ class RPCClient:
         if port == 0:
             msg = "Could not determine the port from the Port Mapper procedure"
             raise RuntimeError(msg)
-        return port
+        return port  # type: ignore[no-any-return]
 
     def init(self, prog: int, vers: int, proc: int) -> None:
         """Construct a new RPC message.
@@ -719,7 +719,7 @@ class CoreClient(VXIClient):
         self.append(pack(">4l", lid, flags, lock_timeout, io_timeout))
         self.write()
         (stb,) = unpack(">L", self.read_reply())
-        return stb
+        return stb  # type: ignore[no-any-return]
 
     def device_remote(self, *, lid: int, flags: int | OperationFlag, lock_timeout: int, io_timeout: int) -> None:
         """Place the device in a remote state wherein all programmable local controls are disabled.
@@ -787,7 +787,7 @@ class CoreClient(VXIClient):
         self.append_opaque(data)
         self.write()
         (size,) = unpack(">L", self.read_reply())
-        return size
+        return size  # type: ignore[no-any-return]
 
 
 class VXI11(Message, regex=REGEX):

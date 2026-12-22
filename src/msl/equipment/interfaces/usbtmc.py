@@ -536,7 +536,7 @@ class USBTMC(USB, regex=REGEX):
                 msg += f", sent bTag [{self._tag_status}] != received bTag [{notify1 & 0x7F}]"
             raise MSLConnectionError(self, msg)
 
-        return status
+        return status  # type: ignore[no-any-return]
 
     def trigger(self) -> None:
         """Trigger device."""

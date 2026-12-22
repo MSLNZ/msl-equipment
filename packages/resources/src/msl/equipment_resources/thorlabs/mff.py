@@ -115,7 +115,7 @@ class MFF(Interface, manufacturer=r"Thorlabs", model=r"MFF"):
             wait: Whether to wait for the move to complete before returning to the calling program.
         """
         if position not in {1, 2}:
-            msg = f"Invalid Filter Flipper position {position}, must be 1 or 2"
+            msg = f"Invalid Filter Flipper position {position}, must be 1 or 2"  # type: ignore[unreachable]
             raise ValueError(msg)
 
         _ = self._motion.write(0x046A, param1=1, param2=position, dest=0x50)  # MGMSG_MOT_MOVE_JOG

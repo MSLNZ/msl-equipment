@@ -466,7 +466,7 @@ class USB(Message, regex=REGEX):
                 # use at least 1 ms, since libusb considers 0 as no timeout
                 timeout = max(1, original_timeout - elapsed_time)
 
-        return wrote
+        return wrote  # type: ignore[no-any-return]
 
     @staticmethod
     def build_request_type(direction: USB.CtrlDirection, type: USB.CtrlType, recipient: USB.CtrlRecipient) -> int:  # noqa: A002

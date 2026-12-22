@@ -277,7 +277,7 @@ class PT104(SDK, manufacturer=r"Pico\s*Tech", model=r"PT[-]?104"):
         """
         _mode = to_enum(mode, PT104.Mode, to_upper=True)
         if num_wires not in {2, 3, 4}:
-            msg = f"The num_wires value is {num_wires}. It must be 2, 3 or 4."
+            msg = f"The num_wires value is {num_wires}. It must be 2, 3 or 4."  # type: ignore[unreachable]
             raise ValueError(msg)
         self.sdk.UsbPt104SetChannel(self._handle, channel, _mode, num_wires)
 
@@ -328,6 +328,6 @@ class PT104(SDK, manufacturer=r"Pico\s*Tech", model=r"PT[-]?104"):
             hertz: Power-line frequency, 50 or 60 Hz.
         """
         if hertz not in {50, 60}:
-            msg = f"The mains frequency must be 50 or 60. Got {hertz}"
+            msg = f"The mains frequency must be 50 or 60. Got {hertz}"  # type: ignore[unreachable]
             raise ValueError(msg)
         self.sdk.UsbPt104SetMains(self._handle, 0 if hertz == 50 else 1)  # noqa: PLR2004

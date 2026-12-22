@@ -207,7 +207,7 @@ class PR4000B(Serial, manufacturer=r"^MKS", model=r"PR4000B", flags=re.IGNORECAS
             enable: Whether to turn the display on (`True`) or off (`False`).
         """
         if display not in {1, 2, 3, 4}:
-            msg = f"Invalid display number {display}, must be 1, 2, 3 or 4"
+            msg = f"Invalid display number {display}, must be 1, 2, 3 or 4"  # type: ignore[unreachable]
             raise ValueError(msg)
 
         state = "ON" if enable else "OFF"
@@ -226,11 +226,11 @@ class PR4000B(Serial, manufacturer=r"^MKS", model=r"PR4000B", flags=re.IGNORECAS
                 For example, `Tag.PR`, `4`, or `"PR"` are equivalent.
         """
         if display not in {1, 2, 3, 4}:
-            msg = f"Invalid display number {display}, must be 1, 2, 3 or 4"
+            msg = f"Invalid display number {display}, must be 1, 2, 3 or 4"  # type: ignore[unreachable]
             raise ValueError(msg)
 
         if line not in {1, 2}:
-            msg = f"Invalid line number {line}, must be 1 or 2"
+            msg = f"Invalid line number {line}, must be 1 or 2"  # type: ignore[unreachable]
             raise ValueError(msg)
 
         self._check_channel(channel)

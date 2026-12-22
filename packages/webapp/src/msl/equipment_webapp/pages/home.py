@@ -143,7 +143,7 @@ for example,
     "authors": ["Measurement Standards Laboratory of New Zealand"],
     "keywords": {
         "Document": "Calibration Report",
-        "Issued": "24/10/2026",
+        "Issued Date": "24/10/2026",
         "Year": "2026",
         "Section": "Electrical",
         "Section Report Number": "S2456"

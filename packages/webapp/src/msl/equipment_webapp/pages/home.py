@@ -198,6 +198,7 @@ def layout(**_: str) -> html.Div:
                     ),
                 ],
                 flush=True,
+                start_collapsed=True,
             ),
         ]
     )

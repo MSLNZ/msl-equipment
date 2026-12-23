@@ -5347,7 +5347,8 @@
 <span class="w">  </span><span class="nt">"static"</span><span class="p">:</span><span class="w"> </span><span class="s2">"static"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (30)!</span>
 <span class="w">  </span><span class="nt">"theme"</span><span class="p">:</span><span class="w"> </span><span class="s2">"simplex"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (31)!</span>
 <span class="w">  </span><span class="nt">"verapdf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"verapdf"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (32)!</span>
-<span class="w">  </span><span class="nt">"wordapp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Word.Application"</span><span class="w"> </span><span class="c1">// (33)!</span>
+<span class="w">  </span><span class="nt">"verapdf_profiles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"PDF/A-3a"</span><span class="p">,</span><span class="w"> </span><span class="s2">"PDF/A-3b"</span><span class="p">,</span><span class="w"> </span><span class="s2">"PDF/A-3u"</span><span class="p">],</span><span class="w"> </span><span class="c1">// (33)!</span>
+<span class="w">  </span><span class="nt">"wordapp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Word.Application"</span><span class="w"> </span><span class="c1">// (34)!</span>
 <span class="p">}</span>
 </code></pre></div>
 <ol>
@@ -5458,6 +5459,11 @@
 <li>
 <p>Path to the <a href="https://verapdf.org/">veraPDF</a> executable. Default value assumes that <code>verapdf</code> is available on the <code>PATH</code> environment variable.</p>
 <p>Can use the <code>~</code> character to expand the user's home directory.</p>
+</li>
+<li>
+<p>Allowed <a href="https://verapdf.org/">veraPDF</a> validation profiles.</p>
+<p>The veraPDF tool is run with automatic profile detection (based on a PDF file's metadata). If veraPDF indicates that a PDF is compliant but the detected profile name does not start with any of these allowed profile names then the PDF is flagged as not being compliant.</p>
+<p>All PDF/A-3 <em>flavours</em> are supported by default. The full list of veraPDF-supported profiles can be viewed by running <code>verapdf --list</code>.</p>
 </li>
 <li>
 <p>Name of the COM object to load for the <a href="https://learn.microsoft.com/en-us/office/vba/api/overview/word">Microsoft Word Application</a>. Default value is <code>Word.Application</code>.</p>

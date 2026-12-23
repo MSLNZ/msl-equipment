@@ -1694,6 +1694,7 @@ def test_find_modbus_identification_not_supported(tcp_server: type[TCPServer]) -
 )
 def test_find_modbus_identification_bad_response(tcp_server: type[TCPServer], response: bytes) -> None:
     with tcp_server(term=b"\x00") as server:
+        server.clear_response_queue()
         server.add_response(response)
         devices = find_modbus(ip=[server.host], port=server.port, timeout=0.1)
         assert len(devices) == 1

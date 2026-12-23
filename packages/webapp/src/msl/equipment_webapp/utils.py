@@ -204,9 +204,9 @@ async def git_pull(
 
 
 async def convert_to_pdf(filename: str, content: bytes, extra: dict[str, bytes]) -> tuple[PDFFile, str]:
-    """Convert a LaTeX, Microsoft Word/Excel, OpenDocument Text/Spreadsheet or PDF document to PDF/A-3.
+    """Convert a LaTeX, Microsoft Word/Excel, OpenDocument Text/Spreadsheet or PDF document to PDF/A.
 
-    After conversion, veraPDF validates the PDF/A-3 file.
+    After conversion, veraPDF validates the PDF/A file.
 
     Args:
         filename: The file name of the source document to convert.
@@ -215,7 +215,7 @@ async def convert_to_pdf(filename: str, content: bytes, extra: dict[str, bytes])
             A mapping between file names and file content.
 
     Returns:
-        Information about the converted PDF/A-3 and an error message (if an error occurred).
+        Information about the converted PDF/A and an error message (if an error occurred).
     """
     with TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
@@ -228,7 +228,7 @@ async def convert_to_pdf(filename: str, content: bytes, extra: dict[str, bytes])
             "mime_type": "application/pdf",
             "content": b"",
             "checksum": "",
-            "compliance": "",
+            "conformance": "",
         }
         if error:
             return pdf, error
@@ -239,7 +239,7 @@ async def convert_to_pdf(filename: str, content: bytes, extra: dict[str, bytes])
 
         pdf["content"] = pdf_filename.read_bytes()
         pdf["checksum"] = sha256(pdf["content"]).hexdigest()
-        pdf["compliance"] = profile_or_error
+        pdf["conformance"] = profile_or_error
         return pdf, ""
 
 
@@ -575,10 +575,10 @@ async def to_pdf(document: Path, extra: dict[str, bytes]) -> tuple[Path, str]:  
 
 
 def verapdf_profile_name(xml_report: bytes) -> str:
-    """Get the automatically-detected profile name that veraPDF indicates a file is compliant for.
+    """Get the automatically-detected profile name that veraPDF indicates a file conforms to.
 
     Returns:
-        The *profileName* attribute value. Returns an empty string if veraPDF changed the XML report format.
+        The *profileName* attribute value. Returns an empty string if the profile name cannot be found.
     """
     tree = etree.parse(BytesIO(xml_report))
     element = tree.find("./jobs/job/validationReport")
@@ -593,7 +593,7 @@ async def vera_check(path: Path) -> str:
 
     Returns:
         An error message, if an error occurred (an error message starts with `ERROR!`).
-            Otherwise the validation profile that the pdf is compliant for.
+            Otherwise the validation profile that the pdf conforms to.
     """
     code, stdout, stderr = await subprocess_run(
         [cfg.verapdf, "--format", "xml", f'"{path.name}"'],

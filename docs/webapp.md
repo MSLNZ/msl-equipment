@@ -79,7 +79,7 @@ The web application provides the option to convert a $\LaTeX$, Microsoft Word/Ex
 
     [![PDFCompliant](assets/images/Excel-PDF-A-compliant.gif)](assets/images/Excel-PDF-A-compliant.gif){ target="_blank" rel="noopener noreferrer" }
 
-* [LibreOffice](https://www.libreoffice.org/) &mdash; To convert an OpenDocument Text/Spreadsheet document to PDF/A. LibreOffice 7.6 or newer is required to export to the PDF/A-3 format. To enable this feature, open a LibreOffice Text document and go to **Tools > Options...**, click *Advanced* and then click on the *Open Expert Configuration* button. Search for the `SelectPdfVersion` property and set the value to `3`.
+* [LibreOffice](https://www.libreoffice.org/) &mdash; To convert an OpenDocument Text/Spreadsheet document to PDF/A. LibreOffice 7.6 or newer is required to export to the PDF/A format. To enable this feature, open a LibreOffice Text document and go to **Tools > Options...**, click *Advanced* and then click on the *Open Expert Configuration* button. Search for the `SelectPdfVersion` property and set the value to `3`.
 
     [![SelectPdfVersion](assets/images/LibreOffice-SelectPdfVersion-3.gif)](assets/images/LibreOffice-SelectPdfVersion-3.gif){ target="_blank" rel="noopener noreferrer" }
 
@@ -280,7 +280,7 @@ The configuration file uses the [JSON](https://www.json.org/json-en.html) format
 
 33. Allowed [veraPDF](https://verapdf.org/) validation profiles.
 
-    The veraPDF tool is run with automatic profile detection (based on a PDF file's metadata). If veraPDF indicates that a PDF is compliant but the detected profile name does not start with any of these allowed profile names then the PDF is flagged as not being compliant.
+    The veraPDF tool is run with automatic profile detection (based on a PDF file's metadata). If veraPDF claims that a PDF passes validation but the detected profile name does not start with any of these allowed profile names then the PDF is flagged as being invalid.
 
     All PDF/A-3 *flavours* are supported by default. The full list of veraPDF-supported profiles can be viewed by running `verapdf --list`.
 

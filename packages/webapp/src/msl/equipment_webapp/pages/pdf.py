@@ -1,4 +1,4 @@
-"""PDF/A-3 page."""
+"""PDF/A page."""
 
 # pyright: reportUnknownVariableType=false, reportUnknownMemberType=false, reportUnknownArgumentType=false
 from __future__ import annotations
@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 
 
 with contextlib.suppress(exceptions.PageError):  # required when running tests
-    register_page(__name__, name="PDF/A-3", title=f"{cfg.nmi} | PDF/A-3")  # type: ignore[no-untyped-call]
+    register_page(__name__, name="PDF/A", title=f"{cfg.nmi} | PDF/A")  # type: ignore[no-untyped-call]
 
 
 def layout(**_: str) -> Component:
@@ -306,8 +306,8 @@ async def convert(  # type: ignore[misc]
 
     alert = dbc.Alert(
         [
-            html.B(html.I("Compliance: ")),
-            pdf["compliance"],
+            html.B(html.I("Conformance: ")),
+            pdf["conformance"],
             html.Br(),
             html.B(html.I("SHA-256: ")),
             pdf["checksum"],

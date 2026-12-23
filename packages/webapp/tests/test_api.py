@@ -186,7 +186,7 @@ class TestAPI:
         assert response.headers["content-type"] == "application/pdf"
         assert response.headers["filename"] == "example.pdf"
         assert len(response.headers["sha256"]) == 64
-        assert response.headers["compliance"] == "PDF/A-3b validation profile"
+        assert response.headers["conformance"] == "PDF/A-3b validation profile"
         assert response.content.startswith(b"%PDF-")
 
     def test_assets(self) -> None:

@@ -398,7 +398,7 @@ async def test_pdf_convert_valid() -> None:
     assert b.children is not None
     assert isinstance(b.children[0], html.B)
     assert isinstance(b.children[0].children, html.I)
-    assert b.children[0].children.children == "Compliance: "
+    assert b.children[0].children.children == "Conformance: "
     assert b.children[1] == "PDF/A-3b validation profile"
     assert isinstance(b.children[2], html.Br)
     assert isinstance(b.children[3], html.B)

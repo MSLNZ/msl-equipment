@@ -201,9 +201,9 @@ ext = [f"`{e}`" for e in utils.CONVERT_EXTENSIONS]
 @server.post(
     "/api/pdf",
     tags=["Report Generation"],
-    summary="Create a PDF/A-3 document (with embedded attachments)",
+    summary="Create a PDF/A document (with embedded attachments)",
     description=dedent(f"""
-    Create a PDF/A-3 document (with embedded attachments).
+    Create a PDF/A document (with embedded attachments).
 
     Example Python script (requires the [requests](https://pypi.org/project/requests/) package).
 
@@ -218,7 +218,7 @@ ext = [f"`{e}`" for e in utils.CONVERT_EXTENSIONS]
 
     response = requests.post("{base_url}/api/pdf", files=files, timeout=30)
     if response.ok:
-        print("Compliance:", response.headers["compliance"])
+        print("Conformance:", response.headers["conformance"])
         print("SHA-256 checksum:", response.headers["sha256"])
         print("PDF saved to:", response.headers["filename"])
         with open(response.headers["filename"], "wb") as file:
@@ -234,7 +234,7 @@ async def pdf(
     source: Annotated[UploadFile, File(description=f"A {' or '.join(ext)} file to convert.")],
     attach: Annotated[
         Optional[List[UploadFile]],  # pyright: ignore[reportDeprecated]  # noqa: UP006, UP045
-        File(description="Attachments to embed in the PDF/A-3 (and missing LaTeX files)."),
+        File(description="Attachments to embed in the PDF/A (and missing LaTeX files)."),
         WithJsonSchema(
             {  # https://github.com/fastapi/fastapi/discussions/14975
                 "type": "array",
@@ -244,7 +244,7 @@ async def pdf(
         ),
     ] = None,
 ) -> Response:
-    """Create a PDF/A-3 document (with embedded attachments)."""
+    """Create a PDF/A document (with embedded attachments)."""
     if not source.filename:
         detail = "Must include the `source` filename in the Content-Disposition header"
         raise HTTPException(status_code=400, detail=detail)
@@ -272,7 +272,7 @@ async def pdf(
         headers={
             "Content-Disposition": f'attachment; filename="{pdf["path"].name}"',
             "filename": pdf["path"].name,
-            "compliance": pdf["compliance"],
+            "conformance": pdf["conformance"],
             "sha256": pdf["checksum"],
         },
     )

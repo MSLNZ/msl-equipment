@@ -107,7 +107,7 @@ def create_app(cfg: Config) -> Dash:
                                             dbc.NavItem(dbc.NavLink("Recalibrations", href="/recalibrations")),
                                             dbc.NavItem(dbc.NavLink("Search", href="/search")),
                                             dbc.NavItem(
-                                                dbc.NavLink("PDF-A/3", href="/pdf"),
+                                                dbc.NavLink("PDF/A", href="/pdf"),
                                                 className="me-auto",  # forces any following links to the right
                                             ),
                                             dbc.NavItem(

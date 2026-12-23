@@ -44,6 +44,7 @@ def test_default() -> None:
     assert cfg.excelapp == "Excel.Application"
     assert cfg.sha256_validation == {}
     assert cfg.libreoffice == default_libreoffice
+    assert cfg.verapdf_profiles == ("PDF/A-3a", "PDF/A-3b", "PDF/A-3u")
 
 
 def test_load_file_not_found() -> None:
@@ -116,8 +117,9 @@ def test_load_all_options(tmp_path: Path) -> None:
             "verapdf": "~/verapdf/verapdf.bat",
             "wordapp": "MS-Word-COM",
             "excelapp": "MS-Excel-COM",
-            "libreoffice": "LOffice"
-            }""",
+            "libreoffice": "LOffice",
+            "verapdf_profiles": ["PDF/A-1b", "PDF/UA-1"]
+        }""",
         encoding="utf-8",
     )
 
@@ -167,6 +169,7 @@ def test_load_all_options(tmp_path: Path) -> None:
 
     assert cfg.registers[0].files() == [Path("tests/data/light/register.xml")]
     assert cfg.libreoffice == "LOffice"
+    assert cfg.verapdf_profiles == ("PDF/A-1b", "PDF/UA-1")
 
 
 def test_load_logo_src_local_path(tmp_path: Path) -> None:
@@ -208,6 +211,7 @@ def test_load_logo_src_local_path(tmp_path: Path) -> None:
     assert cfg.excelapp == "Excel.Application"
     assert cfg.sha256_validation == {}
     assert cfg.libreoffice == default_libreoffice
+    assert cfg.verapdf_profiles == ("PDF/A-3a", "PDF/A-3b", "PDF/A-3u")
 
 
 def test_load_logo_src_https(tmp_path: Path) -> None:
@@ -248,6 +252,7 @@ def test_load_logo_src_https(tmp_path: Path) -> None:
     assert cfg.excelapp == "Excel.Application"
     assert cfg.sha256_validation == {}
     assert cfg.libreoffice == default_libreoffice
+    assert cfg.verapdf_profiles == ("PDF/A-3a", "PDF/A-3b", "PDF/A-3u")
 
 
 def test_load_navbar_colour_only(tmp_path: Path) -> None:
@@ -285,6 +290,7 @@ def test_load_navbar_colour_only(tmp_path: Path) -> None:
     assert cfg.excelapp == "Excel.Application"
     assert cfg.sha256_validation == {}
     assert cfg.libreoffice == default_libreoffice
+    assert cfg.verapdf_profiles == ("PDF/A-3a", "PDF/A-3b", "PDF/A-3u")
 
 
 def test_load_navbar_bad_keyword(tmp_path: Path) -> None:
@@ -337,6 +343,7 @@ def test_load_price_keys_missing(tmp_path: Path) -> None:
     assert cfg.excelapp == "Excel.Application"
     assert cfg.sha256_validation == {}
     assert cfg.libreoffice == default_libreoffice
+    assert cfg.verapdf_profiles == ("PDF/A-3a", "PDF/A-3b", "PDF/A-3u")
 
 
 def test_load_price_bad_keyword(tmp_path: Path) -> None:
@@ -404,6 +411,7 @@ def test_load_sha256_validation_skip_missing(tmp_path: Path) -> None:
     assert cfg.wordapp == "Word.Application"
     assert cfg.excelapp == "Excel.Application"
     assert cfg.libreoffice == default_libreoffice
+    assert cfg.verapdf_profiles == ("PDF/A-3a", "PDF/A-3b", "PDF/A-3u")
 
 
 def test_load_sha256_validation_roots_missing(tmp_path: Path) -> None:
@@ -442,6 +450,7 @@ def test_load_sha256_validation_roots_missing(tmp_path: Path) -> None:
     assert cfg.wordapp == "Word.Application"
     assert cfg.excelapp == "Excel.Application"
     assert cfg.libreoffice == default_libreoffice
+    assert cfg.verapdf_profiles == ("PDF/A-3a", "PDF/A-3b", "PDF/A-3u")
 
 
 def test_load_sha256_validation_bad_keyword(tmp_path: Path) -> None:

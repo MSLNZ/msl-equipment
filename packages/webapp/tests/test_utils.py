@@ -184,8 +184,8 @@ async def test_vera_check_fails() -> None:
 async def test_vera_check_passes() -> None:
     # file was download from https://github.com/veraPDF/veraPDF-corpus
     path = Path(__file__).parent / "data" / "veraPDF test suite 6-8-t02-pass-a.pdf"
-    error = await utils.vera_check(path)
-    assert error == ""
+    profile_or_error = await utils.vera_check(path)
+    assert profile_or_error == "PDF/A-3b validation profile"
 
 
 def test_dash_query_params_empty() -> None:
@@ -1744,3 +1744,58 @@ def test_microsoft_error_to_string() -> None:
     )
     msg = utils.microsoft_error_to_string("Word", error)
     assert msg == "ERROR! Microsoft Word: Word experienced an error trying to open the file."
+
+
+def test_verapdf_profile_name_xpath_success() -> None:
+    xml_report = b"""<?xml version="1.0" encoding="utf-8"?>
+<report>
+<buildInformation>
+    <releaseDetails id="core" version="1.30.4" buildDate="2026-11-09T13:08:00+13:00"></releaseDetails>
+    <releaseDetails id="validation-model" version="1.30.4" buildDate="2026-11-09T13:11:00+13:00"></releaseDetails>
+    <releaseDetails id="apps" version="1.30.4" buildDate="2026-11-09T13:40:00+13:00"></releaseDetails>
+</buildInformation>
+<jobs>
+    <job>
+    <item size="2392">
+        <name>PDF_A-2b/6.1 File structure/6.1.13 Implementation limits/veraPDF test suite 6-1-13-t09-pass-b.pdf</name>
+    </item>
+    <validationReport jobEndStatus="normal" profileName="PDF/A-2b validation profile" statement="PDF file is compliant with Validation Profile requirements." isCompliant="true">
+        <details passedRules="144" failedRules="0" passedChecks="184" failedChecks="0"></details>
+    </validationReport>
+    <duration start="1797985806587" finish="1797985806807">00:00:00.220</duration>
+    </job>
+</jobs>
+<batchSummary totalJobs="1" failedToParse="0" encrypted="0" outOfMemory="0" veraExceptions="0">
+    <validationReports compliant="1" nonCompliant="0" failedJobs="0">1</validationReports>
+    <featureReports failedJobs="0">0</featureReports>
+    <repairReports failedJobs="0">0</repairReports>
+    <duration start="1797985806521" finish="1797985806837">00:00:00.316</duration>
+</batchSummary>
+</report>
+"""  # noqa: E501
+    assert utils.verapdf_profile_name(xml_report) == "PDF/A-2b validation profile"
+
+
+def test_verapdf_profile_name_xpath_fails() -> None:
+    # Expect report/jobs/job/validationReport, so exclude the <jobs> element
+    xml_report = b"""<?xml version="1.0" encoding="utf-8"?>
+<report>
+    <job>
+        <validationReport profileName="PDF/A-2b validation profile" statement="compliant" isCompliant="true">
+            <details passedRules="144" failedRules="0" passedChecks="184" failedChecks="0"></details>
+        </validationReport>
+    </job>
+</report>
+"""
+    assert utils.verapdf_profile_name(xml_report) == ""
+
+
+@pytest.mark.anyio
+@pytest.mark.skipif(not has_vera_pdf, reason="veraPDF is not installed")
+async def test_vera_check_wrong_profile() -> None:
+    # file was download from https://github.com/veraPDF/veraPDF-corpus
+    path = Path(__file__).parent / "data" / "veraPDF test suite 6-1-13-t09-pass-b.pdf"
+    profile_or_error = await utils.vera_check(path)
+    assert profile_or_error.startswith(
+        "ERROR! veraPDF passed but claims a PDF/A-2b validation profile that is not allowed."
+    )

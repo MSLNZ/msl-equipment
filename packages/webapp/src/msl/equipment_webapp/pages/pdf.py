@@ -304,6 +304,16 @@ async def convert(  # type: ignore[misc]
         "base64": True,
     }
 
-    alert = dbc.Alert(f"SHA-256: {pdf['checksum']}", color="success", className="text-center")
+    alert = dbc.Alert(
+        [
+            html.B(html.I("Compliance: ")),
+            pdf["compliance"],
+            html.Br(),
+            html.B(html.I("SHA-256: ")),
+            pdf["checksum"],
+        ],
+        color="success",
+        className="text-center",
+    )
 
     return reply, alert, None

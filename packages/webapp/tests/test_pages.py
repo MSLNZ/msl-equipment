@@ -396,5 +396,16 @@ async def test_pdf_convert_valid() -> None:
     assert a["base64"]
 
     assert b.children is not None
-    assert b.children.startswith("SHA-256:")
+    assert isinstance(b.children[0], html.B)
+    assert isinstance(b.children[0].children, html.I)
+    assert b.children[0].children.children == "Compliance: "
+    assert b.children[1] == "PDF/A-3b validation profile"
+    assert isinstance(b.children[2], html.Br)
+    assert isinstance(b.children[3], html.B)
+    assert isinstance(b.children[3].children, html.I)
+    assert b.children[3].children.children == "SHA-256: "
+    checksum = b.children[4]
+    assert isinstance(checksum, str)
+    assert len(checksum) == 64
+
     assert c is None

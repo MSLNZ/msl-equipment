@@ -63,3 +63,4 @@ class PDFFile(TypedDict):
     content: bytes
     checksum: str
     mime_type: str
+    compliance: str

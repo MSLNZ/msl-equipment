@@ -10,6 +10,7 @@ import mimetypes
 import re
 from datetime import date, datetime
 from hashlib import sha256
+from io import BytesIO
 from itertools import chain
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -222,16 +223,23 @@ async def convert_to_pdf(filename: str, content: bytes, extra: dict[str, bytes])
         _ = src_filename.write_bytes(content)
 
         pdf_filename, error = await to_pdf(src_filename, extra)
-        pdf: PDFFile = {"path": pdf_filename, "mime_type": "application/pdf", "content": b"", "checksum": ""}
+        pdf: PDFFile = {
+            "path": pdf_filename,
+            "mime_type": "application/pdf",
+            "content": b"",
+            "checksum": "",
+            "compliance": "",
+        }
         if error:
             return pdf, error
 
-        error = await vera_check(pdf_filename)
-        if error:
-            return pdf, error
+        profile_or_error = await vera_check(pdf_filename)
+        if profile_or_error.startswith("ERROR!"):
+            return pdf, profile_or_error
 
         pdf["content"] = pdf_filename.read_bytes()
         pdf["checksum"] = sha256(pdf["content"]).hexdigest()
+        pdf["compliance"] = profile_or_error
         return pdf, ""
 
 
@@ -566,6 +574,17 @@ async def to_pdf(document: Path, extra: dict[str, bytes]) -> tuple[Path, str]:  
     return pdf, await open_document_to_pdf(document, extra)
 
 
+def verapdf_profile_name(xml_report: bytes) -> str:
+    """Get the automatically-detected profile name that veraPDF indicates a file is compliant for.
+
+    Returns:
+        The *profileName* attribute value. Returns an empty string if veraPDF changed the XML report format.
+    """
+    tree = etree.parse(BytesIO(xml_report))
+    element = tree.find("./jobs/job/validationReport")
+    return "" if element is None else element.get("profileName", "")
+
+
 async def vera_check(path: Path) -> str:
     """Use `veraPDF` to check that a PDF file is valid.
 
@@ -573,7 +592,8 @@ async def vera_check(path: Path) -> str:
         path: The path to the pdf file.
 
     Returns:
-        An error message, if an error occurred.
+        An error message, if an error occurred (an error message starts with `ERROR!`).
+            Otherwise the validation profile that the pdf is compliant for.
     """
     code, stdout, stderr = await subprocess_run(
         [cfg.verapdf, "--format", "xml", f'"{path.name}"'],
@@ -581,7 +601,12 @@ async def vera_check(path: Path) -> str:
     )
 
     if code == 0:
-        return ""
+        profile = verapdf_profile_name(stdout)
+        if not profile:
+            return f"ERROR! Cannot determine the profile name from the veraPDF report.\n```xml\n{stdout.decode()}\n```"
+        if not profile.startswith(cfg.verapdf_profiles):
+            return f"ERROR! veraPDF passed but claims a {profile} that is not allowed.\n```xml\n{stdout.decode()}\n```"
+        return profile
 
     if stderr:
         return (

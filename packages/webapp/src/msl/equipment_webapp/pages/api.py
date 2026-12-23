@@ -218,6 +218,7 @@ ext = [f"`{e}`" for e in utils.CONVERT_EXTENSIONS]
 
     response = requests.post("{base_url}/api/pdf", files=files, timeout=30)
     if response.ok:
+        print("Compliance:", response.headers["compliance"])
         print("SHA-256 checksum:", response.headers["sha256"])
         print("PDF saved to:", response.headers["filename"])
         with open(response.headers["filename"], "wb") as file:
@@ -270,7 +271,8 @@ async def pdf(
         media_type=pdf["mime_type"],
         headers={
             "Content-Disposition": f'attachment; filename="{pdf["path"].name}"',
-            "sha256": pdf["checksum"],
             "filename": pdf["path"].name,
+            "compliance": pdf["compliance"],
+            "sha256": pdf["checksum"],
         },
     )

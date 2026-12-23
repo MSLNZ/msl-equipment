@@ -213,6 +213,13 @@ class Config:
     verapdf: str = "verapdf.bat" if sys.platform == "win32" else "verapdf"
     """Path to the [veraPDF](https://verapdf.org/) executable."""
 
+    verapdf_profiles: tuple[str, ...] = ("PDF/A-3a", "PDF/A-3b", "PDF/A-3u")
+    """Allowed [veraPDF](https://verapdf.org/) validation profiles.
+
+    The full list of veraPDf-supported profiles can be determined by running
+    `verapdf --list`.
+    """
+
     wordapp: str = "Word.Application"
     """Name of the COM object for the [Microsoft Word Application](https://learn.microsoft.com/en-us/office/vba/api/overview/word)."""
 
@@ -244,6 +251,7 @@ class Config:
         self.navbar = NavBar(**d.get("navbar", {}))
         self.price = Price(**d.get("price", {}))
         self.libreoffice = Path(d.get("libreoffice", self.libreoffice)).as_posix()
+        self.verapdf_profiles = tuple(d.get("verapdf_profiles", self.verapdf_profiles))
 
         for k, v in d.get("sha256_validation", {}).items():
             self.sha256_validation[k] = SHA256Validation(**v)

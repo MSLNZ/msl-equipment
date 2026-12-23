@@ -185,7 +185,8 @@ The configuration file uses the [JSON](https://www.json.org/json-en.html) format
   "static": "static", // (30)!
   "theme": "simplex", // (31)!
   "verapdf": "verapdf", // (32)!
-  "wordapp": "Word.Application" // (33)!
+  "verapdf_profiles": ["PDF/A-3a", "PDF/A-3b", "PDF/A-3u"], // (33)!
+  "wordapp": "Word.Application" // (34)!
 }
 ```
 
@@ -277,7 +278,13 @@ The configuration file uses the [JSON](https://www.json.org/json-en.html) format
 
     Can use the `~` character to expand the user's home directory.
 
-33. Name of the COM object to load for the [Microsoft Word Application](https://learn.microsoft.com/en-us/office/vba/api/overview/word). Default value is `Word.Application`.
+33. Allowed [veraPDF](https://verapdf.org/) validation profiles.
+
+    The veraPDF tool is run with automatic profile detection (based on a PDF file's metadata). If veraPDF indicates that a PDF is compliant but the detected profile name does not start with any of these allowed profile names then the PDF is flagged as not being compliant.
+
+    All PDF/A-3 *flavours* are supported by default. The full list of veraPDF-supported profiles can be viewed by running `verapdf --list`.
+
+34. Name of the COM object to load for the [Microsoft Word Application](https://learn.microsoft.com/en-us/office/vba/api/overview/word). Default value is `Word.Application`.
 
 ## Release Notes {: #webapp-release-notes }
 

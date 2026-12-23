@@ -5244,7 +5244,7 @@
 <p><a href="../assets/images/Excel-PDF-A-compliant.gif" rel="noopener noreferrer" target="_blank"><img alt="PDFCompliant" src="../assets/images/Excel-PDF-A-compliant.gif" /></a></p>
 </li>
 <li>
-<p><a href="https://www.libreoffice.org/">LibreOffice</a> &mdash; To convert an OpenDocument Text/Spreadsheet document to PDF/A. LibreOffice 7.6 or newer is required to export to the PDF/A-3 format. To enable this feature, open a LibreOffice Text document and go to <strong>Tools &gt; Options...</strong>, click <em>Advanced</em> and then click on the <em>Open Expert Configuration</em> button. Search for the <code>SelectPdfVersion</code> property and set the value to <code>3</code>.</p>
+<p><a href="https://www.libreoffice.org/">LibreOffice</a> &mdash; To convert an OpenDocument Text/Spreadsheet document to PDF/A. LibreOffice 7.6 or newer is required to export to the PDF/A format. To enable this feature, open a LibreOffice Text document and go to <strong>Tools &gt; Options...</strong>, click <em>Advanced</em> and then click on the <em>Open Expert Configuration</em> button. Search for the <code>SelectPdfVersion</code> property and set the value to <code>3</code>.</p>
 <p><a href="../assets/images/LibreOffice-SelectPdfVersion-3.gif" rel="noopener noreferrer" target="_blank"><img alt="SelectPdfVersion" src="../assets/images/LibreOffice-SelectPdfVersion-3.gif" /></a></p>
 </li>
 <li>
@@ -5462,7 +5462,7 @@
 </li>
 <li>
 <p>Allowed <a href="https://verapdf.org/">veraPDF</a> validation profiles.</p>
-<p>The veraPDF tool is run with automatic profile detection (based on a PDF file's metadata). If veraPDF indicates that a PDF is compliant but the detected profile name does not start with any of these allowed profile names then the PDF is flagged as not being compliant.</p>
+<p>The veraPDF tool is run with automatic profile detection (based on a PDF file's metadata). If veraPDF claims that a PDF passes validation but the detected profile name does not start with any of these allowed profile names then the PDF is flagged as being invalid.</p>
 <p>All PDF/A-3 <em>flavours</em> are supported by default. The full list of veraPDF-supported profiles can be viewed by running <code>verapdf --list</code>.</p>
 </li>
 <li>

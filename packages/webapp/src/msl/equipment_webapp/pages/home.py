@@ -22,13 +22,13 @@ You can also pre-populate the fields in the URL. This allows you to bookmark a
 URL with custom settings, for example,
 
 specify a `team`,
-  - <dccLink href="/assets?team=Light" />
+  - <a href="/assets?team=Light">/assets?team=Light</a>
 
 specify the `sync` parameter (a *checked* value can be one of `1`, `on`, `yes` or `true`),
-  - <dccLink href="/assets?sync=true" />
+  - <a href="/assets?sync=true">/assets?sync=true</a>
 
 specify multiple `team`s by repeating the `team=value` pair (each `team=value` pair is separated by the `&` character),
-  - <dccLink href="/assets?team=Light&team=Length" />
+  - <a href="/assets?team=Light&team=Length">/assets?team=Light&team=Length</a>
 """
 
 maintenance_help = """
@@ -41,16 +41,16 @@ You can also pre-populate the fields in the URL. This allows you to bookmark a
 URL with custom settings, for example,
 
 specify a `team`,
-  - <dccLink href="/maintenance?team=Light" />
+  - <a href="/maintenance?team=Light">/maintenance?team=Light</a>
 
 specify a `team` and the `months` parameter (each `name=value` pair is separated by the `&` character),
-  - <dccLink href="/maintenance?team=Light&months=1" />
+  - <a href="/maintenance?team=Light&months=1">/maintenance?team=Light&months=1</a>
 
 specify the `sync` parameter (a *checked* value can be one of `1`, `on`, `yes` or `true`),
-  - <dccLink href="/maintenance?sync=true" />
+  - <a href="/maintenance?sync=true">/maintenance?sync=true</a>
 
 specify multiple `team`s by repeating the `team=value` pair.
-  - <dccLink href="/maintenance?team=Light&team=Length" />
+  - <a href="/maintenance?team=Light&team=Length">/maintenance?team=Light&team=Length</a>
 """
 
 recalibrations_help = """
@@ -71,16 +71,16 @@ You can also pre-populate the fields in the URL. This allows you to bookmark a
 URL with custom settings, for example,
 
 specify a `team`,
-  - <dccLink href="/recalibrations?team=Light" />
+  - <a href="/recalibrations?team=Light">/recalibrations?team=Light</a>
 
 specify a `team` and the `months` parameter (each `name=value` pair is separated by the `&` character),
-  - <dccLink href="/recalibrations?team=Light&months=12" />
+  - <a href="/recalibrations?team=Light&months=12">/recalibrations?team=Light&months=12</a>
 
 specify the `sync` parameter (a *checked* value can be one of `1`, `on`, `yes` or `true`),
-  - <dccLink href="/recalibrations?sync=true" />
+  - <a href="/recalibrations?sync=true">/recalibrations?sync=true</a>
 
 specify multiple `team`s by repeating the `team=value` pair.
-  - <dccLink href="/recalibrations?team=Light&team=Length" />
+  - <a href="/recalibrations?team=Light&team=Length">/recalibrations?team=Light&team=Length</a>
 """
 
 search_help = """
@@ -95,25 +95,25 @@ You can also pre-populate the fields in the URL. This allows you to bookmark a
 URL with custom settings, for example,
 
 specify a `team`,
-  - <dccLink href="/search?team=Light" />
+  - <a href="/search?team=Light">/search?team=Light</a>
 
 specify a `team` and the `text` parameter (each `name=value` pair is separated by the `&` character),
-  - <dccLink href="/search?team=Light&text=laser" />
+  - <a href="/search?team=Light&text=laser">/search?team=Light&text=laser</a>
 
 specify `text` to search for equipment that is either a `Hygrometer` or a `Barometer`
 &mdash; where the URL escape character `%7C` is used as a replacement for the regular-expression
 character `|`, which means *OR*,
-  - <dccLink href="/search?team=Length&text=Hygrometer%7CBarometer" />
+  - <a href="/search?team=Length&text=Hygrometer%7CBarometer">/search?team=Length&text=Hygrometer%7CBarometer</a>
 
 specify `text` to return all equipment by specifying the `.` (a dot) character &mdash; which is a
 regular-expression pattern that matches any character (except for line terminators),
-  - <dccLink href="/search?team=Length&text=." />
+  - <a href="/search?team=Length&text=.">/search?team=Length&text=.</a>
 
 specify the `sync` and `ignoreCase` parameters (a *checked* value can be one of `1`, `on`, `yes` or `true`),
-  - <dccLink href="/search?sync=true&ignoreCase=false" />
+  - <a href="/search?sync=true&ignoreCase=false">/search?sync=true&ignoreCase=false</a>
 
 specify multiple `team`s by repeating the `team=value` pair.
-  - <dccLink href="/search?team=Light&team=Length" />
+  - <a href="/search?team=Light&team=Length">/search?team=Light&team=Length</a>
 """
 
 pdf_help = """

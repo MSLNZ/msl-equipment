@@ -7,6 +7,8 @@ import pytest
 from msl.equipment_webapp.config import Config, EquipmentRegister, SHA256Validation
 
 default_libreoffice = "C:/Program Files/LibreOffice/program/soffice.com" if sys.platform == "win32" else "libreoffice"
+default_documents = ("Calibration Report", "Technical Guide", "Technical Procedure", "Technical Report")
+default_sections = ("Electrical", "Humidity", "Length", "Light", "Mass", "Pressure", "Temperature", "Time")
 
 
 def test_default() -> None:
@@ -45,6 +47,9 @@ def test_default() -> None:
     assert cfg.sha256_validation == {}
     assert cfg.libreoffice == default_libreoffice
     assert cfg.verapdf_profiles == ("PDF/A-3a", "PDF/A-3b", "PDF/A-3u")
+    assert cfg.xmp_metadata.date_format == "%d/%m/%Y"
+    assert cfg.xmp_metadata.documents == default_documents
+    assert cfg.xmp_metadata.sections == default_sections
 
 
 def test_load_file_not_found() -> None:
@@ -118,7 +123,12 @@ def test_load_all_options(tmp_path: Path) -> None:
             "wordapp": "MS-Word-COM",
             "excelapp": "MS-Excel-COM",
             "libreoffice": "LOffice",
-            "verapdf_profiles": ["PDF/A-1b", "PDF/UA-1"]
+            "verapdf_profiles": ["PDF/A-1b", "PDF/UA-1"],
+            "xmp_metadata": {
+                "sections": ["a", "b", "c"],
+                "date_format": "%Y-%m-%d",
+                "documents": ["x", "y z"]
+            }
         }""",
         encoding="utf-8",
     )
@@ -170,6 +180,9 @@ def test_load_all_options(tmp_path: Path) -> None:
     assert cfg.registers[0].files() == [Path("tests/data/light/register.xml")]
     assert cfg.libreoffice == "LOffice"
     assert cfg.verapdf_profiles == ("PDF/A-1b", "PDF/UA-1")
+    assert cfg.xmp_metadata.date_format == "%Y-%m-%d"
+    assert cfg.xmp_metadata.documents == ("x", "y z")
+    assert cfg.xmp_metadata.sections == ("a", "b", "c")
 
 
 def test_load_logo_src_local_path(tmp_path: Path) -> None:
@@ -212,6 +225,9 @@ def test_load_logo_src_local_path(tmp_path: Path) -> None:
     assert cfg.sha256_validation == {}
     assert cfg.libreoffice == default_libreoffice
     assert cfg.verapdf_profiles == ("PDF/A-3a", "PDF/A-3b", "PDF/A-3u")
+    assert cfg.xmp_metadata.date_format == "%d/%m/%Y"
+    assert cfg.xmp_metadata.documents == default_documents
+    assert cfg.xmp_metadata.sections == default_sections
 
 
 def test_load_logo_src_https(tmp_path: Path) -> None:
@@ -253,6 +269,9 @@ def test_load_logo_src_https(tmp_path: Path) -> None:
     assert cfg.sha256_validation == {}
     assert cfg.libreoffice == default_libreoffice
     assert cfg.verapdf_profiles == ("PDF/A-3a", "PDF/A-3b", "PDF/A-3u")
+    assert cfg.xmp_metadata.date_format == "%d/%m/%Y"
+    assert cfg.xmp_metadata.documents == default_documents
+    assert cfg.xmp_metadata.sections == default_sections
 
 
 def test_load_navbar_colour_only(tmp_path: Path) -> None:
@@ -291,6 +310,9 @@ def test_load_navbar_colour_only(tmp_path: Path) -> None:
     assert cfg.sha256_validation == {}
     assert cfg.libreoffice == default_libreoffice
     assert cfg.verapdf_profiles == ("PDF/A-3a", "PDF/A-3b", "PDF/A-3u")
+    assert cfg.xmp_metadata.date_format == "%d/%m/%Y"
+    assert cfg.xmp_metadata.documents == default_documents
+    assert cfg.xmp_metadata.sections == default_sections
 
 
 def test_load_navbar_bad_keyword(tmp_path: Path) -> None:
@@ -344,6 +366,9 @@ def test_load_price_keys_missing(tmp_path: Path) -> None:
     assert cfg.sha256_validation == {}
     assert cfg.libreoffice == default_libreoffice
     assert cfg.verapdf_profiles == ("PDF/A-3a", "PDF/A-3b", "PDF/A-3u")
+    assert cfg.xmp_metadata.date_format == "%d/%m/%Y"
+    assert cfg.xmp_metadata.documents == default_documents
+    assert cfg.xmp_metadata.sections == default_sections
 
 
 def test_load_price_bad_keyword(tmp_path: Path) -> None:
@@ -412,6 +437,9 @@ def test_load_sha256_validation_skip_missing(tmp_path: Path) -> None:
     assert cfg.excelapp == "Excel.Application"
     assert cfg.libreoffice == default_libreoffice
     assert cfg.verapdf_profiles == ("PDF/A-3a", "PDF/A-3b", "PDF/A-3u")
+    assert cfg.xmp_metadata.date_format == "%d/%m/%Y"
+    assert cfg.xmp_metadata.documents == default_documents
+    assert cfg.xmp_metadata.sections == default_sections
 
 
 def test_load_sha256_validation_roots_missing(tmp_path: Path) -> None:
@@ -451,6 +479,9 @@ def test_load_sha256_validation_roots_missing(tmp_path: Path) -> None:
     assert cfg.excelapp == "Excel.Application"
     assert cfg.libreoffice == default_libreoffice
     assert cfg.verapdf_profiles == ("PDF/A-3a", "PDF/A-3b", "PDF/A-3u")
+    assert cfg.xmp_metadata.date_format == "%d/%m/%Y"
+    assert cfg.xmp_metadata.documents == default_documents
+    assert cfg.xmp_metadata.sections == default_sections
 
 
 def test_load_sha256_validation_bad_keyword(tmp_path: Path) -> None:
@@ -460,6 +491,136 @@ def test_load_sha256_validation_bad_keyword(tmp_path: Path) -> None:
                 "Light": {
                     "bad": 7
                 }
+            }
+        }""")
+
+    cfg = Config()
+    with pytest.raises(TypeError, match=r"unexpected keyword argument"):
+        cfg.load(file)
+
+
+def test_load_xmp_metadata_only_sections(tmp_path: Path) -> None:
+    file = tmp_path / "example.json"
+    _ = file.write_text("""{
+            "xmp_metadata": {
+                "sections": ["Section 1", "Section 2"]
+            }
+        }""")
+
+    cfg = Config()
+    cfg.load(file)
+    assert cfg.navbar.dark is True
+    assert cfg.navbar.colour == "dark"
+    assert cfg.navbar.logo.src == ""
+    assert cfg.navbar.logo.height == 0
+    assert cfg.navbar.logo.margin_left == 5
+    assert cfg.navbar.logo.margin_right == 25
+    assert cfg.navbar.logo.style == {"marginLeft": 5, "marginRight": 25}
+    assert cfg.registers == []
+    assert cfg.sha256_validation == {}
+    assert cfg.pdflatex == "pdflatex"
+    assert cfg.price.format == ",.2f"
+    assert cfg.price.decimal == "."
+    assert cfg.price.thousands == ","
+    assert cfg.price.grouping == [3]
+    assert cfg.price.currency.prefix == ""
+    assert cfg.price.currency.suffix == ""
+    assert cfg.git == "git"
+    assert cfg.verapdf.startswith("verapdf")
+    assert cfg.theme == "BOOTSTRAP"
+    assert cfg.set_props_delay == 0.01
+    assert cfg.wordapp == "Word.Application"
+    assert cfg.excelapp == "Excel.Application"
+    assert cfg.libreoffice == default_libreoffice
+    assert cfg.verapdf_profiles == ("PDF/A-3a", "PDF/A-3b", "PDF/A-3u")
+    assert cfg.xmp_metadata.date_format == "%d/%m/%Y"
+    assert cfg.xmp_metadata.documents == default_documents
+    assert cfg.xmp_metadata.sections == ("Section 1", "Section 2")
+
+
+def test_load_xmp_metadata_only_documents(tmp_path: Path) -> None:
+    file = tmp_path / "example.json"
+    _ = file.write_text("""{
+            "xmp_metadata": {
+                "documents": ["Doc 1", "Document 2"]
+            }
+        }""")
+
+    cfg = Config()
+    cfg.load(file)
+    assert cfg.navbar.dark is True
+    assert cfg.navbar.colour == "dark"
+    assert cfg.navbar.logo.src == ""
+    assert cfg.navbar.logo.height == 0
+    assert cfg.navbar.logo.margin_left == 5
+    assert cfg.navbar.logo.margin_right == 25
+    assert cfg.navbar.logo.style == {"marginLeft": 5, "marginRight": 25}
+    assert cfg.registers == []
+    assert cfg.sha256_validation == {}
+    assert cfg.pdflatex == "pdflatex"
+    assert cfg.price.format == ",.2f"
+    assert cfg.price.decimal == "."
+    assert cfg.price.thousands == ","
+    assert cfg.price.grouping == [3]
+    assert cfg.price.currency.prefix == ""
+    assert cfg.price.currency.suffix == ""
+    assert cfg.git == "git"
+    assert cfg.verapdf.startswith("verapdf")
+    assert cfg.theme == "BOOTSTRAP"
+    assert cfg.set_props_delay == 0.01
+    assert cfg.wordapp == "Word.Application"
+    assert cfg.excelapp == "Excel.Application"
+    assert cfg.libreoffice == default_libreoffice
+    assert cfg.verapdf_profiles == ("PDF/A-3a", "PDF/A-3b", "PDF/A-3u")
+    assert cfg.xmp_metadata.date_format == "%d/%m/%Y"
+    assert cfg.xmp_metadata.documents == ("Doc 1", "Document 2")
+    assert cfg.xmp_metadata.sections == default_sections
+
+
+def test_load_xmp_metadata_only_date_format(tmp_path: Path) -> None:
+    file = tmp_path / "example.json"
+    _ = file.write_text("""{
+            "xmp_metadata": {
+                "date_format": "anything"
+            }
+        }""")
+
+    cfg = Config()
+    cfg.load(file)
+    assert cfg.navbar.dark is True
+    assert cfg.navbar.colour == "dark"
+    assert cfg.navbar.logo.src == ""
+    assert cfg.navbar.logo.height == 0
+    assert cfg.navbar.logo.margin_left == 5
+    assert cfg.navbar.logo.margin_right == 25
+    assert cfg.navbar.logo.style == {"marginLeft": 5, "marginRight": 25}
+    assert cfg.registers == []
+    assert cfg.sha256_validation == {}
+    assert cfg.pdflatex == "pdflatex"
+    assert cfg.price.format == ",.2f"
+    assert cfg.price.decimal == "."
+    assert cfg.price.thousands == ","
+    assert cfg.price.grouping == [3]
+    assert cfg.price.currency.prefix == ""
+    assert cfg.price.currency.suffix == ""
+    assert cfg.git == "git"
+    assert cfg.verapdf.startswith("verapdf")
+    assert cfg.theme == "BOOTSTRAP"
+    assert cfg.set_props_delay == 0.01
+    assert cfg.wordapp == "Word.Application"
+    assert cfg.excelapp == "Excel.Application"
+    assert cfg.libreoffice == default_libreoffice
+    assert cfg.verapdf_profiles == ("PDF/A-3a", "PDF/A-3b", "PDF/A-3u")
+    assert cfg.xmp_metadata.date_format == "anything"
+    assert cfg.xmp_metadata.documents == default_documents
+    assert cfg.xmp_metadata.sections == default_sections
+
+
+def test_load_xmp_metadata_bad_keyword(tmp_path: Path) -> None:
+    file = tmp_path / "example.json"
+    _ = file.write_text("""{
+            "xmp_metadata": {
+                "bad": 7
             }
         }""")
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import json
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -28,7 +29,7 @@ def test_home_layout() -> None:
     assert isinstance(div.children[0], html.H3)
 
 
-def test_page_layout() -> None:
+def test_pdf_layout() -> None:
     div = pdf.layout()
     assert len(div.children) == 8
     assert isinstance(div.children[0], dcc.Store)
@@ -342,7 +343,7 @@ async def test_pdf_convert_no_document() -> None:
     assert b.children is not None
     assert (
         b.children.children
-        == "Must upload a $\\LaTeX$, Microsoft Word/Excel, OpenDocument Text/Spreadsheet or PDF document to convert."
+        == "Must upload a $\\LaTeX$, Microsoft Word/Excel, OpenDocument Text/Spreadsheet or PDF document."
     )
     assert c is None
 
@@ -409,3 +410,258 @@ async def test_pdf_convert_valid() -> None:
     assert len(checksum) == 64
 
     assert c is None
+
+
+def test_pdf_metadata_modal_show() -> None:
+    out = pdf.metadata_modal(
+        _n_clicks=0,
+        _create_n_clicks=0,
+        _cancel_n_clicks=0,
+        title=None,
+        authors=None,
+        document="",
+        issued_date="",
+        section=None,
+        report_number=None,
+        extra={"one": "1"},
+        triggered_id="pdf-metadata-button",  # Metadata button clicked
+    )
+    assert out[0] is True  # Modal visible
+    assert out[1] is False  # always False
+    assert out[2] is False  # always False
+    assert out[3] is False  # always False
+    assert out[4] is False  # always False
+    assert out[5] is False  # always False
+    assert out[6] is False  # always False
+    assert out[7] == {"one": "1"}  # extra
+    assert out[8] is None  # alert Component
+
+
+def test_pdf_metadata_modal_cancel() -> None:
+    out = pdf.metadata_modal(
+        _n_clicks=0,
+        _create_n_clicks=0,
+        _cancel_n_clicks=0,
+        title=None,
+        authors=None,
+        document="",
+        issued_date="",
+        section=None,
+        report_number=None,
+        extra=None,
+        triggered_id="pdf-metadata-cancel-button",  # Cancel button clicked
+    )
+    assert out[0] is False  # always False
+    assert out[1] is False  # always False
+    assert out[2] is False  # always False
+    assert out[3] is False  # always False
+    assert out[4] is False  # always False
+    assert out[5] is False  # always False
+    assert out[6] is False  # always False
+    assert out[7] == {}  # extra
+    assert out[8] is None  # alert Component not created for Cancel
+
+
+@pytest.mark.parametrize("title", [None, "", "  ", "    "])
+def test_pdf_metadata_modal_create_no_title(title: str | None) -> None:
+    out = pdf.metadata_modal(
+        _n_clicks=0,
+        _create_n_clicks=0,
+        _cancel_n_clicks=0,
+        title=title,
+        authors="a",
+        document="b",
+        issued_date="2026-12-26",
+        section="c",
+        report_number="d",
+        extra=None,
+        triggered_id="pdf-metadata-create-button",  # Create button clicked
+    )
+    assert out[0] is True  # Modal visible
+    assert out[1] is True  # title invalid
+    assert out[2] is False  # author invalid
+    assert out[3] is False  # Document invalid
+    assert out[4] is False  # Date invalid
+    assert out[5] is False  # Section invalid
+    assert out[6] is False  # report number invalid
+    assert out[7] == {}  # extra
+    assert out[8] is None  # alert Component
+
+
+@pytest.mark.parametrize("authors", [None, "", "  ", "\t \r\n", "\n\n\n"])
+def test_pdf_metadata_modal_create_no_authors(authors: str | None) -> None:
+    out = pdf.metadata_modal(
+        _n_clicks=0,
+        _create_n_clicks=0,
+        _cancel_n_clicks=0,
+        title="a",
+        authors=authors,
+        document="b",
+        issued_date="2026-12-26",
+        section="c",
+        report_number="d",
+        extra=None,
+        triggered_id="pdf-metadata-create-button",  # Create button clicked
+    )
+    assert out[0] is True  # Modal visible
+    assert out[1] is False  # title invalid
+    assert out[2] is True  # author invalid
+    assert out[3] is False  # Document invalid
+    assert out[4] is False  # Date invalid
+    assert out[5] is False  # Section invalid
+    assert out[6] is False  # report number invalid
+    assert out[7] == {}  # extra
+    assert out[8] is None  # alert Component
+
+
+@pytest.mark.parametrize("document", [None, "", "  ", "    "])
+def test_pdf_metadata_modal_create_no_document(document: str | None) -> None:
+    out = pdf.metadata_modal(
+        _n_clicks=0,
+        _create_n_clicks=0,
+        _cancel_n_clicks=0,
+        title="a",
+        authors="b",
+        document=document,
+        issued_date="2026-12-26",
+        section="c",
+        report_number="d",
+        extra=None,
+        triggered_id="pdf-metadata-create-button",  # Create button clicked
+    )
+    assert out[0] is True  # Modal visible
+    assert out[1] is False  # title invalid
+    assert out[2] is False  # author invalid
+    assert out[3] is True  # Document invalid
+    assert out[4] is False  # Date invalid
+    assert out[5] is False  # Section invalid
+    assert out[6] is False  # report number invalid
+    assert out[7] == {}  # extra
+    assert out[8] is None  # alert Component
+
+
+def test_pdf_metadata_modal_create_date_cleared() -> None:
+    out = pdf.metadata_modal(
+        _n_clicks=0,
+        _create_n_clicks=0,
+        _cancel_n_clicks=0,
+        title="a",
+        authors="b",
+        document="c",
+        issued_date="",
+        section="d",
+        report_number="e",
+        extra=None,
+        triggered_id="pdf-metadata-create-button",  # Create button clicked
+    )
+    assert out[0] is True  # Modal visible
+    assert out[1] is False  # title invalid
+    assert out[2] is False  # author invalid
+    assert out[3] is False  # Document invalid
+    assert out[4] is True  # Date invalid
+    assert out[5] is False  # Section invalid
+    assert out[6] is False  # report number invalid
+    assert out[7] == {}  # extra
+    assert out[8] is None  # alert Component
+
+
+@pytest.mark.parametrize("section", [None, "", "  ", "    "])
+def test_pdf_metadata_modal_create_no_section(section: str | None) -> None:
+    out = pdf.metadata_modal(
+        _n_clicks=0,
+        _create_n_clicks=0,
+        _cancel_n_clicks=0,
+        title="a",
+        authors="b",
+        document="b",
+        issued_date="2026-12-26",
+        section=section,
+        report_number="d",
+        extra=None,
+        triggered_id="pdf-metadata-create-button",  # Create button clicked
+    )
+    assert out[0] is True  # Modal visible
+    assert out[1] is False  # title invalid
+    assert out[2] is False  # author invalid
+    assert out[3] is False  # Document invalid
+    assert out[4] is False  # Date invalid
+    assert out[5] is True  # Section invalid
+    assert out[6] is False  # report number invalid
+    assert out[7] == {}  # extra
+    assert out[8] is None  # alert Component
+
+
+@pytest.mark.parametrize("report_number", [None, "", "  ", "    "])
+def test_pdf_metadata_modal_create_no_report_number(report_number: str | None) -> None:
+    out = pdf.metadata_modal(
+        _n_clicks=0,
+        _create_n_clicks=0,
+        _cancel_n_clicks=0,
+        title="a",
+        authors="b",
+        document="c",
+        issued_date="2026-12-26",
+        section="d",
+        report_number=report_number,
+        extra=None,
+        triggered_id="pdf-metadata-create-button",  # Create button clicked
+    )
+    assert out[0] is True  # Modal visible
+    assert out[1] is False  # title invalid
+    assert out[2] is False  # author invalid
+    assert out[3] is False  # Document invalid
+    assert out[4] is False  # Date invalid
+    assert out[5] is False  # Section invalid
+    assert out[6] is True  # report number invalid
+    assert out[7] == {}  # extra
+    assert out[8] is None  # alert Component
+
+
+@pytest.mark.parametrize(
+    ("authors", "expected"),
+    [
+        ("a", ["a"]),
+        ("a\n\nb c", ["a", "b c"]),
+        ("first last\nA. B. Family\nABC", ["first last", "A. B. Family", "ABC"]),
+    ],
+)
+def test_pdf_metadata_modal_create_authors(authors: str, expected: list[str]) -> None:
+    out = pdf.metadata_modal(
+        _n_clicks=0,
+        _create_n_clicks=0,
+        _cancel_n_clicks=0,
+        title="a",
+        authors=authors,
+        document="b",
+        issued_date="2026-12-26",
+        section="c",
+        report_number="d",
+        extra={"file.txt": "123"},
+        triggered_id="pdf-metadata-create-button",  # Create button clicked
+    )
+    assert out[0] is False  # Modal visible
+    assert out[1] is False  # title invalid
+    assert out[2] is False  # author invalid
+    assert out[3] is False  # Document invalid
+    assert out[4] is False  # Date invalid
+    assert out[5] is False  # Section invalid
+    assert out[6] is False  # report number invalid
+    assert json.loads(base64.b64decode(out[7]["metadata.json"])) == {  # extra
+        "title": "a",
+        "authors": expected,
+        "keywords": {
+            "Document": "b",
+            "Issued Date": "26/12/2026",
+            "Year": "2026",
+            "Section": "c",
+            "Section Report Number": "d",
+        },
+    }
+
+    assert out[8] is not None  # alert Component
+    children = out[8].children
+    assert isinstance(children, list)
+    assert len(children) == 3  # pyright: ignore[reportUnknownArgumentType]
+    assert children[0] == "file.txt"
+    assert isinstance(children[1], html.Br)
+    assert children[2] == "metadata.json"

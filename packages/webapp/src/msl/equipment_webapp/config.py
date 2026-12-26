@@ -156,6 +156,25 @@ class SHA256Validation:
 
 
 @dataclass
+class XMPMetadata:
+    """Settings for adding XMP metadata to a PDF/A document."""
+
+    date_format: str = "%d/%m/%Y"
+    """The *Issued Date* format that is used in the `dc:subject` field (Dublin Core keywords)."""
+
+    documents: tuple[str, ...] = ("Calibration Report", "Technical Guide", "Technical Procedure", "Technical Report")
+    """An allowed *Document* value that is used in the `dc:subject` field (Dublin Core keywords)."""
+
+    sections: tuple[str, ...] = ("Electrical", "Humidity", "Length", "Light", "Mass", "Pressure", "Temperature", "Time")
+    """An allowed *Section* value that is used in the `dc:subject` field (Dublin Core keywords)."""
+
+    def __post_init__(self) -> None:
+        """Called automatically after the __init__ method finishes."""
+        self.documents = tuple(self.documents)
+        self.sections = tuple(self.sections)
+
+
+@dataclass
 class Config:
     """Configuration for the web application."""
 
@@ -223,6 +242,9 @@ class Config:
     wordapp: str = "Word.Application"
     """Name of the COM object for the [Microsoft Word Application](https://learn.microsoft.com/en-us/office/vba/api/overview/word)."""
 
+    xmp_metadata: XMPMetadata = field(default_factory=XMPMetadata)
+    """Settings for adding XMP metadata to a PDF/A document."""
+
     def equipment_registers(self, *teams: str) -> list[EquipmentRegister]:
         """Returns the equipment registers for the specified `team` names."""
         return [t for t in self.registers if t.team in teams]
@@ -252,6 +274,10 @@ class Config:
         self.price = Price(**d.get("price", {}))
         self.libreoffice = Path(d.get("libreoffice", self.libreoffice)).as_posix()
         self.verapdf_profiles = tuple(d.get("verapdf_profiles", self.verapdf_profiles))
+
+        xmp_metadata = d.get("xmp_metadata")
+        if xmp_metadata is not None:
+            self.xmp_metadata = XMPMetadata(**xmp_metadata)
 
         for k, v in d.get("sha256_validation", {}).items():
             self.sha256_validation[k] = SHA256Validation(**v)

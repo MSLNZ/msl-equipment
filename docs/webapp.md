@@ -139,7 +139,7 @@ The configuration file uses the [JSON](https://www.json.org/json-en.html) format
 
 ```json
 {
-  "excelapp": "Excel.Application" // (1)!
+  "excelapp": "Excel.Application", // (1)!
   "git": "git", // (2)!
   "host": "0.0.0.0", // (3)!
   "libreoffice": "libreoffice", // (4)!
@@ -186,7 +186,26 @@ The configuration file uses the [JSON](https://www.json.org/json-en.html) format
   "theme": "simplex", // (31)!
   "verapdf": "verapdf", // (32)!
   "verapdf_profiles": ["PDF/A-3a", "PDF/A-3b", "PDF/A-3u"], // (33)!
-  "wordapp": "Word.Application" // (34)!
+  "wordapp": "Word.Application", // (34)!
+  "xmp_metadata": { // (35)!
+    "date_format": "%d/%m/%Y", // (36)!
+    "documents": [ // (37)!
+      "Calibration Report",
+      "Technical Guide",
+      "Technical Procedure",
+      "Technical Report"
+    ],
+    "sections": [ // (38)!
+        "Electrical",
+        "Humidity",
+        "Length",
+        "Light",
+        "Mass",
+        "Pressure",
+        "Temperature",
+        "Time"
+    ]
+  }
 }
 ```
 
@@ -278,13 +297,22 @@ The configuration file uses the [JSON](https://www.json.org/json-en.html) format
 
     Can use the `~` character to expand the user's home directory.
 
-33. Allowed [veraPDF](https://verapdf.org/) validation profiles.
+33. An array of allowed [veraPDF](https://verapdf.org/) validation profiles.
 
     The veraPDF tool is run with automatic profile detection (based on a PDF file's metadata). If veraPDF claims that a PDF passes validation but the detected profile name does not start with any of these allowed profile names then the PDF is flagged as being invalid.
 
     All PDF/A-3 *flavours* are supported by default. The full list of veraPDF-supported profiles can be viewed by running `verapdf --list`.
 
 34. Name of the COM object to load for the [Microsoft Word Application](https://learn.microsoft.com/en-us/office/vba/api/overview/word). Default value is `Word.Application`.
+
+35. Settings for adding XMP metadata to a PDF/A document.
+
+36. The *Issued Date* format that is used in the `dc:subject` field (Dublin Core keywords). Default value is `%d/%m/%Y`.
+
+37. An array of allowed *Document* values that can be used in the `dc:subject` field (Dublin Core keywords). The default values are shown.
+
+38. An array of allowed *Section* values that can be used in the `dc:subject` field (Dublin Core keywords). The default values are shown.
+
 
 ## Release Notes {: #webapp-release-notes }
 

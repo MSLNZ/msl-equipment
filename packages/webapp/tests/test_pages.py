@@ -665,3 +665,53 @@ def test_pdf_metadata_modal_create_authors(authors: str, expected: list[str]) ->
     assert children[0] == "file.txt"
     assert isinstance(children[1], html.Br)
     assert children[2] == "metadata.json"
+
+
+def test_pdf_metadata_modal_create_half_invalid_1() -> None:
+    out = pdf.metadata_modal(
+        _n_clicks=0,
+        _create_n_clicks=0,
+        _cancel_n_clicks=0,
+        title=None,
+        authors="a",
+        document=None,
+        issued_date="2026-12-26",
+        section=None,
+        report_number="e",
+        extra=None,
+        triggered_id="pdf-metadata-create-button",  # Create button clicked
+    )
+    assert out[0] is True  # Modal visible
+    assert out[1] is True  # title invalid
+    assert out[2] is False  # author invalid
+    assert out[3] is True  # Document invalid
+    assert out[4] is False  # Date invalid
+    assert out[5] is True  # Section invalid
+    assert out[6] is False  # report number invalid
+    assert out[7] == {}  # extra
+    assert out[8] is None  # alert Component
+
+
+def test_pdf_metadata_modal_create_half_invalid_2() -> None:
+    out = pdf.metadata_modal(
+        _n_clicks=0,
+        _create_n_clicks=0,
+        _cancel_n_clicks=0,
+        title="a",
+        authors=None,
+        document="b",
+        issued_date="",
+        section="c",
+        report_number=None,
+        extra=None,
+        triggered_id="pdf-metadata-create-button",  # Create button clicked
+    )
+    assert out[0] is True  # Modal visible
+    assert out[1] is False  # title invalid
+    assert out[2] is True  # author invalid
+    assert out[3] is False  # Document invalid
+    assert out[4] is True  # Date invalid
+    assert out[5] is False  # Section invalid
+    assert out[6] is True  # report number invalid
+    assert out[7] == {}  # extra
+    assert out[8] is None  # alert Component

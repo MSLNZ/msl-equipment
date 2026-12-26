@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.ico">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -36,7 +36,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -5301,7 +5301,7 @@
 <h2 id="webapp-configuration">Configuration File<a class="headerlink" href="#webapp-configuration" title="Permanent link">¤</a></h2>
 <p>The configuration file uses the <a href="https://www.json.org/json-en.html">JSON</a> format. The following shows an example configuration file that defines every possible name-value pair that can be customised for your requirements; however, every name-value pair is optional and does not need to be defined in your JSON file. If a name-value pair is omitted, the default value is used for the web application.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"excelapp"</span><span class="p">:</span><span class="w"> </span><span class="nt">"Excel.Application"</span><span class="w"> </span><span class="c1">// (1)!</span>
+<span class="w">  </span><span class="nt">"excelapp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Excel.Application"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (1)!</span>
 <span class="w">  </span><span class="nt">"git"</span><span class="p">:</span><span class="w"> </span><span class="s2">"git"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (2)!</span>
 <span class="w">  </span><span class="nt">"host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0.0.0"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (3)!</span>
 <span class="w">  </span><span class="nt">"libreoffice"</span><span class="p">:</span><span class="w"> </span><span class="s2">"libreoffice"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (4)!</span>
@@ -5348,7 +5348,26 @@
 <span class="w">  </span><span class="nt">"theme"</span><span class="p">:</span><span class="w"> </span><span class="s2">"simplex"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (31)!</span>
 <span class="w">  </span><span class="nt">"verapdf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"verapdf"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (32)!</span>
 <span class="w">  </span><span class="nt">"verapdf_profiles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"PDF/A-3a"</span><span class="p">,</span><span class="w"> </span><span class="s2">"PDF/A-3b"</span><span class="p">,</span><span class="w"> </span><span class="s2">"PDF/A-3u"</span><span class="p">],</span><span class="w"> </span><span class="c1">// (33)!</span>
-<span class="w">  </span><span class="nt">"wordapp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Word.Application"</span><span class="w"> </span><span class="c1">// (34)!</span>
+<span class="w">  </span><span class="nt">"wordapp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Word.Application"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (34)!</span>
+<span class="w">  </span><span class="nt">"xmp_metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (35)!</span>
+<span class="w">    </span><span class="nt">"date_format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"%d/%m/%Y"</span><span class="p">,</span><span class="w"> </span><span class="c1">// (36)!</span>
+<span class="w">    </span><span class="nt">"documents"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="c1">// (37)!</span>
+<span class="w">      </span><span class="s2">"Calibration Report"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"Technical Guide"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"Technical Procedure"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"Technical Report"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"sections"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="c1">// (38)!</span>
+<span class="w">        </span><span class="s2">"Electrical"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Humidity"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Length"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Light"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Mass"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Pressure"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Temperature"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Time"</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 <ol>
@@ -5461,12 +5480,24 @@
 <p>Can use the <code>~</code> character to expand the user's home directory.</p>
 </li>
 <li>
-<p>Allowed <a href="https://verapdf.org/">veraPDF</a> validation profiles.</p>
+<p>An array of allowed <a href="https://verapdf.org/">veraPDF</a> validation profiles.</p>
 <p>The veraPDF tool is run with automatic profile detection (based on a PDF file's metadata). If veraPDF claims that a PDF passes validation but the detected profile name does not start with any of these allowed profile names then the PDF is flagged as being invalid.</p>
 <p>All PDF/A-3 <em>flavours</em> are supported by default. The full list of veraPDF-supported profiles can be viewed by running <code>verapdf --list</code>.</p>
 </li>
 <li>
 <p>Name of the COM object to load for the <a href="https://learn.microsoft.com/en-us/office/vba/api/overview/word">Microsoft Word Application</a>. Default value is <code>Word.Application</code>.</p>
+</li>
+<li>
+<p>Settings for adding XMP metadata to a PDF/A document.</p>
+</li>
+<li>
+<p>The <em>Issued Date</em> format that is used in the <code>dc:subject</code> field (Dublin Core keywords). Default value is <code>%d/%m/%Y</code>.</p>
+</li>
+<li>
+<p>An array of allowed <em>Document</em> values that can be used in the <code>dc:subject</code> field (Dublin Core keywords). The default values are shown.</p>
+</li>
+<li>
+<p>An array of allowed <em>Section</em> values that can be used in the <code>dc:subject</code> field (Dublin Core keywords). The default values are shown.</p>
 </li>
 </ol>
 <h2 id="webapp-release-notes">Release Notes<a class="headerlink" href="#webapp-release-notes" title="Permanent link">¤</a></h2>
@@ -5592,7 +5623,7 @@
       <script id="__config" type="application/json">{"annotate":{"json":[".s2"]},"base":"..","features":["content.code.copy","content.code.annotate","content.tabs.link","navigation.footer","navigation.indexes","navigation.tabs","navigation.tabs.sticky","navigation.top","search.highlight","search.suggest"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
       
         <script src="../javascripts/arithmatex.js"></script>

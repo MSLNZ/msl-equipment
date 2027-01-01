@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 import uvicorn
 
-from ._version import __version__
+from .__about__ import __version__
 from .app import create_app
 from .config import cfg
 

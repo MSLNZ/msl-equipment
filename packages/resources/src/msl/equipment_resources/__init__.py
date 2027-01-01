@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from . import avantes, cmi, electron_dynamics, isotech, mks, nkt, optosigma
+from .__about__ import __version__, version_tuple
 from .aim_tti import MXSeries
 from .avantes import AvaSpec
 from .cmi import SIA3
@@ -56,6 +57,7 @@ __all__: list[str] = [
     "SpectraPro",
     "SuperK",
     "TCSeries",
+    "__version__",
     "avantes",
     "cmi",
     "electron_dynamics",
@@ -65,4 +67,5 @@ __all__: list[str] = [
     "nkt",
     "optosigma",
     "picoscope",
+    "version_tuple",
 ]

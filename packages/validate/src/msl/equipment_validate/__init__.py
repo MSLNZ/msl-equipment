@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 
 from lxml import etree
 
-from ._version import __version__
+from .__about__ import __version__, version_tuple
 from .osc8 import register_uri_scheme, schemes, unregister_uri_scheme
 from .validate import GREEN, RED, RESET, YELLOW, find_xml_files, log, log_error, parse, recursive_validate
 
@@ -24,7 +24,13 @@ if TYPE_CHECKING:
 
     from .validate import URIScheme
 
-__all__: list[str] = ["DEFAULT_SCHEMA_DIR", "configure_logging", "find_xml_files", "recursive_validate"]
+__all__: list[str] = [
+    "DEFAULT_SCHEMA_DIR",
+    "configure_logging",
+    "find_xml_files",
+    "recursive_validate",
+    "version_tuple",
+]
 
 IS_WINDOWS: bool = sys.platform == "win32"
 DEFAULT_SCHEMA_DIR: Path = Path(__file__).parent / "schema"

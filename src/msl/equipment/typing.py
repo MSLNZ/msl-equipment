@@ -67,7 +67,7 @@ MessageDataType = type[int] | type[float] | type[np.number] | np.dtype[np.generi
 See [Format Strings][struct-format-strings] for more details.
 """
 
-NumpyArray1D = np.ndarray[tuple[int], np.dtype[np.number]]
+NumpyArray1D = np.ndarray[tuple[int], np.dtype[np.number]] | np.ndarray[tuple[int], np.dtype[np.bool]]
 """A 1-dimensional numpy [ndarray][numpy.ndarray] of numbers."""
 
 Sequence1D = Sequence[float] | NumpyArray1D

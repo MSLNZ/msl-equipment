@@ -688,7 +688,7 @@ class Range(NamedTuple):
             if value < self.minimum or value > self.maximum:
                 msg = f"The value {value} is not within the range [{self.minimum}, {self.maximum}]"
                 raise ValueError(msg)
-        elif np.any(np.less(value, self.minimum)) or np.any(np.greater(value, self.maximum)):  # pyright: ignore[reportUnknownArgumentType]
+        elif np.any(np.less(value, self.minimum)) or np.any(np.greater(value, self.maximum)):  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue, reportUnknownArgumentType]
             msg = f"A value in the sequence is not within the range [{self.minimum}, {self.maximum}]"
             raise ValueError(msg)
         return True
@@ -1539,10 +1539,10 @@ class Table(np.ndarray):
         conv.update({i: strip_string for i, v in enumerate(_type) if v == "string"})
 
         dtype = np.dtype([(h, schema_numpy_map[t]) for h, t in zip(_header, _type)])
-        data = np.loadtxt(_file, dtype=dtype, delimiter=",", converters=conv)  # type: ignore[arg-type]  # pyright: ignore[reportCallIssue, reportArgumentType, reportUnknownVariableType]
-        data.setflags(write=False)  # pyright: ignore[reportUnknownMemberType]
-        if data.ndim == 0:  # pyright: ignore[reportUnknownMemberType]
-            data = np.reshape(data, (1,))  # pyright: ignore[reportUnknownArgumentType, reportUnknownVariableType]
+        data = np.loadtxt(_file, dtype=dtype, delimiter=",", converters=conv)
+        data.setflags(write=False)
+        if data.ndim == 0:
+            data = np.reshape(data, (1,))
 
         header = np.asarray(_header)
         header.setflags(write=False)  # make it readonly by default
@@ -1550,11 +1550,11 @@ class Table(np.ndarray):
         units = np.asarray(tuple(_unit), np.dtype([(h, object) for h in _header]))
         units.setflags(write=False)  # make it readonly by default
 
-        assert data.dtype.fields is not None  # pyright: ignore[reportUnknownMemberType]  # noqa: S101
-        types = np.asarray(tuple(v[0] for v in data.dtype.fields.values()), dtype=[(h, object) for h in _header])  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType, reportUnknownArgumentType]
+        assert data.dtype.fields is not None  # noqa: S101
+        types = np.asarray(tuple(v[0] for v in data.dtype.fields.values()), dtype=[(h, object) for h in _header])
         types.setflags(write=False)  # make it readonly by default
 
-        return cls(types=types, units=units, header=header, data=data, comment=element.attrib.get("comment", ""))  # pyright: ignore[reportUnknownArgumentType]
+        return cls(types=types, units=units, header=header, data=data, comment=element.attrib.get("comment", ""))
 
     def to_xml(self) -> Element[str]:
         """Convert the [Table][msl.equipment.schema.Table] class into an XML element.

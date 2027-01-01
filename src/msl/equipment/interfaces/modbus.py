@@ -406,7 +406,7 @@ class Modbus(Interface, regex=REGEX):
         if isinstance(data, (float, int)):
             data = [data]
 
-        dtype = data.dtype if isinstance(data, np.ndarray) else np.dtype(dtype)
+        dtype = data.dtype if isinstance(data, np.ndarray) else np.dtype(dtype)  # pyright: ignore[reportUnknownVariableType]
         return np.asarray(data, dtype=dtype.newbyteorder(">")).view(">u2")
 
     def write(self, function_code: int, *, data: bytes | None = None, device_id: int = 1) -> int:
@@ -605,14 +605,14 @@ class ModbusResponse:
         buffer = np.frombuffer(self.data, dtype=">u2")
 
         if isinstance(dtype, type) or (isinstance(dtype, str) and dtype[0] not in "<>=|"):
-            dt = np.dtype(dtype).newbyteorder(">")  # force big endian
+            dt = np.dtype(dtype).newbyteorder(">")  # force big endian  # pyright: ignore[reportUnknownVariableType]
         else:
             dt = np.dtype(dtype)
 
         if (dt.byteorder == "<") or (dt.byteorder == "=" and sys.byteorder == "little"):
             buffer = buffer.byteswap()
 
-        return buffer.view(dt)
+        return buffer.view(dt)  # pyright: ignore[reportUnknownArgumentType]
 
     def bits(self, bit_order: Literal["big", "little"] = "little") -> NDArray[np.bool]:
         """[numpy.ndarray][] &mdash; Returns the states of the register bits for the specified `bit_order`."""
